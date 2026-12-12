@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   // the dev server's assets. Production builds ignore this setting.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   output: "standalone",
+  outputFileTracingIncludes: { "/venues/*": ["./venues/dist/index.html"] },
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

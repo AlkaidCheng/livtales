@@ -1,0 +1,131 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET } from "../app/venues/[eventId]/route";
+import { sessionCookieName } from "../lib/session-cookie";
+
+const readGuide = vi.hoisted(() => vi.fn<() => Promise<string>>());
+vi.mock("node:fs/promises", () => ({ readFile: readGuide }));
+
+const api = vi.fn<typeof fetch>();
+const eventId = "612afd89-379d-4914-9897-e4d4914bf407";
+const space = "6ef07317-9043-4a95-8f24-35c42a2b55af";
+const nonce = "yRRNvsA6FUt+fye8Ts5/cQ==";
+const origin = "https://api.example.test";
+
+function requestGuide({
+  id = eventId,
+  workspace = "",
+  session = true,
+  scriptNonce = nonce,
+} = {}) {
+  const url = new URL(`/venues/${id}`, "https://web.example.test");
+  if (workspace) url.searchParams.set("space", workspace);
+  const headers = new Headers();
+  if (session)
+    headers.set("cookie", `theme=dark; ${sessionCookieName}=session-token`);
+  if (scriptNonce) headers.set("x-nonce", scriptNonce);
+  return GET(new Request(url, { headers }), {
+    params: Promise.resolve({ eventId: id }),
+  });
+}
+
+function expectPrivate(response: Response, status: number) {
+  expect(response.status).toBe(status);
+  expect(response.headers.get("cache-control")).toBe("private, no-store");
+  expect(response.headers.get("x-robots-tag")).toBe("noindex");
+}
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", api);
+  vi.stubEnv("API_INTERNAL_URL", origin);
+  readGuide.mockResolvedValue("<main>Venues</main><script>start()</script>");
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.resetAllMocks();
+});
+
+describe("event venue guide", () => {
+  it.each([
+    { input: { session: false }, status: 303 },
+    { input: { id: "invalid" }, status: 404 },
+    { input: { workspace: "invalid" }, status: 404 },
+    { input: { scriptNonce: "" }, status: 503 },
+    { input: { scriptNonce: "invalid nonce" }, status: 503 },
+  ])(
+    "rejects $input locally before reading the guide",
+    async ({ input, status }) => {
+      const response = await requestGuide(input);
+      expectPrivate(response, status);
+      if (status === 303)
+        expect(response.headers.get("location")).toBe("/sign-in");
+      expect(api).not.toHaveBeenCalled();
+      expect(readGuide).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    [401, 303],
+    [403, 404],
+    [404, 404],
+    [302, 503],
+    [500, 503],
+  ])(
+    "keeps the guide private when the Event API returns %i",
+    async (upstream, status) => {
+      api.mockResolvedValue(
+        new Response("event details", { status: upstream }),
+      );
+      const response = await requestGuide();
+      expectPrivate(response, status);
+      expect(response.headers.get("location")).toBe(
+        status === 303 ? "/sign-in" : null,
+      );
+      expect(await response.text()).toBe("");
+      expect(readGuide).not.toHaveBeenCalled();
+    },
+  );
+
+  it("withholds the guide when the access check fails", async () => {
+    api.mockRejectedValue(new Error("connection failed"));
+    expectPrivate(await requestGuide(), 503);
+    expect(readGuide).not.toHaveBeenCalled();
+  });
+
+  it("checks the session in the selected space and serves the guide with the request nonce", async () => {
+    api.mockResolvedValue(Response.json({ id: eventId }));
+    const response = await requestGuide({ workspace: space });
+    expect(api).toHaveBeenCalledExactlyOnceWith(
+      new URL(`/api/events/${eventId}`, origin),
+      expect.objectContaining({
+        headers: {
+          authorization: "Bearer session-token",
+          "x-workspace-id": space,
+        },
+        cache: "no-store",
+        redirect: "manual",
+      }),
+    );
+    expectPrivate(response, 200);
+    expect(response.headers.get("content-type")).toContain("text/html");
+    expect(await response.text()).toBe(
+      `<main>Venues</main><script nonce="${nonce}">start()</script>`,
+    );
+  });
+
+  it("checks access again after a successful visit without a space", async () => {
+    api
+      .mockResolvedValueOnce(Response.json({ id: eventId }))
+      .mockResolvedValueOnce(new Response(null, { status: 403 }));
+    expectPrivate(await requestGuide(), 200);
+    expect(api).toHaveBeenCalledWith(
+      new URL(`/api/events/${eventId}`, origin),
+      expect.objectContaining({
+        headers: { authorization: "Bearer session-token" },
+      }),
+    );
+    expectPrivate(await requestGuide(), 404);
+    expect(readGuide).toHaveBeenCalledOnce();
+  });
+});
