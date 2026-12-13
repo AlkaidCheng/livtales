@@ -68,6 +68,7 @@ test("sorts published lunch prices before a headcount and restores the list afte
 test("opens the guide from an empty space and shares a shortlist without an event @webkit-desktop @webkit-mobile", async ({
   page,
   request,
+  isMobile,
 }) => {
   const email = `wedding-${randomUUID()}@example.test`;
   const createAccount = async (email: string) => {
@@ -169,21 +170,28 @@ test("opens the guide from an empty space and shares a shortlist without an even
   await page.locator("nav").getByRole("link", { name: "Map" }).click();
   await page.locator(".pin.group").first().click();
   await expect(page.locator(".members")).toBeVisible();
+  const options = page.getByRole("button", { name: "Map options" });
+  if (isMobile) await options.click();
   await page.getByRole("button", { name: "Numbered" }).click();
   await expect(page.locator(".pin.number")).toHaveCount(8);
+  if (isMobile) await options.click();
   await page.getByLabel("Language").selectOption("zh-Hant");
   await expect(
     page.getByRole("heading", { name: "地圖", exact: true }),
   ).toBeVisible();
+  if (isMobile) await page.getByRole("button", { name: "地圖選項" }).click();
   await page.getByRole("link", { name: "LivTales", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/u);
 });
 
 test("keeps a filtered venue across map layouts, gallery and the return from its details @webkit-desktop @webkit-mobile", async ({
   page,
+  isMobile,
 }) => {
   await openGuide(page, `venue-map-${randomUUID()}@example.test`);
   await page.locator("nav").getByRole("link", { name: "Map" }).click();
+  const options = page.getByRole("button", { name: "Map options" });
+  if (isMobile) await options.click();
   const modes = page.getByRole("group", { name: "Map view" });
   const view = (name: string) =>
     modes.getByRole("button", { name, exact: true });
@@ -191,10 +199,12 @@ test("keeps a filtered venue across map layouts, gallery and the return from its
   await page.getByRole("button", { name: "Show MTR lines" }).click();
   const search = page.getByRole("searchbox");
   await search.fill("Rosewood");
+  if (isMobile) await options.click();
   await view("Photos").click();
   await expect(page.locator(".pin.photos")).toHaveCount(1);
   await expect(page.locator(".map-cards article")).toHaveCount(1);
   await expect(search).toHaveValue("Rosewood");
+  if (isMobile) await options.click();
   await view("Prices").click();
   await expect(page.locator(".pin.prices")).toContainText("19,880");
   await expect(page.locator(".map-cards")).not.toContainText("17,980");
@@ -215,21 +225,29 @@ test("keeps a filtered venue across map layouts, gallery and the return from its
   await preview.getByRole("link", { name: "View details" }).click();
   await expect(page.locator(".single-map .pin")).toHaveCount(1);
   await page.getByRole("link", { name: "Back to map" }).click();
+  if (isMobile) await options.click();
   await expect(view("Prices")).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", { name: "Show MTR lines" }),
   ).toHaveAttribute("aria-pressed", "true");
+  if (isMobile) await page.getByRole("button", { name: "Close" }).click();
   await expect(search).toHaveValue("Rosewood");
   await expect(page.locator(".map-cards .bookmark")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await page.getByRole("button", { name: /^All \d+/ }).click();
+  if (isMobile) {
+    await page.getByRole("button", { name: "Jump to area" }).click();
+    await page.getByRole("button", { name: "All venues" }).click();
+  } else {
+    await page.getByRole("button", { name: /^All \d+/ }).click();
+  }
   await expect(page.locator(".map-cards article")).toHaveCount(158);
   const sort = page.getByRole("button", { name: /^Sort by/ });
   await sort.click();
   await page.getByRole("button", { name: "Reset sort" }).click();
   await expect(sort).toHaveAccessibleName(/Best match/);
+  if (isMobile) await options.click();
   await view("Explore").click();
   await page.getByRole("button", { name: "Jump to area" }).click();
   await page
@@ -241,4 +259,33 @@ test("keeps a filtered venue across map layouts, gallery and the return from its
   await expect(page.locator(".pin")).toHaveCount(1);
   await page.getByRole("button", { name: "Previous map view" }).click();
   await expect(page.locator(".members article").nth(1)).toBeVisible();
+});
+
+test("expands the phone list without changing the visible venues and returns to the map @webkit-mobile", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Phone layout");
+  await openGuide(page, `venue-sheet-${randomUUID()}@example.test`);
+  await page.locator("nav").getByRole("link", { name: "Map" }).click();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const map = page.getByRole("region", { name: "Map", exact: true });
+  const cards = page.locator(".map-cards article");
+  await expect(cards.nth(1)).toBeInViewport({ ratio: 0.95 });
+  const venues = await cards.locator(".map-name").allTextContents();
+  await button("Show full list").click();
+  await expect(map).toBeHidden();
+  await expect(cards.nth(3)).toBeInViewport();
+  await expect(cards.locator(".map-name")).toHaveText(venues);
+  await button("Show map and list").click();
+  await expect(map).toBeVisible();
+  await button("Show full map").click();
+  await expect(cards.first()).toBeHidden();
+  await page.locator(".pin.group").first().click();
+  await expect(cards.first()).toBeInViewport();
+  await page.getByRole("link", { name: "Hong Kong wedding venues" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Wedding venues" }),
+  ).toBeVisible();
 });

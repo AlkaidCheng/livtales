@@ -894,13 +894,13 @@ dialog:has(.map-preview) .icon-btn {
   }
 }
 @media (max-width: 1070px) {
-  .map-page .language select {
+  .map-page .shell .language select {
     position: absolute;
     inset: 0;
     width: 100%;
     opacity: 0;
   }
-  .map-page .return {
+  .map-page .shell .return {
     opacity: 1;
     position: relative;
     font-size: 0;
@@ -908,17 +908,17 @@ dialog:has(.map-preview) .icon-btn {
     width: 40px;
     padding: 0;
   }
-  .map-page .language {
+  .map-page .shell .language {
     overflow: hidden;
     position: relative;
     padding: 0;
     width: 40px;
     height: 44px;
   }
-  .map-page .language .icon {
+  .map-page .shell .language .icon {
     display: block;
   }
-  .map-page .language:focus-within {
+  .map-page .shell .language:focus-within {
     outline: 3px solid var(--accent);
   }
   .map-page nav a {
@@ -974,81 +974,93 @@ dialog:has(.map-preview) .icon-btn {
     font-size: 13px;
     padding: 0 6px;
   }
-  .map-page .brand b {
-    width: 40px;
-    font-size: 15px;
-    line-height: 40px;
-  }
 }
 @media (max-width: 820px) {
-  .map-page .shell {
-    height: 56px;
-    gap: 3px;
-  }
-  .map-page .map-views {
-    background: none;
-    gap: 3px;
-    padding: 0;
-  }
-  .map-page .map-views button {
-    font-size: 14px;
-    min-height: 42px;
-    padding: 0 10px;
-  }
-  .map-views [aria-pressed="true"] {
-    background: var(--rose);
-    box-shadow: none;
-  }
-  .map-views [data-click="view:photos"][aria-pressed="true"] {
-    background: var(--lilac);
-  }
-  .map-views [data-click="view:prices"][aria-pressed="true"] {
-    background: var(--sky);
-  }
   .map-page #guide {
-    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+    padding-bottom: calc(55px + env(safe-area-inset-bottom));
   }
   .map-page #head {
     border-bottom: 0;
   }
   .map-page nav {
-    padding-bottom: calc(5px + env(safe-area-inset-bottom));
+    padding: 3px 5px calc(3px + env(safe-area-inset-bottom));
+  }
+  .map-page nav a {
+    height: 48px;
+    font-size: 12px;
+    padding: 0;
+    gap: 1px;
   }
   .map-bar {
-    height: 56px;
-    padding: 3px 11px 8px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .map-bar .brand svg {
+    width: 31px;
+  }
+  .map-bar > button {
+    color: var(--accent);
+    border: 0;
+    padding: 0;
+  }
+  .map-bar [data-click="filters"] {
+    background: var(--lilac);
+    position: relative;
+  }
+  .map-bar [data-click="filters"] b {
+    position: absolute;
+    right: -2px;
+    top: -3px;
+    background: var(--berry);
+    color: white;
+    font-size: 11px;
+    padding: 0 4px;
+    border-radius: 12px;
   }
   .map-bar .search {
     height: 44px;
     padding-inline: 10px;
+  }
+  .map-bar .search input {
+    height: 100%;
   }
   .map-bar .search input::placeholder {
     font-size: 13px;
   }
   .atlas {
     flex-direction: column;
+    /* Two 98px rows below the count, while keeping at least half the map on short screens. */
+    --sheet-height: min(48%, clamp(250px, 42%, 320px));
   }
   .atlas .map-panel {
+    position: relative;
     order: 1;
     width: 100%;
-    height: min(38%, 310px);
+    height: var(--sheet-height);
     box-shadow: 0 -3px 11px #55456615;
   }
-  .atlas[data-view="photos"] .map-panel {
-    height: clamp(196px, 33%, 228px);
+  .atlas[data-view="photos"] {
+    --sheet-height: clamp(174px, 30%, 226px);
   }
-  .atlas[data-view="prices"] .map-panel {
-    height: min(40%, 314px);
+  .atlas[data-view="prices"] {
+    --sheet-height: clamp(180px, 45%, 320px);
   }
   .atlas[data-drawer="0"] .map-panel {
-    height: 76px;
+    height: 52px;
   }
   .atlas[data-drawer="0"] .map-cards,
   .atlas[data-drawer="0"] .map-basis {
     display: none;
   }
+  /* Keep the map bounds and matching venues fixed behind the full list. */
+  .atlas[data-drawer="2"] .viewport {
+    visibility: hidden;
+    flex: 0 0 calc(100% - var(--sheet-height));
+  }
   .atlas[data-drawer="2"] .map-panel {
-    height: min(68%, calc(100% - 298px));
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
   [data-view="photos"][data-drawer="2"] .map-cards {
     display: block;
@@ -1062,15 +1074,21 @@ dialog:has(.map-preview) .icon-btn {
     margin-bottom: 9px;
   }
   .atlas .map-grip {
+    position: absolute;
+    inset: 0 0 auto;
     display: flex;
+    justify-content: flex-start;
+    padding: 6px 0 0 14px;
+    color: var(--berry);
+    height: 52px;
     touch-action: none;
-    width: 120px;
-    min-height: 24px;
-    margin: auto;
-    flex: none;
   }
   .map-grip:after {
     content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
     height: 4px;
     width: 38px;
     border-radius: 4px;
@@ -1080,20 +1098,29 @@ dialog:has(.map-preview) .icon-btn {
     display: flex;
   }
   .atlas .map-summary {
-    padding: 0 7px 8px 16px;
+    padding: 6px 4px 0 41px;
+    min-height: 52px;
     gap: 0;
-    min-height: 48px;
+  }
+  .map-summary button {
+    position: relative;
+    min-width: 44px;
   }
   .map-caption h2 {
-    font-size: 21px;
+    display: none;
   }
   .map-caption small {
-    font-size: 12px;
-    margin: 1px 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
   }
   .map-summary .sort-buttons {
-    max-width: 42%;
+    max-width: 48%;
     min-width: 0;
+    border: 0;
+    color: var(--accent);
+    background: none;
   }
   .map-summary
     .sort-buttons:has([data-click="reverse"])
@@ -1113,37 +1140,61 @@ dialog:has(.map-preview) .icon-btn {
   .map-summary .sort-buttons button {
     font-size: 12px;
   }
-  .map-summary .map-basis {
+  .atlas .map-summary .map-basis {
     font-size: 11px;
-    margin-top: 4px;
+    padding-bottom: 5px;
   }
   .atlas .map-open {
-    padding: 12px 49px 12px 15px;
-    min-height: 116px;
+    padding: 9px 48px 9px 13px;
+    min-height: 98px;
     gap: 11px;
   }
   .map-open .picture {
-    width: 100px;
-    height: 98px;
+    width: 84px;
+    height: 80px;
   }
   .map-name {
-    font-size: 18px;
+    font-size: 17px;
   }
   .map-meta {
-    gap: 4px;
-  }
-  .map-price {
-    margin-top: 1px;
-  }
-  .map-price strong {
-    font-size: 14px;
+    gap: 3px;
   }
   .map-area {
     font-size: 10px;
   }
+  [data-view="explore"] .map-meta {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  [data-view="explore"] .map-name {
+    order: -1;
+    flex-basis: 100%;
+  }
+  [data-view="explore"] .map-area {
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 450;
+    color: var(--secondary);
+  }
+  .map-price {
+    margin-top: 1px;
+    flex-basis: 100%;
+  }
+  .map-price strong {
+    font-size: 14px;
+  }
   .map-cards [data-locate],
   .map-cards .bookmark {
     right: 4px;
+    box-shadow: none;
+  }
+  .map-cards [data-locate] {
+    bottom: 4px;
+  }
+  .map-cards .bookmark {
+    top: 4px;
   }
   [data-view="photos"] .map-caption {
     display: block;
@@ -1195,22 +1246,6 @@ dialog:has(.map-preview) .icon-btn {
   }
 }
 @media (max-width: 380px) {
-  .map-page .map-views button {
-    font-size: 12px;
-    padding-inline: 6px;
-  }
-  .map-page .shell {
-    gap: 1px;
-  }
-  .map-page .brand b {
-    width: 34px;
-    line-height: 36px;
-    font-size: 14px;
-  }
-  .map-page .language,
-  .map-page .return {
-    width: 35px;
-  }
   .map-jump button {
     padding-inline: 7px;
     gap: 4px;
@@ -1218,11 +1253,11 @@ dialog:has(.map-preview) .icon-btn {
   .map-jump button .icon {
     width: 15px;
   }
-  .map-caption h2 {
-    font-size: 18px;
+  .map-caption small {
+    font-size: 13px;
   }
   .map-summary .sort-buttons {
-    max-width: 40%;
+    max-width: 46%;
   }
   .map-summary .sort-buttons [data-click="sort"] {
     padding: 0 5px;
@@ -1245,18 +1280,76 @@ dialog:has(.map-preview) .icon-btn {
     font-size: 13px;
   }
 }
+@media (max-width: 820px) and (orientation: portrait) {
+  .map-page .map-jump [data-click="map-all"],
+  .map-page .map-tools button:not([data-map="fit"]) {
+    display: none;
+  }
+  .map-page .map-tools [data-map="fit"] {
+    border: 0;
+  }
+  .map-page .map-jump [data-map],
+  .map-page .map-tools div {
+    border-radius: 22px;
+  }
+  dialog:has(.map-options) {
+    width: min(100%, 460px);
+    max-width: 100%;
+    border-radius: 24px 24px 0 0;
+    margin: auto auto 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+  .map-options {
+    display: grid;
+    gap: 12px;
+  }
+  .map-options .map-views [data-click] {
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .map-options .map-views .icon {
+    display: block;
+  }
+  .map-options > .outline {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .map-options > .outline[aria-pressed="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  .map-options .map-zoom,
+  .map-options .utilities {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .map-zoom span {
+    margin: 0 auto 0 14px;
+    font-weight: 550;
+  }
+  .map-options .utilities {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+  }
+  .map-options .language {
+    margin-left: auto;
+    padding-inline: 10px;
+  }
+  .map-options .language .icon {
+    display: block;
+  }
+  .map-options .return {
+    font-size: 14px;
+    padding: 0;
+    gap: 5px;
+  }
+}
 @media (max-height: 640px) and (orientation: portrait) {
-  .atlas .map-panel,
-  .atlas[data-view="photos"] .map-panel,
-  .atlas[data-view="prices"] .map-panel {
-    height: 36%;
-  }
-  .atlas[data-drawer="0"] .map-panel {
-    height: 76px;
-  }
-  .atlas[data-drawer="2"] .map-panel {
-    height: 48%;
-  }
   .map-tools {
     gap: 4px;
   }
@@ -1319,11 +1412,19 @@ dialog:has(.map-preview) .icon-btn {
   .atlas .map-summary {
     padding: 5px 8px;
   }
-  .atlas .map-caption {
+  .atlas .map-caption,
+  .map-caption h2 {
     display: block;
   }
   .map-caption h2 {
     font-size: 17px;
+  }
+  .atlas[data-drawer] .viewport {
+    visibility: visible;
+    flex: 1;
+  }
+  .atlas[data-drawer] .map-panel {
+    position: relative;
   }
   .atlas[data-view] .map-cards {
     display: block;

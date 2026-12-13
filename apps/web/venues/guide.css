@@ -194,21 +194,14 @@ footer {
   height: 78px;
 }
 .brand {
+  min-width: 44px;
+  min-height: 44px;
   font: 600 17px/1.1 var(--serif);
   gap: 11px;
   white-space: nowrap;
 }
-.brand b {
-  background: var(--rose);
-  color: var(--berry);
-  font-size: 19px;
-  line-height: 48px;
-  width: 51px;
-  text-align: center;
-  border-radius: 50% 50% 6px 6px;
-  box-shadow:
-    inset 0 0 0 3px var(--rose),
-    inset 0 0 0 4px #d8b3c2;
+.brand svg {
+  color: #8e4968;
 }
 .brand small {
   display: block;
@@ -1183,10 +1176,8 @@ dialog .field + small {
   .brand small {
     font-size: 9px;
   }
-  .brand b {
-    width: 44px;
-    line-height: 42px;
-    font-size: 17px;
+  .brand svg {
+    width: 34px;
   }
   #head {
     backdrop-filter: none;

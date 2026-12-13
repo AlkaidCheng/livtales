@@ -40,7 +40,9 @@ import {
   createMapState,
 } from "./map.js";
 import dining from "./banquet.svg";
+import skyline from "./skyline.svg";
 
+const phoneMap = matchMedia("(max-width: 820px) and (orientation: portrait)");
 const $ = (selector) => document.querySelector(selector);
 const root = $("#guide"),
   sheet = $("#sheet");
@@ -52,6 +54,7 @@ const html = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 const tokens = {
+  layers: "m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
   train:
     "M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 14.5h.5m7 0h.5M12 4v7M8 18l-2 3m10-3 2 3",
   tag: "M3 4h9l9 9-8 8-10-10Z M9 8a1.2 1.2 0 1 1-2.4 0A1.2 1.2 0 1 1 9 8",
@@ -315,6 +318,17 @@ function toast(text) {
   el.classList.add("active");
   openTimer = setTimeout(() => el.classList.remove("active"), 3600);
 }
+function guideLogo() {
+  return `<a href="#browse" class="brand" aria-label="${t("Hong Kong wedding venues")}">${skyline}<span>Hong Kong<small>Wedding Guide</small></span></a>`;
+}
+function utilities() {
+  const back = shared
+    ? `<a class="return" href="${eventId ? "/events/" + eventId : "/"}">${icon("back")}LivTales</a>`
+    : "";
+  return `<div class="utilities">${back}
+    ${action("about", "", "info", "icon-btn", `aria-label="${t("About this guide")}"`)}
+    <label class="language">${icon("globe")}<select aria-label="${t("Language")}">${options(languageNames, locale)}</select></label></div>`;
+}
 function header() {
   const current = route()[0];
   document.body.classList.toggle("map-page", current === "map");
@@ -331,38 +345,19 @@ function header() {
     "<span>" +
     t(label) +
     "</span>" +
-    (count !== undefined ? `<b>${count}</b>` : "") +
+    (count ? `<b>${count}</b>` : "") +
     "</a>";
-  $("#head").innerHTML =
-    '<div class="shell"><a href="#browse" class="brand"><b>席間</b><span>Hong Kong<small>Wedding Guide</small></span></a>' +
-    (current === "map" ? mapModes() : "") +
+  const nav =
     "<nav>" +
     tab("browse", "Venues", "grid") +
     tab("map", "Map", "map") +
     tab("saved", "Saved", "heart", saved.size) +
     tab("compare", "Compare", "compare", compared.length) +
-    '</nav><div class="utilities">' +
-    (shared
-      ? '<a class="return" href="' +
-        (eventId ? "/events/" + eventId : "/") +
-        '">' +
-        icon("back") +
-        "LivTales</a>"
-      : "") +
-    action(
-      "about",
-      "",
-      "info",
-      "icon-btn",
-      `aria-label="${t("About this guide")}"`,
-    ) +
-    '<label class="language">' +
-    icon("globe") +
-    '<select id="language" aria-label="' +
-    t("Language") +
-    '">' +
-    options(languageNames, locale) +
-    "</select></label></div></div>";
+    "</nav>";
+  $("#head").innerHTML =
+    current === "map" && phoneMap.matches
+      ? nav
+      : `<div class="shell">${guideLogo()}${current === "map" ? mapModes() : ""}${nav}${utilities()}</div>`;
 }
 function getMatches(bookmarks = false, s = settings) {
   const q = normalise(s.query);
@@ -688,14 +683,14 @@ function creditText(item) {
     .join(" · ");
 }
 
-function searchBox() {
+function searchBox(placeholder = "Search venues, areas or MTR") {
   return (
     '<label class="search">' +
     icon("search") +
     '<input id="search" type="search" autocomplete="off" value="' +
     html(settings.query) +
     '" placeholder="' +
-    t("Search venues, areas or MTR") +
+    t(placeholder) +
     '" aria-label="' +
     t("Search") +
     '"></label>'
@@ -1193,6 +1188,31 @@ function mapModes() {
     "</div>"
   );
 }
+function numberedButton() {
+  return `<button type="button" data-click="number" class="outline" aria-pressed="${mapState.numbered}" aria-label="${t("Numbered")}" title="${t("Numbered")}">${icon("index")}<span>${t("Numbered")}</span></button>`;
+}
+function mapOptions() {
+  const zoomButton = (direction, symbol, label) =>
+    action(
+      "zoom:" + direction,
+      "",
+      symbol,
+      "outline",
+      `aria-label="${t(label)}" ${activeMap.canZoom(direction) ? "" : "disabled"}`,
+    );
+  modal(
+    "Map options",
+    `<div class="map-options">
+    ${mapModes()}
+    ${numberedButton()}
+    ${activeMap.hasRail() ? action("rail", "Show MTR lines", "train", "outline", `aria-label="${t("Show MTR lines")}" aria-pressed="${mapState.rail}"`) : ""}
+    <div class="map-zoom"><span>${t("Zoom")}</span>
+      ${zoomButton("out", "minus", "Zoom out")}${zoomButton("in", "plus", "Zoom in")}
+    </div>
+    ${utilities()}
+  </div>`,
+  );
+}
 function mapBar() {
   const prices = mapState.mode === "prices";
   const active = prices
@@ -1213,7 +1233,8 @@ function mapBar() {
         settings[k] !== defaults[k],
     ).length + settings.themes.length;
   return `<div class="map-bar">
-  ${searchBox()}
+  ${phoneMap.matches ? guideLogo() : ""}
+  ${searchBox(phoneMap.matches ? "Venue, area, MTR" : undefined)}
   <div class="map-quick">${Object.entries(quick)
     .map(([key, label]) =>
       action(
@@ -1226,7 +1247,17 @@ function mapBar() {
     )
     .join("")}</div>
   <button type="button" data-click="filters" class="outline" aria-label="${t("Filters")}">${icon("filters")}<span>${t("Filters")}</span>${count ? "<b>" + count + "</b>" : ""}</button>
-  <button type="button" data-click="number" class="outline" aria-pressed="${mapState.numbered}" aria-label="${t("Numbered")}" title="${t("Numbered")}">${icon("index")}<span>${t("Numbered")}</span></button>
+  ${
+    phoneMap.matches
+      ? action(
+          "map-options",
+          "",
+          "layers",
+          "icon-btn",
+          `aria-label="${t("Map options")}" aria-haspopup="dialog"`,
+        )
+      : numberedButton()
+  }
  </div>`;
 }
 function showAreas(rows, select) {
@@ -1972,7 +2003,7 @@ async function shareComparison() {
 }
 function setLocale() {
   document.documentElement.lang = locale;
-  document.title = `席間 · ${translate("Hong Kong wedding venues")}`;
+  document.title = translate("Hong Kong wedding venues");
 }
 function paint() {
   disposeListings?.();
@@ -2201,15 +2232,28 @@ document.addEventListener("click", (event) => {
     case "print":
       window.print();
       break;
+    case "map-options":
+      mapOptions();
+      break;
+    case "zoom":
+      sheet.close();
+      activeMap.zoom(id);
+      break;
+    case "rail":
+      sheet.close();
+      activeMap.toggleRail();
+      break;
     case "view": {
+      sheet.close();
       if (id === mapState.mode) return;
+      if (mapState.drawer === 2) mapState.drawer = 1;
       mapState.mode = id;
       mapState.scroll = undefined;
       if (mapState.numbered || mapState.scope) mapState.cam = undefined;
       paint();
-      document
-        .querySelector(".map-views [aria-pressed=true]")
-        .focus({ preventScroll: true });
+      $(
+        "#head .map-views [aria-pressed=true], .map-bar [data-click=map-options]",
+      ).focus({ preventScroll: true });
       break;
     }
     case "quick": {
@@ -2224,6 +2268,7 @@ document.addEventListener("click", (event) => {
       break;
     }
     case "number":
+      sheet.close();
       mapState.numbered = !mapState.numbered;
       updateFilters();
       break;
@@ -2301,6 +2346,17 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if (el.matches(".language select")) {
+    sheet.close();
+    locale = el.value;
+    writePreference("language", locale);
+    if (shared) {
+      stopInstallSuggestion?.();
+      stopInstallSuggestion = suggestInstall(locale);
+    }
+    paint();
+    return;
+  }
   if (sheet.contains(el)) {
     if (el.type === "number") {
       const values = Object.fromEntries(
@@ -2317,16 +2373,6 @@ document.addEventListener("change", (e) => {
   if (el.id === "listed") {
     settings.listedOnly = el.checked;
     refreshColours("#listed");
-    return;
-  }
-  if (el.id === "language") {
-    locale = el.value;
-    writePreference("language", locale);
-    if (shared) {
-      stopInstallSuggestion?.();
-      stopInstallSuggestion = suggestInstall(locale);
-    }
-    paint();
     return;
   }
   if (el.id === "diff") {
@@ -2430,6 +2476,11 @@ document.addEventListener(
 );
 let stopInstallSuggestion = shared ? suggestInstall(locale) : undefined;
 history.scrollRestoration = "manual";
+phoneMap.addEventListener("change", () => {
+  if (route()[0] !== "map") return;
+  if (sheet.querySelector(".map-options")) sheet.close();
+  paint();
+});
 window.addEventListener("hashchange", navigate);
 window.addEventListener("focus", sync);
 window.addEventListener("storage", sync);
