@@ -40,7 +40,7 @@ function browse({ saveData = false, observe = true } = {}) {
   });
   const stop = mountListings(grid, rows, {
     restored: 0,
-    cover,
+    cover: (i) => ({ src: cover(i), srcset: `/tiny/${i}.webp 1x` }),
     render: (i) =>
       `<article><img data-venue="${i}" src="${cover(i)}"></article>`,
     onCount,
@@ -63,6 +63,7 @@ describe("automatic venue results", () => {
     expect(covers.length).toBeGreaterThan(0);
     expect(covers.length).toBeLessThan(grid.childElementCount);
     expect(covers[0].getAttribute("src")).toBe("/cover/24.webp");
+    expect(covers[0].srcset).toBe("/tiny/24.webp 1x");
     expect(grid.childElementCount).toBe(24);
     load.enter();
     expect(grid.firstElementChild).toBe(first);

@@ -5,7 +5,10 @@ const files = globalThis.venueFiles ?? {};
 
 export function photoPath(url, filesByUrl = files, location = window.location) {
   const file = filesByUrl[url];
-  if (!file) return url;
+  return file ? localPath(file, location) : url;
+}
+
+function localPath(file, location) {
   if (
     !/^\/venues(?:\/[a-f0-9-]+)?\/?$/iu.test(location.pathname) ||
     location.protocol === "file:"
@@ -16,14 +19,33 @@ export function photoPath(url, filesByUrl = files, location = window.location) {
   return "?" + query.toString();
 }
 
-function setPhoto(img, url, onFailure) {
+// The original remains the fallback for a missing preview and the full viewer.
+export function previewSet(
+  url,
+  layout,
+  filesByUrl = files,
+  location = window.location,
+) {
+  const file = filesByUrl[url];
+  if (!file) return "";
+  const preview = (width) =>
+    localPath(file.replace(".webp", `-${width}.webp`), location);
+  const low = preview(320);
+  if (layout === "small" || navigator.connection?.saveData) return `${low} 1x`;
+  if (layout === "gallery") return `${preview(640)} 1x`;
+  return `${low} 1x, ${preview(640)} 2x`;
+}
+
+function setPhoto(img, url, onFailure, previews) {
   img.referrerPolicy = "no-referrer";
   const src = photoPath(url);
   img.onerror = () => {
-    if (src !== url && img.getAttribute("src") === src && navigator.onLine)
+    if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+    else if (src !== url && img.getAttribute("src") === src && navigator.onLine)
       img.src = url;
     else onFailure();
   };
+  if (previews) img.srcset = previews;
   img.src = src;
 }
 
@@ -206,13 +228,24 @@ export function mountGallery(
       frame.thumb.title = label;
       const miniature = make("img", "", frame.thumb);
       miniature.alt = "";
-      setPhoto(miniature, item.url, () => miniature.remove());
+      miniature.loading = "lazy";
+      setPhoto(
+        miniature,
+        item.url,
+        () => miniature.remove(),
+        previewSet(item.url, "small"),
+      );
     }
     img.alt = label;
     img.decoding = "async";
     img.loading = i < 2 || i === start ? "eager" : "lazy";
     img.draggable = false;
-    setPhoto(img, item.url, () => remove(frame));
+    setPhoto(
+      img,
+      item.url,
+      () => remove(frame),
+      full ? "" : previewSet(item.url, "gallery"),
+    );
   });
   show(0);
   if (start) go(start, true);

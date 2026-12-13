@@ -37,13 +37,15 @@ export function mountListings(
   function prefetch() {
     warm.disconnect();
     for (const row of rows.slice(cursor, cursor + coverCount)) {
-      const src = cover(row);
-      if (!src || pending.has(src)) continue;
+      const preview = cover(row);
+      if (!preview || pending.has(preview.src)) continue;
+      const { src, srcset } = preview;
       const image = new Image();
       image.referrerPolicy = "no-referrer";
       image.decoding = "async";
       image.fetchPriority = "low";
       pending.set(src, image);
+      if (srcset) image.srcset = srcset;
       image.src = src;
     }
   }

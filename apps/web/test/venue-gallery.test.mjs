@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { photoPath, photosFor } from "../venues/gallery.js";
+import { photoPath, photosFor, previewSet } from "../venues/gallery.js";
 import catalogue from "../venues/data/catalogue.json" with { type: "json" };
 import galleries from "../venues/data/galleries.json" with { type: "json" };
 
@@ -24,6 +24,22 @@ describe("photo selection", () => {
     );
     expect(photoPath(link, {}, hosted)).toBe(link);
     expect(hosted.search).toBe("?space=cd34");
+  });
+
+  it("selects local previews in the same space without rewriting publisher URLs", () => {
+    const url = "https://example.test/venue.jpg";
+    const files = { [url]: "abc.webp" };
+    const hosted = new URL("https://example.test/venues?space=123");
+    expect(previewSet(url, "card", files, hosted)).toBe(
+      "?space=123&photo=abc-320.webp 1x, ?space=123&photo=abc-640.webp 2x",
+    );
+    expect(
+      previewSet(url, "small", files, new URL("file:///guide/index.html")),
+    ).toBe("photos/abc-320.webp 1x");
+    expect(previewSet(url, "gallery", files, hosted)).toBe(
+      "?space=123&photo=abc-640.webp 1x",
+    );
+    expect(previewSet(url, "card", {}, hosted)).toBe("");
   });
 
   it("keeps the cover once and promotes identified photos of the selected hall", () => {
