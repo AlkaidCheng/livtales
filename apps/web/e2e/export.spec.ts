@@ -98,6 +98,10 @@ test("exports a view as it is shown: the CSV follows the filter and the PDF prin
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/u);
+  // Let the events page finish loading before navigation cancels its requests.
+  await expect(
+    page.getByRole("link", { name: /Kyoto: in November/u }),
+  ).toBeVisible();
   await page.goto(`/events/${event.id}?view=todos`);
   await expect(page.getByText("Book the ryokan")).toBeVisible();
 

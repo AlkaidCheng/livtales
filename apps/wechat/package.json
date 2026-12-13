@@ -46,7 +46,7 @@
     "babel-preset-taro": "4.3.3",
     "postcss": "8.5.34",
     "react-refresh": "0.14.2",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "typescript": "5.9.3",
     "webpack": "5.91.0"
   }
