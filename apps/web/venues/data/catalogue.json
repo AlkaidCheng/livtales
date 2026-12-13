@@ -396,7 +396,8 @@
     "lon": 114.1746,
     "sources": [
       "https://www.marriott.com/en-us/hotels/hkgxr-the-st-regis-hong-kong/events/",
-      "https://www.marriott.com/en-us/hotels/hkgxr-the-st-regis-hong-kong/photos/"
+      "https://www.marriott.com/en-us/hotels/hkgxr-the-st-regis-hong-kong/photos/",
+      "https://www.weddinghk.hk/shops/the-st-regis-hong-kong/"
     ],
     "rooms": [
       {
@@ -418,7 +419,30 @@
         "notes": "Pillar-free."
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Published starting price",
+        "unit": "table",
+        "prices": [14500],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "dinner",
+        "name": "Published starting price",
+        "unit": "table",
+        "prices": [19900],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Private lift from the entrance and car park. Ask about a Chinese dinner or Western lunch in the smaller hall.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgxr-ballroom-banquet-setup-9445%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Astor Ballroom",
@@ -510,7 +534,8 @@
     "lat": 22.2484,
     "lon": 114.1733,
     "sources": [
-      "https://www.marriott.com/en-us/hotels/hkgop-hong-kong-ocean-park-marriott-hotel/events/"
+      "https://www.marriott.com/en-us/hotels/hkgop-hong-kong-ocean-park-marriott-hotel/events/",
+      "https://www.weddinghk.hk/shops/%e9%a6%99%e6%b8%af%e6%b5%b7%e6%b4%8b%e5%85%ac%e5%9c%92%e8%90%ac%e8%b1%aa%e9%85%92%e5%ba%97/"
     ],
     "rooms": [
       {
@@ -546,7 +571,26 @@
         "max": 960
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [10288],
+        "source": 1,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "dinner",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [15988],
+        "source": 1,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Banquet capacities come from the event chart. Ask which partitions allow a private wedding and stage.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgop-ballroom-9416%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Grand Ballroom 1+2+3+5",
@@ -644,7 +688,8 @@
         "room": "The Pool Terrace",
         "source": 3,
         "includes": "3–5 pm for up to 50, with afternoon tea, soft drinks and a changing room.",
-        "maxGuests": 50
+        "maxGuests": 50,
+        "referenceOnly": true
       }
     ],
     "notes": "Weekend and public holiday lunch, 11 am–2.30 pm. Confirm minimum spend and which ballroom sections qualify.",
@@ -670,7 +715,9 @@
     "lon": 114.1652,
     "sources": [
       "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/weddings/",
-      "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/"
+      "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/",
+      "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91conrad-hong-kong-grand-ballroom/",
+      "https://www.weddinghk.hk/shops/%e9%a6%99%e6%b8%af%e6%b8%af%e9%ba%97%e9%85%92%e5%ba%97/"
     ],
     "rooms": [
       {
@@ -714,7 +761,63 @@
         "notes": "Victoria Harbour views."
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [12888],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "dinner",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [16888],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "lunch",
+        "name": "Western",
+        "unit": "person",
+        "prices": [1200],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "dinner",
+        "name": "Western",
+        "unit": "person",
+        "prices": [1380],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "lunch",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [1088],
+        "source": 2,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "offers": [
       "Western set lunch and dinner benefits start at 60 guests, including one bottle per table corkage-free."
     ],
@@ -831,7 +934,8 @@
     "sources": [
       "https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/celebrate",
       "https://press.mandarinoriental.com/wp-content/uploads/2025/11/b0c9951466bf9153128ad6fdf5072d29.pdf#page=53",
-      "https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/meet"
+      "https://www.mandarinoriental.com/en/hong-kong/victoria-harbour/meet",
+      "https://www.weddinghk.hk/shops/mandarin-oriental-hong-kong/"
     ],
     "rooms": [
       {
@@ -843,7 +947,17 @@
         "notes": "Daylight, movable partitions and harbour views."
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [18388],
+        "source": 3,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Ask the wedding team about a private layout for a smaller group and the venue styling charge.",
     "photo": "https://www.hkwvdb.com/venue-photo/Mandarin%20Oriental%20Hotel/photo/Mandarin-Oriental-Hotel-wedding-02.jpg",
     "photoSource": "https://www.hkwvdb.com/en/wedding-venues-details/mandarin-oriental-hotel/62",
@@ -859,7 +973,15 @@
     "lat": 22.2614,
     "lon": 114.1294,
     "sources": [
-      "https://www.marriott.com/en-us/hotels/hkgmd-le-meridien-hong-kong-cyberport/events/"
+      "https://www.marriott.com/en-us/hotels/hkgmd-le-meridien-hong-kong-cyberport/events/",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=1",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=3",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=7",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=8",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=9",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=12",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=14",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Wedding-Menus-2026-updated.pdf#page=15"
     ],
     "rooms": [
       {
@@ -886,9 +1008,144 @@
       {
         "name": "Ocean",
         "max": 30
+      },
+      {
+        "name": "Sunset & Sunset Salon"
+      },
+      {
+        "name": "Umami Garden"
+      },
+      {
+        "name": "Poolside"
+      },
+      {
+        "name": "The Lawn, Cyberport"
+      },
+      {
+        "name": "The Podium, Cyberport"
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [10388, 11388],
+        "source": 1,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "dinner",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [12888, 14888, 16888, 18888],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "lunch",
+        "name": "Chinese vegetarian",
+        "unit": "person",
+        "prices": [880],
+        "source": 3,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "dinner",
+        "name": "Chinese vegetarian",
+        "unit": "person",
+        "prices": [1080],
+        "source": 4,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "both",
+        "name": "Western",
+        "unit": "person",
+        "prices": [988, 1088, 1188],
+        "source": 5,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "both",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [1088, 1288],
+        "source": 6,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Ceremony package",
+        "unit": "event",
+        "prices": [38000],
+        "source": 7,
+        "room": "Sunset & Sunset Salon",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Ceremony package",
+        "unit": "event",
+        "prices": [48000],
+        "source": 7,
+        "room": "Umami Garden",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Ceremony package",
+        "unit": "event",
+        "prices": [88000],
+        "source": 7,
+        "room": "Poolside",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Ceremony package",
+        "unit": "event",
+        "prices": [58000],
+        "source": 8,
+        "room": "The Lawn, Cyberport",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Ceremony package",
+        "unit": "event",
+        "prices": [108000],
+        "source": 8,
+        "room": "The Podium, Cyberport",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      }
+    ],
     "notes": "Pet-friendly wedding options, outdoor ceremony venues and custom catering. Ask about transport for guests.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/md-hkgmd-wedding-34602%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Le Méridien Ballroom",
@@ -913,7 +1170,14 @@
     "lon": 114.1669,
     "sources": [
       "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/weddings",
-      "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/offers/wedding-package-at-jade"
+      "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/offers/wedding-package-at-jade",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Chinese-Lunch-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Chinese-Dinner-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Western-Set-Lunch-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Western-Set-Dinner-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Buffet-Lunch-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Buffet-Dinner-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/FOP_Standard-Wedding-Ceremony-Package-2026.pdf"
     ],
     "rooms": [
       {
@@ -958,6 +1222,113 @@
         "room": "JADE",
         "from": true,
         "includes": "Invitations and guest book. Minimum food and beverage spend varies by date."
+      },
+      {
+        "meal": "lunch",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [13688, 15688, 17688],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12
+      },
+      {
+        "meal": "dinner",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [15388, 19388, 21388, 23388],
+        "source": 3,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12
+      },
+      {
+        "meal": "lunch",
+        "name": "Western",
+        "unit": "person",
+        "prices": [1188, 1288, 1388],
+        "source": 4,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "dinner",
+        "name": "Western",
+        "unit": "person",
+        "prices": [1488, 1688, 1888],
+        "source": 5,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "lunch",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [1288, 1488, 1688],
+        "source": 6,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "dinner",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [1688, 1888, 2088],
+        "source": 7,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      {
+        "meal": "ceremony",
+        "name": "Three-hour ceremony",
+        "unit": "event",
+        "prices": [113888],
+        "source": 8,
+        "room": "The Courtyard",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "baseGuests": 60,
+        "extra": 888,
+        "from": true,
+        "includes": "60 guests included. Additional guests cost HK$888 each before service."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Three-hour ceremony",
+        "unit": "event",
+        "prices": [143888],
+        "source": 8,
+        "room": "Giardino",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "baseGuests": 60,
+        "extra": 888,
+        "from": true,
+        "includes": "60 guests included. Additional guests cost HK$888 each before service."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Three-hour ceremony",
+        "unit": "event",
+        "prices": [143888],
+        "source": 8,
+        "room": "Satay Inn",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "baseGuests": 60,
+        "extra": 888,
+        "from": true,
+        "includes": "60 guests included. Additional guests cost HK$888 each before service."
       }
     ],
     "notes": "Compare the eight-table Pavilion with JADE. Allow for onward transport from Ocean Park station.",
@@ -971,7 +1342,10 @@
       "text": "The Fullerton Ballroom shows white linens and pink and red flowers. The Giardino lawn uses a peach floral arch. The Pavilion shows white and green tables.",
       "source": "https://document-tc.galaxy.tf/wdpdf-2agg5nv4vo6lpam2131q3loiq/file.pdf#page=1",
       "related": "https://document-tc.galaxy.tf/wdpdf-2agg5nv4vo6lpam2131q3loiq/file.pdf#page=2"
-    }
+    },
+    "offers": [
+      "The Chinese lunch package lists benefits from six tables of 12, with extra benefits from ten tables. Confirm room-specific spending requirements."
+    ]
   },
   {
     "id": "east-hong-kong",
@@ -1402,11 +1776,15 @@
     "sources": [
       "https://theharbourview.com.hk/en/offer-detail/wedding-packages",
       "https://theharbourview.com.hk/wp-content/uploads/2026/11/Chinese-Wedding-Lunch-Package-2027.pdf",
-      "https://theharbourview.com.hk/wp-content/uploads/2026/11/Chinese-Wedding-Dinner-Package-2027.pdf"
+      "https://theharbourview.com.hk/wp-content/uploads/2026/11/Chinese-Wedding-Dinner-Package-2027.pdf",
+      "https://plantoo.com.hk/listing/%e7%81%a3%e6%99%af%e5%9c%8b%e9%9a%9b-the-harbourview-%e5%ae%b4%e6%9c%83%e5%a0%b4%e5%9c%b0-the-function-room/",
+      "https://plantoo.com.hk/wp-content/uploads/2026/02/Wedding-Lunch-Buffet-Package-2026.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2026/02/Wedding-Dinner-Buffet-Package-2026.pdf"
     ],
     "rooms": [
       {
-        "name": "The Function Room"
+        "name": "The Function Room",
+        "tables": 12
       },
       {
         "name": "The Terrace",
@@ -1439,6 +1817,30 @@
         "minTables": 6,
         "room": "The Function Room",
         "includes": "6–11 pm, backdrop, three hours of soft drinks and orange juice."
+      },
+      {
+        "meal": "lunch",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [768, 868],
+        "source": 4,
+        "room": "The Function Room",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "minGuests": 50
+      },
+      {
+        "meal": "dinner",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [988, 1188],
+        "source": 5,
+        "room": "The Function Room",
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "minGuests": 50
       }
     ],
     "notes": "Exhibition Centre Exit B3 or Wan Chai Exit A5. Beer +$880 per table or beer and wine +$1,280 before service.",
@@ -1448,7 +1850,10 @@
       "colors": ["brown"],
       "text": "The Function Room combines natural timber panelling with earth-toned furnishings.",
       "source": "https://theharbourview.com.hk/celebrations/"
-    }
+    },
+    "offers": [
+      "Buffet upgrade to free-flow beer for HK$88 per guest, or beer and house wines for HK$128, plus 10%."
+    ]
   },
   {
     "id": "hopewell",
@@ -1709,12 +2114,16 @@
       "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/weddings",
       "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/hkggh/documents/zh_hk/special-events/weddings/Wedding-Lunch-Packages-2026.pdf",
       "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/hkggh/documents/zh_hk/special-events/weddings/Wedding-Dinner-Packages-2026.pdf",
-      "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/hkggh/documents/zh_hk/special-events/weddings/Wedding-Ceremony-Packages.pdf"
+      "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/hkggh/documents/zh_hk/special-events/weddings/Wedding-Ceremony-Packages.pdf",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%90%9b%e6%82%85%e9%85%92%e5%ba%97-grand-hyatt-hong-kong-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-grand-ballroom/",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Grand-Hyatt-Pkg-Wedding-Dinner2026.pdf",
+      "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/hkggh/documents/en_US/home/Grand-Hyatt-Hong-Kong-Event-Venues-Floorplan.pdf"
     ],
     "rooms": [
       {
         "name": "Poolhouse",
-        "notes": "Semi-outdoor space overlooking gardens and pool."
+        "notes": "Semi-outdoor space overlooking gardens and pool.",
+        "max": 96
       },
       {
         "name": "Residence – Drawing Room",
@@ -1735,7 +2144,8 @@
       },
       {
         "name": "Grand Ballroom",
-        "notes": "Crystal chandelier and private foyer."
+        "notes": "Crystal chandelier and private foyer. The ballroom seats 600 for private dining. Plantoo lists minimum spends of HK$210,000 for lunch and HK$285,000 for dinner. Reconfirm for your date.",
+        "max": 600
       }
     ],
     "rates": [
@@ -1795,7 +2205,7 @@
       }
     ],
     "offers": [
-      "Dinner benefits from five tables include a harbour-view room, fresh flowers, tea set and butler."
+      "Dinner from five tables includes a harbour-view room for one night, a display cake and floral centrepieces. Check the beverage package separately."
     ],
     "notes": "Chinese menus seat 10–12 per table. Beverage packages and minimum charges depend on the booking.",
     "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/10/13/0126/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.jpg/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.16x9.jpg?imwidth=2560",
@@ -1823,25 +2233,29 @@
       "https://www.hyatt.com/content/dam/hotel/propertysites/assets/centric/hkgct/documents/en_us/special-events/wedding/Wedding-Brochure.pdf#page=7",
       "https://www.hyatt.com/content/dam/hotel/propertysites/assets/centric/hkgct/documents/en_us/special-events/wedding/Wedding-Brochure.pdf#page=8",
       "https://www.hyatt.com/content/dam/hotel/propertysites/assets/centric/hkgct/documents/en_us/special-events/wedding/Wedding-Brochure-EN.pdf#page=7",
-      "https://www.hyatt.com/content/dam/hotel/propertysites/assets/centric/hkgct/documents/en_us/special-events/wedding/Wedding-Brochure-EN.pdf#page=8"
+      "https://www.hyatt.com/content/dam/hotel/propertysites/assets/centric/hkgct/documents/en_us/special-events/wedding/Wedding-Brochure-EN.pdf#page=8",
+      "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91hyatt-centric-victoria-harbour-hong-kong-cruise/",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e7%b6%ad%e6%b8%af%e5%87%b1%e6%82%85%e5%b0%9a%e8%90%83%e9%85%92%e5%ba%97-hyatt-centric-victoria-harbour-hong-kong-%e5%b0%9a%e8%90%83%e8%bb%92-one-duck-lane/",
+      "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91hyatt-centric-victoria-harbour-hong-kong-upper-farm/",
+      "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91hyatt-centric-victoria-harbour-hong-kong-sichuan-verandah/"
     ],
     "rooms": [
       {
         "name": "Cruise",
         "max": 90,
-        "notes": "Rooftop restaurant and terrace. Existing wedding layout."
+        "notes": "Rooftop restaurant and terrace. Existing wedding layout. Plantoo lists a 2026 minimum from HK$98,000. Confirm the meal period and inclusions."
       },
       {
         "name": "One Duck Lane",
-        "notes": "Harbour views and full-height windows."
+        "notes": "Harbour views and full-height windows. Plantoo lists a 2026 minimum from HK$78,000. Confirm the meal period and inclusions."
       },
       {
         "name": "Sichuan Verandah",
-        "notes": "Conservatory style with an adjoining garden terrace."
+        "notes": "Conservatory style with an adjoining garden terrace. Plantoo lists a 2026 minimum from HK$48,000. Confirm the meal period and inclusions."
       },
       {
         "name": "Upper Farm",
-        "notes": "Pet-friendly outdoor ceremony space."
+        "notes": "Pet-friendly outdoor ceremony space. Plantoo lists a 2026 minimum from HK$38,000. Confirm the meal period and inclusions."
       }
     ],
     "rates": [
@@ -1914,7 +2328,8 @@
         "seats": 12,
         "until": "2025-12-31",
         "room": "Canton Room",
-        "includes": "Tables of 10–12. Soft drinks, orange juice and beer."
+        "includes": "Tables of 10–12. Soft drinks, orange juice and beer.",
+        "referenceOnly": true
       },
       {
         "meal": "both",
@@ -1926,7 +2341,8 @@
         "seats": 12,
         "until": "2025-12-31",
         "room": "Canton Room",
-        "includes": "Tables of 10–12. Soft drinks, orange juice and beer."
+        "includes": "Tables of 10–12. Soft drinks, orange juice and beer.",
+        "referenceOnly": true
       }
     ],
     "notes": "The linked menu expired in 2025. Ask for the current five-table and twelve-table benefits.",
@@ -1984,7 +2400,8 @@
         "unit": "table",
         "seats": 12,
         "until": "2026-09-10",
-        "includes": "2 hours of soft drinks, orange juice and beer"
+        "includes": "2 hours of soft drinks, orange juice and beer",
+        "referenceOnly": true
       }
     ],
     "notes": "Kino has a 50-seat cinema. Confirm which banquet spaces accept the Chinese lunch menus.",
@@ -2188,6 +2605,10 @@
       {
         "name": "Grand Ballroom I–III",
         "tables": 40
+      },
+      {
+        "name": "Rooftop garden",
+        "notes": "Plantoo lists a HK$25,088 ceremony minimum for the rooftop garden. Confirm dates and terms."
       }
     ],
     "rates": [
@@ -2220,7 +2641,8 @@
       "https://www.royalplaza.com.hk/events/weddings/",
       "https://www.royalplaza.com.hk/capacity-and-floor-plan/",
       "https://www.royalplaza.com.hk/wp-content/uploads/2026ChineseWeddingLunchCoverMenu.pdf",
-      "https://www.royalplaza.com.hk/wp-content/uploads/2026ChineseWeddingDinnerCoverMenu.pdf#page=1"
+      "https://www.royalplaza.com.hk/wp-content/uploads/2026ChineseWeddingDinnerCoverMenu.pdf#page=1",
+      "https://plantoo.com.hk/listing/%e5%b8%9d%e4%ba%ac%e9%85%92%e5%ba%97-royal-plaza-hotel-%e6%b7%b1%e5%bf%83%e8%96%88/"
     ],
     "photo": "https://www.royalplaza.com.hk/wp-content/uploads/wedding-grand-ballroom-800x450-1.webp",
     "decor": {
@@ -2741,13 +3163,24 @@
         "max": 360
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [12888],
+        "source": 3,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "The Ching Terrace gallery shows a wedding setup. Check the rain arrangements for a terrace ceremony.",
     "offers": ["Pillar-free Grand Ballroom", "Natural light in Sung"],
     "sources": [
       "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/weddings/",
       "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/events/",
-      "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/photos/"
+      "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/photos/",
+      "https://www.weddinghk.hk/shops/%e9%a6%99%e6%b8%af%e5%96%9c%e4%be%86%e7%99%bb%e9%85%92%e5%ba%97/"
     ],
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsi-ching-room--31477-25909:Feature-Hor?wid=1920&fit=constrain",
     "photoRoom": "Ching",
@@ -2779,7 +3212,7 @@
       {
         "name": "Salisbury Room",
         "max": 144,
-        "notes": "Combined rooms 1–3."
+        "notes": "Plantoo quotes 120 banquet seats and 200 for cocktails. Check the floor plan for the hotel’s larger layout."
       },
       {
         "name": "Salisbury Foyer",
@@ -2801,7 +3234,8 @@
       "https://www.peninsula.com/en/hong-kong/events/hotel-wedding-venues",
       "https://www.peninsula.com/en/hong-kong/special-offers/weddings/2026-wedding-offer",
       "https://www.peninsula.com/en/newsroom/hong-kong/news/20260213-wedding-showcase-2026",
-      "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-en-12072024.pdf#page=8"
+      "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-en-12072024.pdf#page=8",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%8d%8a%e5%b3%b6%e9%85%92%e5%ba%97-the-peninsula-hotels-%e5%88%a9%e5%a3%ab%e5%bb%b3-salisbury-room/"
     ],
     "photo": "https://www.peninsula.com/-/media/01-hong-kong-property/wedding-1074-2.jpg",
     "decor": {
@@ -2825,27 +3259,127 @@
     "rooms": [
       {
         "name": "Salons",
-        "notes": "Event capacity up to 80. Check the banquet layout."
+        "notes": "Banquet seating varies by salon. Salon III lists reception capacity only."
       },
       {
-        "name": "Pavilion Hall"
+        "name": "Pavilion Hall",
+        "max": 160,
+        "notes": "Plantoo lists tables from HK$19,880. Confirm meal period, party size and current terms."
       },
       {
-        "name": "The Gallery"
+        "name": "The Gallery",
+        "notes": "Gallery 301–303 seats 156 for banquet rounds. The wedding plan with a stage shows ten tables of 10–12. Ask for the layout that matches your setup."
       },
       {
-        "name": "Botanical Kitchen"
+        "name": "Botanical Kitchen",
+        "notes": "The hotel lists 100 for events. Confirm seated capacity."
       },
       {
-        "name": "Grand Ballroom"
+        "name": "Grand Ballroom",
+        "max": 780,
+        "notes": "1,000 m² pillarless ballroom with a foyer and lawn access. Up to 780 for banquet rounds, or 800 for a reception."
+      },
+      {
+        "name": "Salon I",
+        "max": 50
+      },
+      {
+        "name": "Salon II",
+        "max": 80
+      },
+      {
+        "name": "Salon IV",
+        "max": 32
+      },
+      {
+        "name": "Gallery 301",
+        "max": 26
+      },
+      {
+        "name": "Gallery 302",
+        "max": 91
+      },
+      {
+        "name": "Gallery 303",
+        "max": 39
+      },
+      {
+        "name": "Gallery 304",
+        "max": 52
+      },
+      {
+        "name": "Gallery 301–302",
+        "max": 117
+      },
+      {
+        "name": "Gallery 302–303",
+        "max": 130
+      },
+      {
+        "name": "Gallery 301–303",
+        "max": 156
+      },
+      {
+        "name": "Grand Ballroom North",
+        "max": 468
+      },
+      {
+        "name": "Grand Ballroom South",
+        "max": 195
+      },
+      {
+        "name": "Victoria Suite",
+        "max": 10
+      },
+      {
+        "name": "The Orangery",
+        "max": 20
+      },
+      {
+        "name": "The Lawn",
+        "notes": "96 in theatre layout or 120 standing. Ask about a rain backup."
       }
     ],
-    "rates": [],
-    "notes": "The venue directory lists general event limits. Request seated wedding plans for the salons and Botanical Kitchen.",
-    "offers": ["Custom menus and cakes", "Outdoor lawn"],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [19880],
+        "source": 4,
+        "room": "Pavilion Hall",
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "lunch",
+        "room": "Gallery 301–303",
+        "name": "Historical six-course Chinese lunch",
+        "unit": "table",
+        "seats": 12,
+        "prices": [17980],
+        "service": 10,
+        "source": 6,
+        "until": "2025-12-31",
+        "includes": "10–12 guests per table. Three hours of soft drinks, juice, water, beer and house wine. The menu itself says 2025 despite the 2026 filename.",
+        "referenceOnly": true
+      }
+    ],
+    "notes": "18 Salisbury Road, Victoria Dockside. Capacities below are for banquet rounds unless stated. Combined rooms overlap their sections. Plantoo lists a HK$270,000 package minimum. Confirm the room, date and service charge before budgeting.",
+    "offers": [
+      "Custom menus and cakes on request",
+      "Outdoor lawn available subject to booking"
+    ],
     "sources": [
       "https://www.rosewoodhotels.com/en/hong-kong/events/weddings",
-      "https://www.rosewoodhotels.com/en/hong-kong/events/event-space-listing"
+      "https://www.rosewoodhotels.com/en/hong-kong/events/event-space-listing",
+      "https://m.rosewoodhotels.com/en/hong-kong/meetings-and-events/capacity-chart",
+      "https://www.rosewoodhotels.com/en/hong-kong/events/event-space-listing/botanical-kitchen",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e7%91%b0%e9%ba%97%e9%85%92%e5%ba%97-rosewood-hong-kong-%e9%ba%97%e5%ba%9c-pavilion-hall/",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e7%91%b0%e9%ba%97%e9%85%92%e5%ba%97-rosewood-hong-kong-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-grand-ballroom/",
+      "https://plantoo.com.hk/wp-content/uploads/2025/12/RWHK-2026-Chinese-Wedding-Lunch-Package_Gallery-301-303.pdf#page=6",
+      "https://www.rosewoodhotels.com/zh-CN/hong-kong/events/event-space-listing/grand-ballroom",
+      "https://plantoo.com.hk/wp-content/uploads/2025/12/Gallery-301-303_10-Rounds-of-10-12-guests-with-stage.pdf"
     ],
     "photo": "https://picasso.rosewoodhotelgroup.com/transform/37e2f2da-0869-48bd-8389-547934fe60de/RWHKG_3-0_Brand-com_Assets_Facilities_Events_Pavilion-Hall",
     "photoRoom": "Pavilion Hall",
@@ -2925,16 +3459,59 @@
         "name": "Centenary",
         "tables": 28,
         "notes": "Wedding FAQ limit. The events chart lists 30 tables."
+      },
+      {
+        "name": "Cucina",
+        "notes": "Plantoo lists a minimum of HK$68,000. Confirm which menus are available on the day."
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Western",
+        "unit": "person",
+        "prices": [988, 1088],
+        "source": 4,
+        "room": "Cucina",
+        "service": 10
+      },
+      {
+        "meal": "lunch",
+        "name": "Semi-buffet",
+        "unit": "person",
+        "prices": [1088],
+        "source": 4,
+        "room": "Cucina",
+        "service": 10
+      },
+      {
+        "meal": "dinner",
+        "name": "Western",
+        "unit": "person",
+        "prices": [1288, 1388],
+        "source": 4,
+        "room": "Cucina",
+        "service": 10
+      },
+      {
+        "meal": "dinner",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [1288],
+        "source": 4,
+        "room": "Cucina",
+        "service": 10
+      }
+    ],
     "notes": "Centenary is the largest room. Ask the assigned events specialist for a smaller room and date-specific quotation.",
     "offers": ["Event specialist", "Lift access"],
     "sources": [
       "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/weddings",
       "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/faqs/weddings-and-banquets",
       "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/offers/wedding-bliss-preview",
-      "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/venue-marco-polo-hongkong-hotel"
+      "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/venue-marco-polo-hongkong-hotel",
+      "https://plantoo.com.hk/wp-content/uploads/2025/10/Cucina-Wedding-Lunch-Menu-Canapes-Lunch-and-Dinner.pdf",
+      "https://plantoo.com.hk/listing/%e9%a6%ac%e5%8f%af%e5%ad%9b%e7%be%85%e9%a6%99%e6%b8%af%e9%85%92%e5%ba%97-marco-polo-hong-kong-hotel-cucina/"
     ],
     "photo": "https://www.marcopolohotels.com/getmedia/8e68b1e0-518d-49bf-9e1e-c57af55b1f1f/hkh-events-weddings-venue-3-jade_1000x560.jpg?width=1000&height=560&ext=.jpg",
     "photoRoom": "Jade",
@@ -3370,7 +3947,8 @@
         "seats": 12,
         "until": "2026-08-31",
         "minTables": 6,
-        "includes": "2 hours of soft drinks, orange juice and beer"
+        "includes": "2 hours of soft drinks, orange juice and beer",
+        "referenceOnly": true
       },
       {
         "meal": "dinner",
@@ -3383,7 +3961,8 @@
         "until": "2026-08-31",
         "minTables": 6,
         "from": true,
-        "includes": "3 hours of soft drinks, orange juice and beer"
+        "includes": "3 hours of soft drinks, orange juice and beer",
+        "referenceOnly": true
       }
     ],
     "notes": "These six-table offers have expired. Check current room eligibility, food and beverage minimums and excluded dates.",
@@ -3468,11 +4047,17 @@
     ],
     "rates": [],
     "notes": "Confirm the wedding layout for individual Academy sections.",
-    "offers": ["Cantonese banquets", "Western dinners", "Audiovisual system"],
+    "offers": [
+      "Cantonese banquets",
+      "Western dinners",
+      "Audiovisual system",
+      "Plantoo lists a HK$150,000 wedding minimum for Picasso. Ask for the current menu, as the linked brochure is dated 2025."
+    ],
     "sources": [
       "https://www.ihg.com/intercontinental/hotels/us/en/hong-kong/hkghb/hoteldetail/meetings-events",
       "https://www.ihg.com/intercontinental/hotels/cn/zh/hong-kong/hkghb/hoteldetail/meetings-events",
-      "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/InterContinental-Grand-Stanford-Hong-Kong.html"
+      "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/InterContinental-Grand-Stanford-Hong-Kong.html",
+      "https://plantoo.com.hk/listing/intercontinental-grand-stanford-hong-kong-picasso/"
     ],
     "photo": "https://digital.ihg.com/is/image/ihg/intercontinental-hong-kong-4169239583-34x15?fit=fit%2C1&hei=850&op_sharpen=1",
     "photoSource": "https://www.ihg.com/intercontinental/hotels/us/en/hong-kong/hkghb/hoteldetail/meetings-events",
@@ -3777,12 +4362,31 @@
         "notes": "Exclusive cocktail reception venue."
       }
     ],
-    "rates": [],
-    "notes": "The published wedding format is a cocktail reception. Check whether a seated meal is available.",
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Western",
+        "unit": "person",
+        "prices": [688, 788],
+        "source": 2,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "both",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [698, 798],
+        "source": 2,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
+    "notes": "WeddingHK lists set and buffet options. Check whether they are available in Dada, FINDS or another space, and confirm any ceremony fees.",
     "offers": ["Canapés", "Champagne"],
     "sources": [
       "https://www.theluxemanor.com/events/dada-bar-lounge",
-      "https://www.theluxemanor.com/events"
+      "https://www.theluxemanor.com/events",
+      "https://www.weddinghk.hk/shops/the-luxe-manor/",
+      "https://plantoo.com.hk/wp-content/uploads/2026/09/Buffet-Menu-A-The-Luxe-Manor.pdf"
     ],
     "photo": "https://image-tc.galaxy.tf/wijpeg-9bih5fnp9k8xnd9oa8m9bt3kv/dada-bar-lounge-lounge_standard.jpg?crop=222%2C0%2C1156%2C867",
     "photoRoom": "Dada Bar + Lounge",
@@ -4090,12 +4694,23 @@
         "max": 360
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [12500],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Studio 3 seats 96 for dinner. Its reception limit of 180 uses a different layout.",
     "offers": ["Wedding lunch and dinner", "Flexible studio layouts"],
     "sources": [
       "https://www.marriott.com/en-us/hotels/hkgwh-w-hong-kong/events/",
-      "https://www.marriott.com/zh-hk/hotels/hkgwh-w-hong-kong/photos/"
+      "https://www.marriott.com/zh-hk/hotels/hkgwh-w-hong-kong/photos/",
+      "https://www.weddinghk.hk/shops/w-hong-kong/"
     ],
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgwh-wedding-setup-5262:Wide-Hor?wid=1920&fit=constrain",
     "photoRoom": "Great Room",
@@ -4144,12 +4759,23 @@
         "notes": "Level 118 reception venue."
       }
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [15888],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Confirm whether the smaller Jade and Emerald rooms can host the preferred wedding menu.",
     "offers": ["Ballroom chandeliers", "Skyline reception"],
     "sources": [
       "https://www.ritzcarlton.com/en/hotels/hkgkw-the-ritz-carlton-hong-kong/weddings/",
-      "https://www.ritzcarlton.com/en/hotels/hkgkw-the-ritz-carlton-hong-kong/events/"
+      "https://www.ritzcarlton.com/en/hotels/hkgkw-the-ritz-carlton-hong-kong/events/",
+      "https://www.weddinghk.hk/shops/the-ritz-carlton-hong-kong/"
     ],
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/rchkkow_00094_conversion:Wide-Hor?wid=1920&fit=constrain",
     "photoColors": ["champagne", "white", "brown"]
@@ -4855,7 +5481,8 @@
     "rooms": [
       {
         "name": "The Marquee",
-        "max": 192
+        "max": 192,
+        "tables": 16
       },
       {
         "name": "The Verandah · East Wing",
@@ -4868,17 +5495,27 @@
       {
         "name": "The Reading Room",
         "max": 40
+      },
+      {
+        "name": "The Verandah",
+        "tables": 18,
+        "notes": "Whole restaurant with the Front Lawn. Plantoo lists 16–18 tables. Confirm whether separate wings can be booked."
       }
     ],
     "sources": [
       "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor",
       "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor/events-detail/the-verandah",
       "https://www.therepulsebay.com/-/media/trb/05_events/02_weddings/2026/the_repulse_bay_panoramic_party_package_2026.pdf#page=1",
-      "https://www.therepulsebay.com/-/media/trb/05_events/02_weddings/2026/the_repulse_bay_limited_time_wedding_privileges_en.pdf#page=1"
+      "https://www.therepulsebay.com/-/media/trb/05_events/02_weddings/2026/the_repulse_bay_limited_time_wedding_privileges_en.pdf#page=1",
+      "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e8%8a%b1%e5%9c%92%e5%ae%b4%e6%9c%83%e5%b8%b3%e7%af%b7-the-marquee/",
+      "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e9%9c%b2%e5%8f%b0%e9%a4%90%e5%bb%b3-the-verandah/",
+      "https://plantoo.com.hk/wp-content/uploads/2025/09/花園宴會帳篷-package.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/09/露台餐廳-The-Verandah-Wedding-Package.pdf"
     ],
-    "notes": "109 Repulse Bay Road. Ask if wings can be reserved separately. Seaview Terrace and Marquee package lists flowers, microphones and a 56-seat Admiralty coach. Minimum spend applies.",
+    "notes": "109 Repulse Bay Road. Plantoo lists HK$280,000 and HK$300,000 minima plus 10% for its 2025–26 packages. Confirm which date and venue each covers.",
     "offers": [
-      "Expired 15 June 2026. September–December 2026 minimum spend was HK$170,000 up for The Marquee and HK$240,000 up for The Verandah, plus 10%."
+      "Expired 15 June 2026. September–December 2026 minimum spend was HK$170,000 up for The Marquee and HK$240,000 up for The Verandah, plus 10%.",
+      "The Marquee buffet includes up to three hours of drinks at lunch or five at dinner. The brochure also lists a 56-seat Admiralty coach."
     ],
     "decor": {
       "kind": "example",
@@ -5123,7 +5760,8 @@
         "source": 1,
         "service": 0,
         "until": "2026-05-31",
-        "includes": "Three hours of soft drinks and orange juice, AV, linen and display cake. Minimum charge not given."
+        "includes": "Three hours of soft drinks and orange juice, AV, linen and display cake. Minimum charge not given.",
+        "referenceOnly": true
       },
       {
         "name": "Vegetarian set",
@@ -5133,7 +5771,8 @@
         "source": 1,
         "service": 0,
         "until": "2026-05-31",
-        "includes": "Three hours of soft drinks and orange juice, AV, linen and display cake. Minimum charge not given."
+        "includes": "Three hours of soft drinks and orange juice, AV, linen and display cake. Minimum charge not given.",
+        "referenceOnly": true
       },
       {
         "name": "Pearl / Silver buffet",
@@ -5144,7 +5783,8 @@
         "service": 0,
         "until": "2026-05-31",
         "includes": "At least 40 guests. Three hours of soft drinks and orange juice, AV, linen and display cake. Minimum charge not given.",
-        "minGuests": 40
+        "minGuests": 40,
+        "referenceOnly": true
       }
     ],
     "offers": [
@@ -6112,7 +6752,8 @@
         "unit": "person",
         "prices": [680],
         "source": 2,
-        "until": "2025-12-31"
+        "until": "2025-12-31",
+        "referenceOnly": true
       },
       {
         "name": "Five-course tasting · Jul–Dec 2025",
@@ -6120,7 +6761,8 @@
         "unit": "person",
         "prices": [1280],
         "source": 3,
-        "until": "2025-12-31"
+        "until": "2025-12-31",
+        "referenceOnly": true
       }
     ],
     "photoSource": "https://www.maison-es.com/wedding/",
@@ -7963,7 +8605,8 @@
       {
         "name": "Regency Ballroom",
         "tables": 30,
-        "notes": "Flexible from five tables"
+        "notes": "Up to 360 for a banquet or 500 theatre-style. Divides into two rooms. Request the Sha Tin menu directly.",
+        "max": 360
       },
       {
         "name": "Sha Tin 18",
@@ -7974,7 +8617,9 @@
       }
     ],
     "sources": [
-      "https://www.hyatt.com/hyatt-regency/en-US/shahr-hyatt-regency-hong-kong-sha-tin/weddings"
+      "https://www.hyatt.com/hyatt-regency/en-US/shahr-hyatt-regency-hong-kong-sha-tin/weddings",
+      "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e6%b2%99%e7%94%b0%e5%87%b1%e6%82%85%e9%85%92%e5%ba%97-hyatt-regency-hong-kong-sha-tin-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-regency-ballroom-2/",
+      "https://www.weddinghk.hk/shops/hyatt-shatin/"
     ],
     "rates": [
       {
@@ -7985,6 +8630,15 @@
         "source": 0,
         "room": "Sha Tin 18",
         "from": true
+      },
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [14988],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
       }
     ],
     "notes": "Private Chinese dining or a garden ceremony.",
@@ -8021,13 +8675,45 @@
       {
         "name": "Jade Pavilion",
         "max": 216
+      },
+      {
+        "name": "Rose Garden"
       }
     ],
     "sources": [
       "https://www.royalpark.com.hk/events/weddings/",
-      "https://www.royalpark.com.hk/zh-hans/frequently-asked-questions/"
+      "https://www.royalpark.com.hk/zh-hans/frequently-asked-questions/",
+      "https://www.weddinghk.hk/shops/royal-park-hotel/"
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [698],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "dinner",
+        "name": "Buffet",
+        "unit": "person",
+        "prices": [988],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Outdoor ceremony",
+        "unit": "event",
+        "prices": [9888],
+        "source": 2,
+        "room": "Rose Garden",
+        "from": true
+      }
+    ],
     "photo": "https://www.royalpark.com.hk/wp-content/uploads/slide-wedding-2-2.webp",
     "photoSource": "https://www.royalpark.com.hk/events/weddings/"
   },
@@ -8167,11 +8853,64 @@
     ],
     "sources": [
       "https://cdn-cn.regalhotel.com/en/regal-riverside-hotel/promotions/weddings",
-      "https://sccd-cn.regalhotel.com/en/regal-riverside-hotel/Meetings-and-Events"
+      "https://sccd-cn.regalhotel.com/en/regal-riverside-hotel/Meetings-and-Events",
+      "https://plantoo.com.hk/wp-content/uploads/2026/03/Chinese-Wedding-Package-2026.pdf"
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "lunch",
+        "name": "Monday to Friday",
+        "unit": "table",
+        "prices": [6888, 7388],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "lunch",
+        "name": "Weekends and public holidays",
+        "unit": "table",
+        "prices": [7388, 7888],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "both",
+        "name": "Monday to Friday · confirm meal period",
+        "unit": "table",
+        "prices": [8388, 8888, 9388],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "both",
+        "name": "Weekends and public holidays · confirm meal period",
+        "unit": "table",
+        "prices": [8888, 9388, 9888],
+        "source": 2,
+        "service": 10,
+        "start": "2026-01-01",
+        "until": "2026-12-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      }
+    ],
     "photo": "https://cdn-cn.regalhotel.com/sites/regal/files/styles/width_1100/public/2026-06/Image%201_Media%20Image_46.jpg.webp?itok=GhEE5kYn",
-    "photoColors": ["pink", "red"]
+    "photoColors": ["pink", "red"],
+    "offers": [
+      "Five tables qualify for three hours of soft drinks, juice and beer and a HK$8,000 garden ceremony option for 90 minutes. At ten tables the ceremony offer drops to HK$5,000."
+    ]
   },
   {
     "id": "nina-tww",
@@ -8292,7 +9031,8 @@
         "service": 10,
         "until": "2025-12-31",
         "prices": [7388],
-        "source": 1
+        "source": 1,
+        "referenceOnly": true
       }
     ]
   },
@@ -8453,13 +9193,91 @@
       },
       {
         "name": "The Chapel"
+      },
+      {
+        "name": "The Aisle"
+      },
+      {
+        "name": "The Avenue"
       }
     ],
     "sources": [
       "https://pdf.goldcoasthotel.com.hk/2017/website/the-terrace-chinese-lunch.pdf#page=4",
-      "https://pdf.goldcoasthotel.com.hk/2016/website/the-lawn-western-lunch.pdf#page=1"
+      "https://pdf.goldcoasthotel.com.hk/2016/website/the-lawn-western-lunch.pdf#page=1",
+      "https://plantoo.com.hk/wp-content/uploads/2025/12/2026-Mar2027-Chinese-Dinner-Wedding-Package.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/12/Rental-Charge-of-Outdoor-Ceremony-2026-Mar2027.pdf",
+      "https://plantoo.com.hk/wp-content/uploads/2025/12/Rental-Charge-of-Indoor-Ceremony-at-The-Chapel-Terrace-2026-Mar2027.pdf"
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "dinner",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [12988, 13988, 14988, 16388],
+        "source": 2,
+        "room": "Grand Ballroom",
+        "service": 10,
+        "start": "2026-04-01",
+        "until": "2027-03-31",
+        "seats": 12,
+        "includes": "Tables seat 10–12. Estimates use 12 guests per table."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Weekday / weekend and holiday",
+        "unit": "event",
+        "prices": [26800, 31800],
+        "source": 3,
+        "room": "The Aisle",
+        "service": 10,
+        "until": "2027-03-31",
+        "includes": "The higher price applies on weekends and public holidays. Dining is separate."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Weekday / weekend and holiday",
+        "unit": "event",
+        "prices": [30800, 35800],
+        "source": 3,
+        "room": "The Avenue",
+        "service": 10,
+        "until": "2027-03-31",
+        "includes": "The higher price applies on weekends and public holidays. Dining is separate."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Weekday / weekend and holiday",
+        "unit": "event",
+        "prices": [41800, 46800],
+        "source": 3,
+        "room": "The Lawn",
+        "service": 10,
+        "until": "2027-03-31",
+        "includes": "The higher price applies on weekends and public holidays. Dining is separate."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Weekday / weekend and holiday",
+        "unit": "event",
+        "prices": [11800, 14800],
+        "source": 4,
+        "room": "The Chapel",
+        "service": 10,
+        "until": "2027-03-31",
+        "includes": "The higher price applies on weekends and public holidays. Dining is separate."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Weekday / weekend and holiday",
+        "unit": "event",
+        "prices": [23800, 26800],
+        "source": 4,
+        "room": "The Terrace",
+        "service": 10,
+        "until": "2027-03-31",
+        "includes": "The higher price applies on weekends and public holidays. Dining is separate."
+      }
+    ],
     "notes": "Check current garden and terrace arrangements."
   },
   {
@@ -8504,13 +9322,59 @@
       {
         "name": "Grand Ballroom",
         "max": 960
+      },
+      {
+        "name": "Lawn terrace"
+      },
+      {
+        "name": "Outdoor garden"
       }
     ],
     "sources": [
       "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/weddings/",
-      "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/"
+      "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/",
+      "https://www.weddinghk.hk/shops/sheraton-hong-kong-tung-chung/"
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Chinese",
+        "unit": "table",
+        "prices": [6888],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "both",
+        "name": "Western",
+        "unit": "person",
+        "prices": [768],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      },
+      {
+        "meal": "ceremony",
+        "name": "Intimate wedding",
+        "unit": "event",
+        "prices": [50000],
+        "source": 2,
+        "room": "Lawn terrace",
+        "service": 0,
+        "maxGuests": 40
+      },
+      {
+        "meal": "ceremony",
+        "name": "Intimate wedding",
+        "unit": "event",
+        "prices": [80000],
+        "source": 2,
+        "room": "Outdoor garden",
+        "service": 0,
+        "maxGuests": 80
+      }
+    ],
     "notes": "Confirm wedding service for the smaller meeting rooms.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsc-ballroom-foyer-entra31196-36121",
     "photoColors": ["white", "green"],
@@ -8650,9 +9514,20 @@
     ],
     "sources": [
       "https://www.aubergediscoverybay.com/en-us/weddings/grand-azure",
-      "https://cdn-assets.aubergediscoverybay.com/assets/60a6f436-065f-4a2c-9716-7aef394a1753#page=20"
+      "https://cdn-assets.aubergediscoverybay.com/assets/60a6f436-065f-4a2c-9716-7aef394a1753#page=20",
+      "https://www.weddinghk.hk/shops/auberge-discovery-bay/"
     ],
-    "rates": [],
+    "rates": [
+      {
+        "meal": "both",
+        "name": "Directory rate · confirm meal period",
+        "unit": "table",
+        "prices": [14488],
+        "source": 2,
+        "from": true,
+        "includes": "Directory reference. Confirm dates, service charge, table size and minimum spend."
+      }
+    ],
     "notes": "Three possible partitions. Ask about the smallest private setup.",
     "photo": "https://cdn-assets.aubergediscoverybay.com/assets/03392acb-4f8b-4381-b167-8d83f1abc97c?key=full",
     "photoSource": "https://www.aubergediscoverybay.com/zh-tw/weddings/grand-azure",

@@ -541,6 +541,10 @@
     {
       "platform": "Instagram",
       "source": "https://www.instagram.com/theharbourviewhk"
+    },
+    {
+      "platform": "Facebook",
+      "source": "https://www.facebook.com/TheHarbourviewHongKong"
     }
   ],
   "hari": [
@@ -593,6 +597,10 @@
     {
       "platform": "Instagram",
       "source": "https://www.instagram.com/hyattshatin"
+    },
+    {
+      "platform": "Facebook",
+      "source": "https://www.facebook.com/HyattRegencyShaTin"
     }
   ],
   "hyatt-centric": [

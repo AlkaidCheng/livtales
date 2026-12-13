@@ -564,6 +564,30 @@
       "url": "https://theharbourview.com.hk/en/assets/img/celebration/1707213825_fadf5b73c0eb4f3960b1.jpg",
       "source": "https://theharbourview.com.hk/en/celebrations",
       "room": "The Terrace"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/09/the-harbourview-function-room5.jpg?resize=1200%2C728&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e7%81%a3%e6%99%af%e5%9c%8b%e9%9a%9b-the-harbourview-%e5%ae%b4%e6%9c%83%e5%a0%b4%e5%9c%b0-the-function-room/",
+      "colors": ["white", "champagne"],
+      "room": "The Function Room"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/09/the-harbourview-function-room3.jpg?resize=1200%2C795&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e7%81%a3%e6%99%af%e5%9c%8b%e9%9a%9b-the-harbourview-%e5%ae%b4%e6%9c%83%e5%a0%b4%e5%9c%b0-the-function-room/",
+      "colors": ["white"],
+      "room": "The Function Room"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/08/%E7%81%A3%E6%99%AF%E5%9C%8B%E9%9A%9B-The-Harbourview-The-Terrace-1.jpeg?resize=1200%2C900&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e7%81%a3%e6%99%af%e5%9c%8b%e9%9a%9b-the-harbourview-the-terrace/",
+      "colors": ["white", "blue"],
+      "room": "The Terrace"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/08/%E7%81%A3%E6%99%AF%E5%9C%8B%E9%9A%9B-The-Harbourview-The-Terrace-2.jpeg?resize=1200%2C900&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e7%81%a3%e6%99%af%e5%9c%8b%e9%9a%9b-the-harbourview-the-terrace/",
+      "colors": ["white"],
+      "room": "The Terrace"
     }
   ],
   "hopewell": [
@@ -662,6 +686,30 @@
       "url": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/10/13/0126/HKGGH-P1569-Poolhouse-Wedding-Ceremony.jpg/HKGGH-P1569-Poolhouse-Wedding-Ceremony.16x9.jpg?imwidth=2560",
       "source": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/weddings",
       "room": "Poolhouse"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/JoyceDominic_HL0121.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%90%9b%e6%82%85%e9%85%92%e5%ba%97-grand-hyatt-hong-kong-%e6%b2%81%e5%9c%92-the-poolhouse/",
+      "colors": ["green", "white"],
+      "room": "Poolhouse"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/JoyceDominic_HL0102-1.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%90%9b%e6%82%85%e9%85%92%e5%ba%97-grand-hyatt-hong-kong-%e6%b2%81%e5%9c%92-the-poolhouse/",
+      "colors": ["white", "green"],
+      "room": "Poolhouse"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/1-Grand-Hyatt-Hong-Kong-Wedding-Grand-Ballroom-1-1-1024x683-1.jpg?resize=1024%2C683&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%90%9b%e6%82%85%e9%85%92%e5%ba%97-grand-hyatt-hong-kong-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-grand-ballroom/",
+      "colors": ["lavender", "champagne"],
+      "room": "Grand Ballroom"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/Grand-Hyatt-Hong-Kong-P1263-Grand-Ballroom-Setup.16x9.webp?resize=1200%2C675&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e5%90%9b%e6%82%85%e9%85%92%e5%ba%97-grand-hyatt-hong-kong-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-grand-ballroom/",
+      "colors": ["lavender", "blue"],
+      "room": "Grand Ballroom"
     }
   ],
   "hyatt-centric": [
@@ -684,6 +732,30 @@
     {
       "url": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2025/12/30/0357/HKGCT-P0398-One-Duck-Lane-Private-Room-With-Nighttime-Harbour.jpg/HKGCT-P0398-One-Duck-Lane-Private-Room-With-Nighttime-Harbour.16x9.jpg?imwidth=2560",
       "source": "https://www.hyatt.com/hyatt-centric/en-US/hkgct-hyatt-centric-victoria-harbour-hong-kong/weddings",
+      "room": "One Duck Lane"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/07/Cruise-1.jpg?resize=1024%2C683&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91hyatt-centric-victoria-harbour-hong-kong-cruise/",
+      "colors": ["pink", "white"],
+      "room": "Cruise"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/07/Cruise-2.jpg?resize=1024%2C683&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e3%80%90%e5%a9%9a%e5%ae%b4%e5%a0%b4%e5%9c%b0%e3%80%91hyatt-centric-victoria-harbour-hong-kong-cruise/",
+      "colors": ["pink"],
+      "room": "Cruise"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2026/04/%E5%B0%9A%E8%90%83%E8%BB%92-6.jpg?resize=683%2C1024&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e7%b6%ad%e6%b8%af%e5%87%b1%e6%82%85%e5%b0%9a%e8%90%83%e9%85%92%e5%ba%97-hyatt-centric-victoria-harbour-hong-kong-%e5%b0%9a%e8%90%83%e8%bb%92-one-duck-lane/",
+      "colors": ["red"],
+      "room": "One Duck Lane"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2026/04/%E5%B0%9A%E8%90%83%E8%BB%92-5.jpg?resize=1024%2C683&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e7%b6%ad%e6%b8%af%e5%87%b1%e6%82%85%e5%b0%9a%e8%90%83%e9%85%92%e5%ba%97-hyatt-centric-victoria-harbour-hong-kong-%e5%b0%9a%e8%90%83%e8%bb%92-one-duck-lane/",
+      "colors": ["brown", "champagne"],
       "room": "One Duck Lane"
     }
   ],
@@ -811,6 +883,18 @@
     {
       "url": "https://www.royalplaza.com.hk/wp-content/uploads/events-banner.webp",
       "source": "https://www.royalplaza.com.hk/capacity-and-floor-plan/"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/07/RoyalPlazaHotel-.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e5%b8%9d%e4%ba%ac%e9%85%92%e5%ba%97-royal-plaza-hotel-%e6%b7%b1%e5%bf%83%e8%96%88/",
+      "colors": ["white", "green"],
+      "room": "Rooftop garden"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/07/RoyalPlazaHotel-1.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e5%b8%9d%e4%ba%ac%e9%85%92%e5%ba%97-royal-plaza-hotel-%e6%b7%b1%e5%bf%83%e8%96%88/",
+      "colors": ["white"],
+      "room": "Rooftop garden"
     }
   ],
   "hotel-icon": [
@@ -1119,7 +1203,8 @@
     },
     {
       "url": "https://picasso.rosewoodhotelgroup.com/transform/b66cc0fd-6637-4d35-81ca-83b26ed1abe7/RWHKG_3-0_Brand-com_Assets_Facilities_Wedding_3F-The-Lawn_2",
-      "source": "https://www.rosewoodhotels.com/en/hong-kong/events/weddings"
+      "source": "https://www.rosewoodhotels.com/en/hong-kong/events/weddings",
+      "room": "The Lawn"
     }
   ],
   "gateway": [
@@ -1777,6 +1862,36 @@
       "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/celebration-venues",
       "room": "The Marquee",
       "colors": ["white"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/marqueewedding1.jpg?resize=1000%2C720&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e8%8a%b1%e5%9c%92%e5%ae%b4%e6%9c%83%e5%b8%b3%e7%af%b7-the-marquee/",
+      "colors": ["white", "champagne"],
+      "room": "The Marquee"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/marqueewedding3.jpg?resize=1000%2C720&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e8%8a%b1%e5%9c%92%e5%ae%b4%e6%9c%83%e5%b8%b3%e7%af%b7-the-marquee/",
+      "colors": ["white"],
+      "room": "The Marquee"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/TheMarquee1.jpg?resize=1000%2C720&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e8%8a%b1%e5%9c%92%e5%ae%b4%e6%9c%83%e5%b8%b3%e7%af%b7-the-marquee/",
+      "colors": ["white", "blue"],
+      "room": "The Marquee"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/3107-RPL-1779.jpg?resize=1200%2C1286&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e9%9c%b2%e5%8f%b0%e9%a4%90%e5%bb%b3-the-verandah/",
+      "colors": ["white", "green"],
+      "room": "The Verandah"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2021/06/3107-RPL-0426.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%b7%ba%e6%b0%b4%e7%81%a3%e5%bd%b1%e7%81%a3%e5%9c%92-the-repulse-bay-%e9%9c%b2%e5%8f%b0%e9%a4%90%e5%bb%b3-the-verandah/",
+      "colors": ["white", "champagne"],
+      "room": "The Verandah"
     }
   ],
   "louise": [
@@ -2082,6 +2197,26 @@
       "source": "https://www.clubone.com.hk/clubone_event/venue/tv/index.php",
       "room": "Peninsula Ballroom",
       "colors": ["white", "champagne"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/01/ClubONE_%E7%B6%AD%E6%B8%AF%E7%9A%87%E5%AE%B42.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-the-victoria/",
+      "colors": ["brown", "champagne"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/01/ClubONE_%E7%B6%AD%E6%B8%AF%E7%9A%87%E5%AE%B47.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-the-victoria/",
+      "colors": ["white", "green"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/01/ClubONE_%E7%B6%AD%E6%B8%AF%E7%9A%87%E5%AE%B49.jpg?resize=1200%2C707&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-the-victoria/",
+      "colors": ["white", "champagne"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/01/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-10-06-15.22.58.png?resize=1055%2C650&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-the-victoria/",
+      "colors": ["white"]
     }
   ],
   "club-sky": [
@@ -2126,6 +2261,16 @@
       "url": "https://www.clubone.com.hk/assets/uploads/article/202303/RB_left_bottom.jpg",
       "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E6%B7%BA%E6%B0%B4%E7%81%A3/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html",
       "colors": ["white", "champagne", "brown"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/07/ClubONE_%E6%B7%BA%E6%B0%B4%E7%81%A31.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%9c%83%e6%89%801%e5%8f%b7%e6%b7%ba%e6%b0%b4%e7%81%a3-clubone-repulse-bay/",
+      "colors": ["green", "white"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/07/ClubONE_%E6%B7%BA%E6%B0%B4%E7%81%A322.jpg?resize=1200%2C722&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e6%9c%83%e6%89%801%e5%8f%b7%e6%b7%ba%e6%b0%b4%e7%81%a3-clubone-repulse-bay/",
+      "colors": ["white", "green"]
     }
   ],
   "club-parc": [
@@ -2150,6 +2295,24 @@
       "source": "https://www.clubone.com.hk/articles/%E5%A9%9A%E5%AE%B4-Parc88.html",
       "room": "Parc88",
       "colors": ["white", "green", "champagne"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2024/02/Parc88_1.jpg?resize=1200%2C789&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-parc88/",
+      "colors": ["green"],
+      "room": "Parc88"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2024/02/Parc88_3.jpg?resize=1200%2C789&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-parc88/",
+      "colors": ["green", "white"],
+      "room": "Parc88"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2024/02/Parc88_4.jpg?resize=1200%2C792&ssl=1",
+      "source": "https://plantoo.com.hk/listing/clubone-parc88/",
+      "colors": ["champagne", "white"],
+      "room": "Parc88"
     }
   ],
   "club-grand": [
@@ -2349,6 +2512,24 @@
       "source": "https://hk.ulifestyle.com.hk/activity/detail/118476/%E5%A4%A7%E5%9F%94%E7%BE%8E%E9%A3%9F-%E5%A4%A7%E5%9F%94%E5%B0%8F%E7%99%BD%E9%B7%BA%E9%A4%90%E5%BB%B3billow-3000%E5%91%8E%E7%B4%94%E7%99%BD%E6%AD%90%E9%99%B8%E9%A2%A8%E6%B9%96%E9%82%8A%E5%B0%8F%E5%B1%8B%E9%A3%BD%E8%A6%BD%E7%99%BD%E9%B7%BA%E6%B9%96%E6%AD%8E%E7%89%B9%E8%89%B2%E5%A4%9A%E5%9C%8B%E8%8F%9C",
       "room": "Billow",
       "colors": ["white", "brown"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/Le-Vow.jpg?resize=1131%2C1600&ssl=1",
+      "source": "https://plantoo.com.hk/listing/lake-house-le-vow/",
+      "colors": ["white"],
+      "room": "Le Vow"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/Le-Vow-4.jpg?resize=1131%2C1600&ssl=1",
+      "source": "https://plantoo.com.hk/listing/lake-house-le-vow/",
+      "colors": ["brown", "champagne"],
+      "room": "Le Vow"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/Le-Vow-3.jpg?resize=1200%2C848&ssl=1",
+      "source": "https://plantoo.com.hk/listing/lake-house-le-vow/",
+      "colors": ["brown"],
+      "room": "Le Vow"
     }
   ],
   "white-barn": [
@@ -3140,6 +3321,30 @@
       "url": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2026/07/20/0530/SHAHR-P1207-Bride-Marching-In-At-Garden.jpg/SHAHR-P1207-Bride-Marching-In-At-Garden.16x9.jpg?imwidth=2560",
       "source": "https://www.hyatt.com/hyatt-regency/en-US/shahr-hyatt-regency-hong-kong-sha-tin/weddings",
       "room": "Garden"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/SHAHR-P051-Ballroom-Wedding.16x9.jpg.webp?resize=640%2C360&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e6%b2%99%e7%94%b0%e5%87%b1%e6%82%85%e9%85%92%e5%ba%97-hyatt-regency-hong-kong-sha-tin-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-regency-ballroom-2/",
+      "colors": ["white", "brown"],
+      "room": "Regency Ballroom"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2025/03/SHAHR-P0724-Ballroom-I-Round-Tables.16x9.jpg.webp?resize=640%2C360&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e6%b2%99%e7%94%b0%e5%87%b1%e6%82%85%e9%85%92%e5%ba%97-hyatt-regency-hong-kong-sha-tin-%e5%ae%b4%e6%9c%83%e5%a4%a7%e7%a6%ae%e5%a0%82-regency-ballroom-2/",
+      "colors": ["brown", "white"],
+      "room": "Regency Ballroom"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/09/hyatt-regency-landscaped-garden-2.jpg?resize=1200%2C675&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e6%b2%99%e7%94%b0%e5%87%b1%e6%82%85%e9%85%92%e5%ba%97-hyatt-regency-hong-kong-sha-tin-landscaped-garden/",
+      "colors": ["pink", "green"],
+      "room": "Garden"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/09/hyatt-regency-landscaped-garden-3.jpg?resize=300%2C168&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e9%a6%99%e6%b8%af%e6%b2%99%e7%94%b0%e5%87%b1%e6%82%85%e9%85%92%e5%ba%97-hyatt-regency-hong-kong-sha-tin-landscaped-garden/",
+      "colors": ["white", "green"],
+      "room": "Garden"
     }
   ],
   "royal-park": [
@@ -3150,6 +3355,21 @@
     {
       "url": "https://www.royalpark.com.hk/wp-content/uploads/DSC05465-1Mb.jpg",
       "source": "https://www.royalpark.com.hk/events/weddings/"
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/2025/10/royalpark_001.jpg",
+      "source": "https://www.weddinghk.hk/shops/royal-park-hotel/",
+      "colors": ["white", "green"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/2025/10/royalpark_002.jpg",
+      "source": "https://www.weddinghk.hk/shops/royal-park-hotel/",
+      "colors": ["white"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/2025/10/royalpark_003.jpg",
+      "source": "https://www.weddinghk.hk/shops/royal-park-hotel/",
+      "colors": ["white"]
     }
   ],
   "courtyard-st": [
@@ -3267,6 +3487,22 @@
     {
       "url": "https://www.royalview.com.hk/wp-content/uploads/banquet.webp",
       "source": "https://www.royalview.com.hk/events/banquet/"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/07/7Q5A6669-re_Low.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e5%b8%9d%e6%99%af%e9%85%92%e5%ba%97-royal-view-hotel/",
+      "colors": ["white"]
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/07/7Q5A6720-re_Low.jpg?resize=1200%2C800&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e5%b8%9d%e6%99%af%e9%85%92%e5%ba%97-royal-view-hotel/",
+      "colors": ["pink", "white"],
+      "room": "Private banquet hall"
+    },
+    {
+      "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/07/Backdrop-night.jpg?resize=1200%2C900&ssl=1",
+      "source": "https://plantoo.com.hk/listing/%e5%b8%9d%e6%99%af%e9%85%92%e5%ba%97-royal-view-hotel/",
+      "colors": ["champagne"]
     }
   ],
   "wm": [

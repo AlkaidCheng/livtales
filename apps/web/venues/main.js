@@ -371,6 +371,7 @@ function getMatches(bookmarks = false, s = settings) {
       !rooms.length &&
       !(v.rates ?? []).some(
         (r) =>
+          !r.referenceOnly &&
           r.seats &&
           v.rooms.some(
             (h) =>
@@ -710,6 +711,7 @@ function presentRate(rate, cost, selection = {}) {
 }
 function ratePeriod(rate) {
   if (!rate) return t("Quote needed");
+  if (rate.referenceOnly) return t("Expired · reference only");
   return rate.until
     ? !settings.year || coversYear(rate, settings.year)
       ? `${t("Rates through")} ${html(rate.until)}`
@@ -1357,6 +1359,7 @@ const tiers = (r, tier) =>
   " " +
   basis(r);
 function budgetLine(rate, cost, room) {
+  if (rate.referenceOnly) return t("Expired · reference only");
   if (!settings.guests) return "";
   if (!cost) return t("Table size unknown");
   const fit = roomFit(room, settings.guests, rate, cost);
@@ -1473,7 +1476,10 @@ function packages(v) {
   const matches = (v.rates ?? []).filter(
     (r) =>
       (!room || !r.room || room.name === r.room) &&
-      (detailMeal === "all" || sessionRates(v, detailMeal).includes(r)),
+      (detailMeal === "all" ||
+        sessionRates(v, detailMeal, room?.name, {
+          includeReferences: true,
+        }).includes(r)),
   );
   const content = matches.length
     ? matches.map((r) => rateCard(v, r)).join("")

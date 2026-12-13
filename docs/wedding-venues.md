@@ -22,6 +22,8 @@ The guide opens with published unit prices. Enter a guest count to see estimated
 
 Each entry links to its venue pages, brochures or directory listings. Room layouts, photos, access details, offers and prices are a dated research snapshot. Confirm the event date, room, private-use terms, minimum spend and final price directly. An advertised offer can have both a booking deadline and a separate event window.
 
+Menus marked **Expired · reference only** remain in the detail page for historical context. The guide omits them from listing prices, budget calculations and year matches. Set `referenceOnly` when a price has expired or a file name advertises a newer year than the menu inside.
+
 Estimates round the required table count up, enforce published billing minimums, include selected drinks and apply known service charges. The comparison shows unpriced items and restrictions separately. If seats per table are unknown, the listing retains the unit price. An estimate with unknown service, an open-ended price or insufficient seating evidence cannot meet the strict year and budget filter. The guide makes no automatic adjustment for inflation and applies no promotional discounts. Ceremony packages are separate from meals.
 
 ## Build and maintain

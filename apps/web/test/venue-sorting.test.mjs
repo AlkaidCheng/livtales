@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { bestRate } from "../venues/pricing.js";
+import {
+  bestRate,
+  price,
+  sessionRates,
+  coversYear,
+} from "../venues/pricing.js";
 import { listingRates, sortMetric, sortRows } from "../venues/sorting.js";
 
 const table = {
@@ -13,6 +18,23 @@ const person = { meal: "lunch", unit: "person", prices: [740], service: 0 };
 const ids = (rows) => rows.map((r) => r.v.id);
 
 describe("venue sorting", () => {
+  it("shows expired menus only as references and keeps them out of price comparisons", () => {
+    const old = {
+      ...person,
+      prices: [125],
+      referenceOnly: true,
+      until: "2026-08-31",
+    };
+    const venue = { rooms: [], rates: [old, person] };
+    expect(
+      sessionRates(venue, "lunch", null, { includeReferences: true }),
+    ).toEqual([old, person]);
+    expect(price(old, 100)).toBeNull();
+    expect(coversYear(old, 2026)).toBe(false);
+    expect(listingRates(venue, { meal: "lunch" }).rates).toEqual([person]);
+    expect(sortMetric(venue, "lunch").value).toBe(740);
+  });
+
   it("compares starting menus at full tables and keeps minima out of unit prices", () => {
     const dinner = { ...table, minTables: 8, minSpend: 90000, drinks: [500] };
     const row = { rates: [dinner, person] };

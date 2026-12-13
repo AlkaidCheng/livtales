@@ -87,10 +87,19 @@ describe("published venue catalogue", () => {
         const meals = rate.meal === "both" ? ["lunch", "dinner"] : [rate.meal];
         for (const meal of meals) {
           expect(["lunch", "dinner", "ceremony"], label).toContain(meal);
-          expect(sessionRates(venue, meal, room), label).toContain(rate);
+          const detail = { includeReferences: true };
+          expect(sessionRates(venue, meal, room, detail), label).toContain(
+            rate,
+          );
+          expect(sessionRates(venue, meal, room).includes(rate), label).toBe(
+            !rate.referenceOnly,
+          );
           const other = rooms.find((name) => name !== room);
           if (rate.room && other)
-            expect(sessionRates(venue, meal, other), label).not.toContain(rate);
+            expect(
+              sessionRates(venue, meal, other, detail),
+              label,
+            ).not.toContain(rate);
         }
       }
     }
@@ -100,7 +109,10 @@ describe("published venue catalogue", () => {
     for (const venue of catalogue) {
       for (const rate of venue.rates ?? []) {
         const label = `${venue.id} · ${rate.name} · ${rate.meal}`;
-        if (rate.unit === "table" && rate.seats == null) {
+        if (
+          rate.referenceOnly ||
+          (rate.unit === "table" && rate.seats == null)
+        ) {
           expect(price(rate, 120), label).toBeNull();
           continue;
         }
