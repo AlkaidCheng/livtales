@@ -24,6 +24,8 @@ import {
   writePreference,
   readPreference,
   eventId,
+  workspace,
+  memberRole,
 } from "./bookmarks.js";
 import { mountMap } from "./map.js";
 import dining from "./banquet.svg";
@@ -245,6 +247,22 @@ const empty = (title, message) =>
   "</p>" +
   action("reset", "Browse venues", "back", "primary") +
   "</div>";
+const shared = workspace || eventId;
+const readOnly = memberRole === "viewer" || memberRole === "guest";
+const savedLabel = workspace
+  ? "Shared with this space"
+  : eventId
+    ? "Shared with this event"
+    : "Saved on this device";
+const savedHint = workspace
+  ? memberRole === "guest"
+    ? "Only space members can access shared bookmarks."
+    : memberRole === "viewer"
+      ? "You can view this space’s bookmarks. Owners and editors can change them."
+      : "Bookmarks are shared with members of this space."
+  : eventId
+    ? "Bookmark changes are shared with this event."
+    : "Saved on this device";
 const bookmark = (v) =>
   action(
     `save:${v.id}`,
@@ -253,13 +271,13 @@ const bookmark = (v) =>
     `bookmark${saved.has(v.id) ? " on" : ""}`,
     'aria-label="' +
       t(saved.has(v.id) ? "Remove bookmark" : "Save") +
-      (eventId ? " · " + t("Shared with this event") : "") +
+      (shared ? " · " + t(savedLabel) : "") +
       " · " +
       html(name(v)) +
       '" aria-pressed="' +
       saved.has(v.id) +
       '" ' +
-      (saving ? "disabled" : ""),
+      (saving || readOnly ? "disabled" : ""),
   );
 const sameOption = (a, b) =>
   ["id", "room", "rate", "tier", "drink"].every((k) => a[k] === b[k]);
@@ -308,9 +326,9 @@ function header() {
     tab("saved", "Saved", "heart", saved.size) +
     tab("compare", "Compare", "compare", compared.length) +
     '</nav><div class="utilities">' +
-    (eventId
-      ? '<a class="return" href="/events/' +
-        eventId +
+    (shared
+      ? '<a class="return" href="' +
+        (eventId ? "/events/" + eventId : "/") +
         '">' +
         icon("back") +
         "LivTales</a>"
@@ -957,7 +975,9 @@ function results() {
       page === "saved" && !saved.size
         ? empty(
             "No saved venues yet",
-            "Tap the bookmark on a venue to keep it here.",
+            readOnly
+              ? savedHint
+              : "Tap the bookmark on a venue to keep it here.",
           )
         : empty(
             "No venues match",
@@ -1022,18 +1042,16 @@ function listings(page) {
         "</h1><span>" +
         t(
           page === "saved"
-            ? eventId
-              ? "Shared with this event"
-              : "Saved on this device"
+            ? savedLabel
             : "Locations are approximate. Check the venue address before travelling.",
         ) +
         "</span></div>") +
     controls() +
     paletteControl() +
-    (eventId
+    (shared
       ? '<small class="share-notice">' +
         icon("heart") +
-        t("Bookmark changes are shared with this event.") +
+        t(savedHint) +
         "</small>"
       : "") +
     '<section id="results"></section>' +
@@ -1238,11 +1256,7 @@ function about() {
       "</p><h3>" +
       t("Saved") +
       "</h3><p>" +
-      t(
-        eventId
-          ? "Bookmark changes are shared with this event."
-          : "Saved on this device",
-      ) +
+      t(savedHint) +
       "</p><small>" +
       t("Venue names and menu titles may appear in the original language.") +
       " " +
@@ -1875,7 +1889,7 @@ async function sync() {
   updateBookmarks();
 }
 async function toggleSave(id) {
-  if (saving) return;
+  if (saving || readOnly) return;
   reads++;
   saving = true;
   const add = !saved.has(id);
@@ -1884,17 +1898,13 @@ async function toggleSave(id) {
   try {
     saved = await saveVenue(id, add);
     bookmarkError = false;
-    toast(
-      eventId
-        ? "Shared with this event"
-        : add
-          ? "Saved on this device"
-          : "Bookmark removed",
-    );
+    toast(add ? savedLabel : "Bookmark removed");
   } catch (e) {
     toast(
       e.message === "forbidden"
-        ? "No edit access or event unavailable."
+        ? workspace
+          ? "No edit access or space unavailable."
+          : "No edit access or event unavailable."
         : "Save failed. Please try again.",
     );
   } finally {

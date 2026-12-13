@@ -10483,7 +10483,7 @@ html:has(.event-strip-block) {
   user-select: none;
 }
 
-.phone-drawer .workspace-nav > button {
+.phone-drawer .workspace-nav > :is(a, button) {
   min-height: 44px;
 }
 

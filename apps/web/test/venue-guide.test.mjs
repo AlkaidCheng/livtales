@@ -294,6 +294,59 @@ describe("venue shortlists", () => {
     expect(request).not.toHaveBeenCalled();
   });
 
+  it("changes only the chosen venue in this space without reading any event", async () => {
+    vi.stubGlobal("document", {
+      body: { dataset: { venueSpace: workspace, venueRole: "editor" } },
+    });
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ ids: ["island"] }))
+      .mockResolvedValueOnce(Response.json({ ids: ["harbour", "island"] }))
+      .mockResolvedValueOnce(Response.json({ ids: ["harbour", "murray"] }));
+    const guide = await openGuide("/venues", request);
+    expect(await guide.loadSaved()).toEqual(new Set(["island"]));
+    expect(await guide.saveVenue("harbour", true)).toEqual(
+      new Set(["harbour", "island"]),
+    );
+    expect(await guide.saveVenue("island", false)).toEqual(
+      new Set(["harbour", "murray"]),
+    );
+    const base = "/api/workspaces/current/venue-bookmarks";
+    expect(
+      request.mock.calls.map(([url, options]) => [
+        url,
+        options.method,
+        options.headers["x-workspace-id"],
+        options.body,
+      ]),
+    ).toEqual([
+      [base, "GET", workspace, undefined],
+      [base + "/harbour", "PUT", workspace, undefined],
+      [base + "/island", "DELETE", workspace, undefined],
+    ]);
+  });
+
+  it.each(["guest", "viewer"])(
+    "prevents %s writes without falling back to device bookmarks",
+    async (venueRole) => {
+      vi.stubGlobal("document", {
+        body: { dataset: { venueSpace: workspace, venueRole } },
+      });
+      const request = vi
+        .fn()
+        .mockResolvedValue(Response.json({ ids: ["island"] }));
+      const guide = await openGuide("/venues", request);
+      await expect(guide.saveVenue("island", true)).rejects.toThrow(
+        "forbidden",
+      );
+      expect(request).not.toHaveBeenCalled();
+      expect(await guide.loadSaved()).toEqual(
+        new Set(venueRole === "viewer" ? ["island"] : []),
+      );
+      expect(request).toHaveBeenCalledTimes(venueRole === "viewer" ? 1 : 0);
+    },
+  );
+
   it("reapplies a removal to the latest shared event after a conflicting edit", async () => {
     const request = vi
       .fn()

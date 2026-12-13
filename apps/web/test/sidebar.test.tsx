@@ -95,9 +95,27 @@ describe("the rail", () => {
       rail().getByRole("button", { name: "Search and commands" }),
     ).toBeVisible();
     expect(collectionNames()).toEqual(["Events", "Tasks", "People"]);
+    expect(
+      rail().getByRole("link", { name: "Wedding venues" }),
+    ).toHaveAttribute("href", `/venues?space=${sandboxWorkspaceId}`);
     expect(rail().queryByRole("link", { name: "Trash" })).toBeNull();
     expect(rail().queryByRole("button", { name: "Theme" })).toBeNull();
     expect(screen.getByRole("button", { name: "More" })).toBeVisible();
+  });
+
+  it("omits the hosted guide from the standalone design sandbox", async () => {
+    const root = document.createElement("div");
+    root.id = "sandbox-root";
+    document.body.append(root);
+    render(
+      <Providers>
+        <WorkspaceShell>Preview</WorkspaceShell>
+      </Providers>,
+      { container: root },
+    );
+    await screen.findByRole("navigation", { name: "Space navigation" });
+    expect(rail().queryByRole("link", { name: "Wedding venues" })).toBeNull();
+    expect(rail().queryByText("Tools")).toBeNull();
   });
 
   it("reorders with the grip's arrow keys and hides with the eye, keeping both on the account", async () => {
@@ -296,6 +314,10 @@ describe("the sidebar toggle", () => {
     expect(aside()).not.toHaveAttribute("inert");
     expect(collapseControl()).toHaveFocus();
     expect(expandControlIfShown()).toBeNull();
+    const venues = rail().getByRole("link", { name: "Wedding venues" });
+    rail().getByRole("link", { name: "People" }).focus();
+    await user.tab();
+    expect(venues).toHaveFocus();
   });
 
   it("folds with Cmd/Ctrl+\\ on a wide window, outside text fields", async () => {

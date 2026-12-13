@@ -6,7 +6,10 @@ const files = globalThis.venueFiles ?? {};
 export function photoPath(url, filesByUrl = files, location = window.location) {
   const file = filesByUrl[url];
   if (!file) return url;
-  if (!/^\/venues\/[a-f0-9-]+\/?$/iu.test(location.pathname))
+  if (
+    !/^\/venues(?:\/[a-f0-9-]+)?\/?$/iu.test(location.pathname) ||
+    location.protocol === "file:"
+  )
     return "photos/" + file;
   const query = new URLSearchParams(location.search);
   query.set("photo", file);
