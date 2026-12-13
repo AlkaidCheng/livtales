@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { groupPoints } from "../venues/map.js";
+import { groupPoints, project, placePins } from "../venues/map-layout.js";
+import { sortRows } from "../venues/sorting.js";
+import { mapOrder, mapRows } from "../venues/map.js";
 import { price, sessionRates } from "../venues/pricing.js";
 import catalogue from "../venues/data/catalogue.json" with { type: "json" };
 
@@ -10,7 +12,7 @@ describe("venue map groups", () => {
   const distant = { id: "distant", lat: 22.4, lon: 114.25 };
 
   it("keeps distinct venues at the same address accessible through maximum zoom", () => {
-    for (const scale of [0.5, 2, 14]) {
+    for (const scale of [0.01, 0.12, 0.86]) {
       const groups = groupPoints([first, distant, second], scale);
       expect(groups.map((group) => group.venues)).toEqual([
         [first, second],
@@ -22,8 +24,8 @@ describe("venue map groups", () => {
 
   it("splits nearby pins on zoom and centres the overview on all three venues", () => {
     const places = [first, second, nearby];
-    const overview = groupPoints(places, 1);
-    const detail = groupPoints(places, 8);
+    const overview = groupPoints(places, 0.03);
+    const detail = groupPoints(places, 0.2);
     expect(overview).toHaveLength(1);
     expect(detail.map((group) => group.venues)).toEqual([
       [first, second],
@@ -37,7 +39,7 @@ describe("venue map groups", () => {
     }
   });
 
-  it.each([0.3, 1, 2.7, 8, 14])(
+  it.each([0.005, 0.03, 0.13, 0.4, 0.86])(
     "keeps every catalogue venue exactly once at scale %s",
     (scale) => {
       const groups = groupPoints(catalogue, scale);
@@ -136,5 +138,95 @@ describe("published venue catalogue", () => {
         });
       }
     }
+  });
+});
+
+describe("venue map layouts", () => {
+  it("positions overlapping index pins separately, with leaders to the original point", () => {
+    const venues = catalogue
+      .slice(0, 8)
+      .map((v) => ({ ...v, lon: 114.17, lat: 22.3 }));
+    const cx = 160,
+      cy = 149;
+    const controls = [{ x: 285, y: 90, w: 54, h: 180 }];
+    const { pins } = placePins(venues, {
+      width: 320,
+      height: 298,
+      scale: 0.1,
+      screen: () => [cx, cy],
+      mode: "numbered",
+      controls,
+    });
+    expect(pins.map((p) => p.venues[0].id)).toEqual(venues.map((v) => v.id));
+    for (const [i, pin] of pins.entries()) {
+      expect(pin.anchor).toEqual([cx, cy]);
+      for (const other of pins.slice(0, i))
+        expect(
+          Math.hypot(pin.x - other.x, pin.y - other.y),
+        ).toBeGreaterThanOrEqual(44);
+    }
+  });
+  it.each(["explore", "photos", "prices"])(
+    "keeps every hotel reachable on a small %s map",
+    (mode) => {
+      const screen = (p) => [
+        178 + (p.x + 3800) * 0.004,
+        168 + (p.y + 7000) * 0.004,
+      ];
+      const { pins } = placePins(catalogue, {
+        width: 360,
+        height: 320,
+        scale: 0.004,
+        screen,
+        mode,
+        controls: [{ x: 324, y: 110, w: 52, h: 198 }],
+      });
+      expect(pins.flatMap((p) => p.venues.map((v) => v.id)).sort()).toEqual(
+        catalogue.map((v) => v.id).sort(),
+      );
+      expect(
+        pins.every((p) => p.x > 0 && p.x < 360 && p.y > 0 && p.y < 320),
+      ).toBe(true);
+    },
+  );
+  it("projects published coordinates into the harbour drawing", () => {
+    const p = project({ lat: 22.29411, lon: 114.17628 });
+    expect(Math.hypot(p.x - 1206, p.y + 243)).toBeLessThan(3);
+  });
+  it("compares matching tables with known service, excluding per-person and expired prices", () => {
+    const rate = { unit: "table", meal: "lunch", prices: [8000], service: 10 };
+    const rows = [
+      {
+        v: catalogue[0],
+        rates: [
+          { ...rate, unit: "person", prices: [380] },
+          { ...rate, referenceOnly: true },
+        ],
+      },
+      {
+        v: catalogue[1],
+        rates: [rate, { ...rate, meal: "dinner", prices: [7500] }],
+      },
+      { v: catalogue[2], rates: [{ ...rate, prices: [8250], service: 0 }] },
+    ];
+    const settings = { meal: "lunch", sort: "fit" };
+    const list = (state, choice = settings) => {
+      const order = mapOrder(choice, state);
+      const ranked = rows.map((r, i) => ({ ...r, rank: -i }));
+      return mapRows(sortRows(ranked, order), order);
+    };
+    const prices = list({ mode: "prices" });
+    expect(prices.map((p) => p.quote?.value)).toEqual([8250, 8800, undefined]);
+    for (const mode of ["explore", "photos"])
+      expect(list({ mode }).map((p) => p.v)).toEqual(rows.map((r) => r.v));
+    expect(list({ mode: "prices", bestMatch: true }).map((p) => p.v)).toEqual(
+      rows.map((r) => r.v),
+    );
+    expect(
+      list(
+        { mode: "prices" },
+        { ...settings, sort: "lunchTable", direction: "desc" },
+      ).map((p) => p.quote?.value),
+    ).toEqual([8800, 8250, undefined]);
   });
 });

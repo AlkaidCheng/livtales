@@ -1604,7 +1604,7 @@
     "請參閱原網站的照片及平面圖。",
     "请参阅原网站的照片及平面图。"
   ],
-  "Open venue": ["查看場地", "查看场地"],
+  "View details": ["查看詳情", "查看详情"],
   "Open website": ["瀏覽網站", "浏览网站"],
   "Optional floral arch": ["可加購鮮花拱門", "可加购鲜花拱门"],
   "Optional soft drinks, juice and beer for 2, 3 or 4 hours.": [
@@ -3162,5 +3162,37 @@
     "畫廊宴會廳301至303可容納156位圓桌宴會賓客。設舞台的婚宴平面圖為十席，每席10至12位。請按佈置確認席數。",
     "画廊宴会厅301至303可容纳156位圆桌宴会宾客。设舞台的婚宴平面图为十席，每席10至12位。请按布置确认席数。"
   ],
-  "Expired · reference only": ["已過期 · 僅供參考", "已过期 · 仅供参考"]
+  "Expired · reference only": ["已過期 · 僅供參考", "已过期 · 仅供参考"],
+  "Prices": ["價格", "价格"],
+  "Previous map view": ["上一個視圖", "上一个视图"],
+  "Jump to area": ["選擇地區", "选择地区"],
+  "Show MTR lines": ["顯示港鐵線", "显示港铁线"],
+  "Resize venue list": ["調整列表大小", "调整列表大小"],
+  "On request": ["另詢報價", "另询报价"],
+  "Selected group": ["所選群組", "所选群组"],
+  "Clear selection": ["取消選擇", "取消选择"],
+  "Venue index": ["場地索引", "场地索引"],
+  "Table prices": ["每席價格", "每席价格"],
+  "Venues in view": ["地圖內的場地", "地图内的场地"],
+  "From HK$ per table": ["每席港幣起", "每席港币起"],
+  "From HK$ per ceremony": ["每次證婚港幣起", "每次证婚港币起"],
+  "*Service charge unknown": ["*服務費待確認", "*服务费待确认"],
+  "No venues in view": ["此區沒有場地", "此区没有场地"],
+  "Use the arrows to pan, + or − to zoom and Home to fit. Select Numbered to match eight pins to the list.": [
+    "按方向鍵移動，＋或－縮放，Home 顯示全部。選擇編號可對照每頁八個場地。",
+    "按方向键移动，＋或－缩放，Home 显示全部。选择编号可对照每页八个场地。"
+  ],
+  "Group prices show the lowest matching rate including known service charges. Check table sizes and minimums.": [
+    "群組顯示符合條件的最低價格，已計已知服務費。請確認每席人數及最低消費。",
+    "群组显示符合条件的最低价格，已计已知服务费。请确认每席人数及最低消费。"
+  ],
+  "Rail lines are schematic.": ["鐵路線僅作示意。", "铁路线仅作示意。"],
+  "Map source": ["地圖來源", "地图来源"],
+  "Starting price per table up to": ["每席起價上限", "每席起价上限"],
+  "Hong Kong Park": ["香港公園", "香港公园"],
+  "Victoria Peak": ["太平山頂", "太平山顶"],
+  "Kowloon Park": ["九龍公園", "九龙公园"],
+  "Victoria Park": ["維多利亞公園", "维多利亚公园"],
+  "Pok Fu Lam": ["薄扶林", "薄扶林"],
+  "All": ["全部", "全部"]
 }

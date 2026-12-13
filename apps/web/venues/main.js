@@ -7,7 +7,7 @@ import {
   orderPhotos,
   publisher,
 } from "./decor.js";
-import { listingRates, priceMeals, sortRows } from "./sorting.js";
+import { listingRates, priceMeals, sortRows, sortMetric } from "./sorting.js";
 import {
   compatibleSort,
   openSort,
@@ -29,7 +29,15 @@ import {
   workspace,
   memberRole,
 } from "./bookmarks.js";
-import { mountMap } from "./map.js";
+import {
+  mapShell,
+  mountMap,
+  mapViews,
+  mapOrder,
+  mapRows,
+  mapPriceKey,
+  createMapState,
+} from "./map.js";
 import dining from "./banquet.svg";
 
 const $ = (selector) => document.querySelector(selector);
@@ -43,6 +51,12 @@ const html = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 const tokens = {
+  train:
+    "M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 14.5h.5m7 0h.5M12 4v7M8 18l-2 3m10-3 2 3",
+  tag: "M3 4h9l9 9-8 8-10-10Z M9 8a1.2 1.2 0 1 1-2.4 0A1.2 1.2 0 1 1 9 8",
+  index:
+    "M9 6h12M9 12h12M9 18h12M3 5l1-1v4M3 11q1.5-2 2 0l-2 2h2M3 17q3-1 1 1-1 2 2 1-1 1",
+  up: "m6 15 6-6 6 6",
   sort: "M8 20V4L4 8m4-4 4 4m4-4v16l-4-4m4 4 4-4",
   asc: "M12 20V4M5 11l7-7 7 7",
   desc: "M12 4v16M5 13l7 7 7-7",
@@ -145,6 +159,7 @@ const defaults = {
   listedOnly: false,
   guests: "",
   budget: "",
+  tableLimit: "",
   year: "",
   meal: "any",
   type: "",
@@ -173,21 +188,19 @@ function criteria() {
     field("year", "Year", 1000, 9999)
   );
 }
-function applies(key) {
-  if (key === "hasYear") return !!settings.year;
-  if (key === "estimate") return !!settings.guests && !!settings.budget;
+function applies(key, values = settings) {
+  if (key === "hasYear") return !!values.year;
+  if (key === "estimate") return !!values.guests && !!values.budget;
   if (key === "affordable")
-    return !!settings.guests && !!settings.budget && !!settings.year;
+    return !!values.guests && !!values.budget && !!values.year;
   return true;
 }
 let saved = new Set(),
   saving = false,
   bookmarkError = false,
   compared = [],
-  numbered = false,
-  chartPage = 0,
-  disposeMap,
-  overviewCamera;
+  activeMap,
+  mapState = createMapState();
 let visibleCards = 0,
   disposeListings,
   scrolled = 0,
@@ -303,6 +316,7 @@ function toast(text) {
 }
 function header() {
   const current = route()[0];
+  document.body.classList.toggle("map-page", current === "map");
   const tab = (view, label, symbol, count) =>
     '<a href="#' +
     view +
@@ -319,7 +333,9 @@ function header() {
     (count !== undefined ? `<b>${count}</b>` : "") +
     "</a>";
   $("#head").innerHTML =
-    '<div class="shell"><a href="#browse" class="brand"><b>席間</b><span>Hong Kong<small>Wedding Guide</small></span></a><nav>' +
+    '<div class="shell"><a href="#browse" class="brand"><b>席間</b><span>Hong Kong<small>Wedding Guide</small></span></a>' +
+    (current === "map" ? mapModes() : "") +
+    "<nav>" +
     tab("browse", "Venues", "grid") +
     tab("map", "Map", "map") +
     tab("saved", "Saved", "heart", saved.size) +
@@ -383,6 +399,11 @@ function getMatches(bookmarks = false, s = settings) {
     )
       continue;
     const { rates, first } = listingRates(v, s);
+    if (
+      s.tableLimit &&
+      !(sortMetric({ v, rates }, "anyTable")?.value <= Number(s.tableLimit))
+    )
+      continue;
     if (!rates.length && (s.style || s.hasCost || s.meal !== "any")) continue;
     if (s.hasYear && !rates.length) continue;
     if (s.estimate && !(first?.cost?.low <= s.budget)) continue;
@@ -493,8 +514,7 @@ function refreshColours(focus) {
   control.outerHTML = paletteControl();
   $(focus)?.focus({ preventScroll: true });
   visibleCards = 0;
-  chartPage = 0;
-  overviewCamera = undefined;
+  mapState = createMapState(mapState);
   results();
 }
 function colourRow(v) {
@@ -667,13 +687,9 @@ function creditText(item) {
     .join(" · ");
 }
 
-function controls() {
-  const districtOpts = Object.fromEntries(districts.map((d) => [d, d]));
-  const count = [...Object.keys(extraFilters), "walk", "style"].filter(
-    (k) => settings[k],
-  ).length;
+function searchBox() {
   return (
-    '<div class="filters"><label class="search">' +
+    '<label class="search">' +
     icon("search") +
     '<input id="search" type="search" autocomplete="off" value="' +
     html(settings.query) +
@@ -681,7 +697,12 @@ function controls() {
     t("Search venues, areas or MTR") +
     '" aria-label="' +
     t("Search") +
-    '"></label>' +
+    '"></label>'
+  );
+}
+function primaryFields() {
+  const districtOpts = Object.fromEntries(districts.map((d) => [d, d]));
+  return (
     criteria() +
     selector("meal", "Meal", {
       any: "Any meal",
@@ -690,7 +711,20 @@ function controls() {
       ceremony: "Ceremony",
     }) +
     selector("district", "District", { "": "All districts", ...districtOpts }) +
-    selector("type", "Type", { "": "All venues", ...types }) +
+    selector("type", "Type", { "": "All venues", ...types })
+  );
+}
+function controls() {
+  const count = [
+    ...Object.keys(extraFilters),
+    "walk",
+    "style",
+    "tableLimit",
+  ].filter((k) => settings[k]).length;
+  return (
+    '<div class="filters">' +
+    searchBox() +
+    primaryFields() +
     '<div class="control-end">' +
     action("filters", "Filters", "filters", "outline") +
     (count ? `<i>${count}</i>` : "") +
@@ -934,7 +968,7 @@ function card({ v, first, metric }, compact) {
     '"><div class="media"><a href="' +
     href +
     '" aria-label="' +
-    t("Open venue") +
+    t("View details") +
     " · " +
     html(name(v)) +
     '">' +
@@ -968,7 +1002,7 @@ function card({ v, first, metric }, compact) {
     '<a class="round" href="' +
     href +
     '" aria-label="' +
-    t("Open venue") +
+    t("View details") +
     '">' +
     icon("next") +
     "</a></div></article>"
@@ -985,10 +1019,9 @@ function results() {
   disposeListings?.();
   disposeListings = undefined;
   const page = route()[0] || "browse",
-    list = page === "list",
-    isMap = page === "map";
-  disposeMap?.();
-  disposeMap = undefined;
+    list = page === "list";
+  activeMap?.destroy();
+  activeMap = undefined;
   const target = $("#results");
   if (page === "saved" && bookmarkError) {
     target.innerHTML =
@@ -997,7 +1030,12 @@ function results() {
       "</p>";
     return;
   }
-  const matches = getMatches(page === "saved");
+  const matches = getMatches(page === "saved", mapSort());
+  if (page === "map") {
+    target.innerHTML = mapShell(t, icon, catalogue.length);
+    startMap(matches);
+    return;
+  }
   const total = matches.length;
   const toggle = (view, label, symbol) =>
     '<a href="#' +
@@ -1052,15 +1090,10 @@ function results() {
     : settings.guests
       ? "Rates may come from earlier years. Check each menu’s dates."
       : "Enter a guest count to estimate the total.";
-  if (ordered || !isMap)
-    target.insertAdjacentHTML(
-      "beforeend",
-      `<small class="rate-notice" role="status">${coverage}${t(hint)}</small>`,
-    );
-  if (isMap) {
-    mapView(target, matches);
-    return;
-  }
+  target.insertAdjacentHTML(
+    "beforeend",
+    `<small class="rate-notice" role="status">${coverage}${t(hint)}</small>`,
+  );
   target.insertAdjacentHTML(
     "beforeend",
     '<div class="' +
@@ -1088,6 +1121,16 @@ function results() {
   });
 }
 function listings(page) {
+  if (page === "map") {
+    root.innerHTML =
+      '<h1 class="map-title">' +
+      t("Map") +
+      "</h1>" +
+      mapBar() +
+      '<section id="results"></section>';
+    results();
+    return;
+  }
   const first = page === "browse" || page === "list";
   root.innerHTML =
     (first
@@ -1103,13 +1146,9 @@ function listings(page) {
         t("Districts") +
         '</span></div><div class="scene"></div></div>'
       : '<div class="subhead"><h1>' +
-        t(page === "map" ? "Map" : "Saved") +
+        t("Saved") +
         "</h1><span>" +
-        t(
-          page === "saved"
-            ? savedLabel
-            : "Locations are approximate. Check the venue address before travelling.",
-        ) +
+        t(savedLabel) +
         "</span></div>") +
     controls() +
     paletteControl() +
@@ -1134,118 +1173,151 @@ function foot() {
   );
 }
 
-function mapShell() {
-  const control = (dir, symbol, label) =>
-    '<button class="icon-btn" data-zoom="' +
-    dir +
-    '" aria-label="' +
-    t(label) +
-    '" title="' +
-    t(label) +
-    '">' +
-    icon(symbol) +
-    "</button>";
+function mapModes() {
   return (
-    '<div class="map-wrap"><div class="viewport" role="group" aria-label="' +
-    t("Map") +
-    '" tabindex="0"><div class="regions"></div><div class="pins"></div></div><div class="map-tools">' +
-    control("in", "plus", "Zoom in") +
-    control("out", "minus", "Zoom out") +
-    control("fit", "target", "Fit all") +
-    '</div><div class="map-stats"><output></output><span class="count"></span></div><div class="members" hidden></div></div>'
+    '<div class="map-views" role="group" aria-label="' +
+    t("Map view") +
+    '">' +
+    Object.entries(mapViews)
+      .map(([id, label]) =>
+        action(
+          "view:" + id,
+          label,
+          id === "explore" ? "map" : id === "photos" ? "photos" : "tag",
+          "",
+          `aria-pressed="${mapState.mode === id}"`,
+        ),
+      )
+      .join("") +
+    "</div>"
   );
 }
-function startMap(venues, opts = {}) {
-  disposeMap = mountMap($(".map-wrap"), venues, {
-    t: translate,
+function mapBar() {
+  const prices = mapState.mode === "prices";
+  const active = prices
+    ? (priceMeals[settings.sort] ?? settings.meal)
+    : settings.type;
+  const quick = prices
+    ? { any: "Any meal", lunch: "Lunch", dinner: "Dinner" }
+    : {
+        "": "All venues",
+        hotel: "Hotel",
+        restaurant: "Restaurant",
+        outdoor: "Garden & terrace",
+      };
+  const count =
+    Object.keys(defaults).filter(
+      (k) =>
+        !["sort", "direction", "query", "themes"].includes(k) &&
+        settings[k] !== defaults[k],
+    ).length + settings.themes.length;
+  return `<div class="map-bar">
+  ${searchBox()}
+  <div class="map-quick">${Object.entries(quick)
+    .map(([key, label]) =>
+      action(
+        "quick:" + key,
+        label,
+        null,
+        "",
+        `aria-pressed="${active === key}"`,
+      ),
+    )
+    .join("")}</div>
+  <button type="button" data-click="filters" class="outline" aria-label="${t("Filters")}">${icon("filters")}<span>${t("Filters")}</span>${count ? "<b>" + count + "</b>" : ""}</button>
+  <button type="button" data-click="number" class="outline" aria-pressed="${mapState.numbered}" aria-label="${t("Numbered")}" title="${t("Numbered")}">${icon("index")}<span>${t("Numbered")}</span></button>
+ </div>`;
+}
+function showAreas(rows, select) {
+  const groups = new Map();
+  for (const row of rows) {
+    const area = row.v.area;
+    if (!groups.has(area)) groups.set(area, []);
+    groups.get(area).push(row);
+  }
+  const areas = [...groups].sort((a, b) => b[1].length - a[1].length);
+  modal(
+    "Jump to area",
+    `<div class="map-areas">${areas.map(([key, items], i) => `<button type="button" data-area="${i}">${t(key)} <b>${items.length}</b></button>`).join("")}</div>` +
+      (!rows.length ? t("No venues match") : "") +
+      `<div class="dialog-end">${action("map-all", "All venues", "map", "outline")}</div>`,
+  );
+  sheet.querySelector(".map-areas").onclick = (e) => {
+    const el = e.target.closest("[data-area]");
+    if (el) {
+      sheet.close();
+      select(areas[Number(el.dataset.area)][1]);
+    }
+  };
+}
+function preview({ v, quote, first }, locate) {
+  const rate = quote?.rate ?? first?.rate;
+  const option = rate
+    ? { id: v.id, rate: v.rates.indexOf(rate) }
+    : { id: v.id };
+  const room = rate?.room && v.rooms.find((r) => r.name === rate.room);
+  modal(
+    name(v),
+    `<div class="map-preview">
+  <div class="map-address">${icon("pin")}${locationLine(v)}</div>
+  <div class="map-album"></div>
+  <div class="map-offer">
+   <h3>${rate ? presentRate(rate) : t("Quote needed")}</h3>
+   ${bookmark(v)}
+   ${rate ? `<p>${room ? t(room.name) + " · " : ""}${t(meals[rate.meal])}<span>${service(rate)} · ${ratePeriod(rate)}</span></p>` : ""}
+  </div>
+  <div class="map-actions">
+   <button type="button" class="outline" data-locate>${icon("map")}${t("Show on map")}</button>
+   ${compareButton(option)}
+   <a class="primary" href="#venue/${v.id}">${t("View details")}${icon("next")}</a>
+  </div>
+ </div>`,
+  );
+  sheet.querySelector("[data-locate]").onclick = () => {
+    sheet.close();
+    locate(v.id);
+  };
+  renderGallery(sheet.querySelector(".map-album"), v, room);
+}
+function startMap(rows, solo = false) {
+  const state = solo ? createMapState() : mapState;
+  const filtered = Object.keys(defaults).some((key) =>
+    key === "themes"
+      ? settings.themes.length
+      : !["sort", "direction"].includes(key) && settings[key] !== defaults[key],
+  );
+  const order = mapSort();
+  const key = mapPriceKey(order);
+  activeMap = mountMap($(".atlas"), mapRows(rows, order), state, {
+    t,
+    translate,
     name,
-    open: (v) => {
-      location.hash = `venue/${v.id}`;
-    },
-    ...opts,
+    html,
+    icon,
+    photo,
+    bookmark,
+    isSaved: (id) => saved.has(id),
+    preview,
+    showAreas,
+    settings: order,
+    filtered,
+    sortControl: sortButton(order, t, icon),
+    metric: (metric) => (order.sort === key ? "" : metricText(metric)),
   });
 }
-function mapView(target, rows) {
-  const venues = rows.map((row) => row.v);
-  chartPage = Math.min(chartPage, Math.floor((venues.length - 1) / 8));
-  const offset = numbered ? chartPage * 8 : 0;
-  const page = numbered ? venues.slice(offset, offset + 8) : venues;
-  const choice = (mode, label, active) =>
-    action(
-      mode,
-      label,
-      null,
-      active ? "current" : "",
-      `aria-pressed="${active}"`,
-    );
-  const nav =
-    action(
-      "prev",
-      "",
-      "back",
-      "icon-btn",
-      `aria-label="${t("Previous")}" ${!offset ? "disabled" : ""}`,
-    ) +
-    "<span>" +
-    (offset + 1) +
-    " – " +
-    (offset + page.length) +
-    " / " +
-    venues.length +
-    "</span>" +
-    action(
-      "next",
-      "",
-      "next",
-      "icon-btn",
-      'aria-label="' +
-        t("Next") +
-        '" ' +
-        (offset + 8 >= venues.length ? "disabled" : ""),
-    );
-  target.insertAdjacentHTML(
-    "beforeend",
-    '<section class="atlas"><div class="map-top"><div class="modes">' +
-      choice("explore", "Explore", !numbered) +
-      choice("number", "Numbered", numbered) +
-      "</div>" +
-      (numbered ? `<div class="pager">${nav}</div>` : "") +
-      "</div><p>" +
-      t(
-        numbered
-          ? "Each number matches the list. Choose a pin to open a venue."
-          : "Drag to pan. Pinch or scroll to zoom. Choose a count to see the venues.",
-      ) +
-      "</p>" +
-      mapShell() +
-      "<h3>" +
-      t(numbered ? "Venues on this page" : "Venue list") +
-      '</h3><div class="map-list">' +
-      page
-        .map((v, i) => {
-          const value = metricText(rows[offset + i].metric);
-          return (
-            '<a href="#venue/' +
-            v.id +
-            '"><b>' +
-            (numbered ? i + 1 + offset : icon("pin")) +
-            "</b><span>" +
-            names(v) +
-            "</span><small>" +
-            t(v.area) +
-            (value ? "<br>" + value : "") +
-            "</small></a>"
-          );
-        })
-        .join("") +
-      "</div></section>",
+function mapSort() {
+  return route()[0] === "map" ? mapOrder(settings, mapState) : settings;
+}
+function mapInfo() {
+  modal(
+    "Map",
+    `<p>${t("Locations are approximate. Check the venue address before travelling.")}</p><p>${t("Drag to pan. Pinch or scroll to zoom. Choose a count to see the venues.")}</p>
+ <p>${t("Use the arrows to pan, + or − to zoom and Home to fit. Select Numbered to match eight pins to the list.")}</p>
+ <p>${t("Group prices show the lowest matching rate including known service charges. Check table sizes and minimums.")} ${t("*Service charge unknown")}</p>
+ <p>${t("Rail lines are schematic.")}</p>
+ <small>${link("https://data.gov.hk/en-data/dataset/hk-landsd-openmap-b50k-topographic-map-of-hong-kong", t("Map source"))}
+ © Government of the Hong Kong SAR, Lands Department, DATA.GOV.HK. Adapted from the 1:50 000 topographic map.</small>`,
   );
-  startMap(page, {
-    numbered,
-    offset,
-    initial: overviewCamera,
-    onMove: (camera) => (overviewCamera = camera),
-  });
 }
 function modal(title, body) {
   sheet.innerHTML =
@@ -1256,9 +1328,11 @@ function modal(title, body) {
     "</div>" +
     body;
   sheet.setAttribute("aria-labelledby", "sheet-title");
+  sheet.scrollTop = 0;
   sheet.showModal();
 }
 function filterPanel() {
+  const map = route()[0] === "map";
   const checks = Object.entries(extraFilters)
     .map(
       ([key, label]) =>
@@ -1275,6 +1349,20 @@ function filterPanel() {
   modal(
     "More filters",
     '<form id="filter-form">' +
+      (map
+        ? '<div class="map-fields">' +
+          primaryFields() +
+          "</div>" +
+          paletteControl()
+        : "") +
+      selector("tableLimit", "Starting price per table up to", {
+        "": "Any",
+        ...Object.fromEntries(
+          [6000, 8000, 10000, 12000, 15000, 18000, 20000, 25000, 30000].map(
+            (n) => [n, cash(n)],
+          ),
+        ),
+      }) +
       selector("style", "Dining style", {
         "": "All styles",
         chinese: "Chinese",
@@ -1631,7 +1719,7 @@ function details(v) {
     " · " +
     locationLine(v) +
     "</p>" +
-    mapShell() +
+    mapShell(t, icon) +
     "<small>" +
     t("Locations are approximate. Check the venue address before travelling.") +
     "</small></section>" +
@@ -1675,7 +1763,7 @@ function details(v) {
     "</section>" +
     foot();
   renderGallery($(".showcase"), v, room);
-  startMap([v]);
+  startMap([{ v, rates: v.rates ?? [] }], true);
 }
 
 function validChoice(c) {
@@ -1889,8 +1977,8 @@ function paint() {
   disposeListings?.();
   disposeListings = undefined;
   const [page, id] = route();
-  disposeMap?.();
-  disposeMap = undefined;
+  activeMap?.destroy();
+  activeMap = undefined;
   setLocale();
   header();
   if (page === "venue" && places.has(id)) details(places.get(id));
@@ -1902,12 +1990,12 @@ function paint() {
 }
 function updateFilters() {
   visibleCards = 0;
-  chartPage = 0;
-  overviewCamera = undefined;
+  mapState = createMapState(mapState);
   paint();
 }
 function reset() {
   Object.assign(settings, defaults);
+  mapState.bestMatch = false;
   if (!["list", "browse", "map", ""].includes(route()[0]))
     location.hash = "browse";
   updateFilters();
@@ -1937,6 +2025,7 @@ function navigate() {
 }
 function updateBookmarks() {
   header();
+  activeMap?.refresh();
   if (route()[0] === "saved") {
     paint();
     return;
@@ -2009,6 +2098,28 @@ document.addEventListener("click", (event) => {
   const [method, id] = button.dataset.click.split(":");
   switch (method) {
     case "tone": {
+      if (sheet.contains(button)) {
+        const selected = [
+          ...sheet.querySelectorAll(".colour-option[data-click]"),
+        ];
+        for (const choice of selected) {
+          if (!id) choice.setAttribute("aria-pressed", choice === selected[0]);
+          else if (choice === button)
+            choice.setAttribute(
+              "aria-pressed",
+              choice.getAttribute("aria-pressed") !== "true",
+            );
+        }
+        const active = selected
+          .slice(1)
+          .filter((c) => c.getAttribute("aria-pressed") === "true");
+        selected[0].setAttribute("aria-pressed", !active.length);
+        if (!id) sheet.querySelector("#listed").checked = false;
+        sheet.querySelector(".selection").textContent =
+          active.map((c) => c.textContent).join(" · ") ||
+          translate("All colours");
+        break;
+      }
       const current = settings.themes;
       settings.themes = !id
         ? []
@@ -2028,15 +2139,29 @@ document.addEventListener("click", (event) => {
     case "close":
       sheet.close();
       break;
+    case "map-all":
+      sheet.close();
+      Object.assign(settings, defaults);
+      mapState = {
+        ...createMapState({ mode: mapState.mode, rail: mapState.rail }),
+        fitted: true,
+      };
+      visibleCards = 0;
+      paint();
+      break;
+    case "map-info":
+      mapInfo();
+      break;
     case "about":
       about();
       break;
     case "sort":
-      openSort(sheet, modal, settings, t, icon, (sort) =>
+      openSort(sheet, modal, mapSort(), t, icon, (sort) =>
         sortCoverage(getMatches(route()[0] === "saved", { ...settings, sort })),
       );
       break;
     case "reverse":
+      settings.sort = mapSort().sort;
       settings.direction = settings.direction === "asc" ? "desc" : "asc";
       applyOrder("reverse");
       break;
@@ -2044,11 +2169,17 @@ document.addEventListener("click", (event) => {
       filterPanel();
       break;
     case "reset":
+      sheet.close();
       reset();
       break;
     case "clear": {
-      for (const box of sheet.querySelectorAll("input")) box.checked = false;
-      for (const input of sheet.querySelectorAll("select")) input.value = "";
+      for (const box of sheet.querySelectorAll("input")) {
+        if (box.type === "number") box.value = "";
+        else box.checked = false;
+      }
+      sheet.querySelector('[data-click="tone"]')?.click();
+      for (const input of sheet.querySelectorAll("select"))
+        input.value = defaults[input.dataset.field];
       break;
     }
     case "save":
@@ -2069,18 +2200,32 @@ document.addEventListener("click", (event) => {
     case "print":
       window.print();
       break;
-    case "number":
-    case "explore":
-    case "next":
-    case "prev": {
-      if (method === "number" || method === "explore") {
-        numbered = method === "number";
-        chartPage = 0;
-      } else chartPage += method === "next" ? 1 : -1;
-      overviewCamera = undefined;
-      results();
+    case "view": {
+      if (id === mapState.mode) return;
+      mapState.mode = id;
+      mapState.scroll = undefined;
+      if (mapState.numbered || mapState.scope) mapState.cam = undefined;
+      paint();
+      document
+        .querySelector(".map-views [aria-pressed=true]")
+        .focus({ preventScroll: true });
       break;
     }
+    case "quick": {
+      const field = mapState.mode === "prices" ? "meal" : "type";
+      settings[field] = id;
+      if (field === "meal" && priceMeals[settings.sort]) {
+        const perTable =
+          settings.sort.endsWith("Table") || settings.sort === "ceremony";
+        settings.sort = perTable ? id + "Table" : id;
+      }
+      updateFilters();
+      break;
+    }
+    case "number":
+      mapState.numbered = !mapState.numbered;
+      updateFilters();
+      break;
     case "room": {
       roomIndex = Number(id);
       paint();
@@ -2098,9 +2243,10 @@ document.addEventListener("click", (event) => {
 });
 function applyOrder(button) {
   visibleCards = 0;
-  chartPage = 0;
-  if (numbered) overviewCamera = undefined;
-  results();
+  if (mapState.numbered) mapState = createMapState(mapState);
+  mapState.scroll = undefined;
+  if (route()[0] === "map") paint();
+  else results();
   $('[data-click="' + button + '"]')?.focus({ preventScroll: true });
 }
 sheet.addEventListener("submit", (e) => {
@@ -2108,10 +2254,12 @@ sheet.addEventListener("submit", (e) => {
   if (e.target.id === "sort-form") {
     const data = new FormData(e.target);
     settings.sort = data.get("sort");
+    mapState.bestMatch = settings.sort === "fit";
     settings.direction = data.get("direction") ?? "asc";
     if (data.has("count")) {
       settings.guests = Number(data.get("count"));
-      $('[data-field="guests"]').value = String(settings.guests);
+      const guestField = root.querySelector('[data-field="guests"]');
+      if (guestField) guestField.value = String(settings.guests);
     }
     sheet.close();
     applyOrder("sort");
@@ -2119,8 +2267,19 @@ sheet.addEventListener("submit", (e) => {
   }
   for (const el of sheet.querySelectorAll("select"))
     settings[el.dataset.field] = el.value;
-  for (const el of sheet.querySelectorAll("input"))
-    settings[el.name] = el.checked;
+  for (const el of e.target.querySelectorAll("input[type=number]"))
+    settings[el.dataset.field] = el.value ? Number(el.value) : "";
+  for (const el of e.target.querySelectorAll("input[name]"))
+    settings[el.name] = el.checked && applies(el.name);
+  const listed = e.target.querySelector("#listed");
+  if (listed) {
+    settings.themes = Array.from(
+      e.target.querySelectorAll('[data-click^="tone:"][aria-pressed=true]'),
+      (el) => el.dataset.click.split(":")[1],
+    );
+    settings.listedOnly = listed.checked;
+  }
+  settings.sort = compatibleSort(settings.sort, settings.meal, settings.guests);
   sheet.close();
   updateFilters();
 });
@@ -2135,14 +2294,25 @@ document.addEventListener(
 document.addEventListener("input", (e) => {
   if (e.target.id !== "search") return;
   settings.query = e.target.value;
-  overviewCamera = undefined;
+  mapState = createMapState(mapState);
   visibleCards = 0;
-  chartPage = 0;
   results();
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
-  if (sheet.contains(el)) return;
+  if (sheet.contains(el)) {
+    if (el.type === "number") {
+      const values = Object.fromEntries(
+        Array.from(sheet.querySelectorAll("input[type=number]"), (input) => [
+          input.dataset.field,
+          input.value,
+        ]),
+      );
+      for (const box of sheet.querySelectorAll(".checks input"))
+        box.disabled = !applies(box.name, values);
+    }
+    return;
+  }
   if (el.id === "listed") {
     settings.listedOnly = el.checked;
     refreshColours("#listed");
@@ -2190,17 +2360,19 @@ document.addEventListener("change", (e) => {
 
     if ($("#results")) {
       const badge = $(".control-end i");
-      const count = [...Object.keys(extraFilters), "walk", "style"].filter(
-        (k) => settings[k],
-      ).length;
+      const count = [
+        ...Object.keys(extraFilters),
+        "walk",
+        "style",
+        "tableLimit",
+      ].filter((k) => settings[k]).length;
       if (badge && !count) badge.remove();
       else if (badge) badge.textContent = String(count);
     }
   }
   if ($("#results")) {
     visibleCards = 0;
-    overviewCamera = undefined;
-    chartPage = 0;
+    mapState = createMapState(mapState);
     results();
   } else paint();
 });

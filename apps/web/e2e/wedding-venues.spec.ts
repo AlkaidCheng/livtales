@@ -178,3 +178,67 @@ test("opens the guide from an empty space and shares a shortlist without an even
   await page.getByRole("link", { name: "LivTales", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/u);
 });
+
+test("keeps a filtered venue across map layouts, gallery and the return from its details @webkit-desktop @webkit-mobile", async ({
+  page,
+}) => {
+  await openGuide(page, `venue-map-${randomUUID()}@example.test`);
+  await page.locator("nav").getByRole("link", { name: "Map" }).click();
+  const modes = page.getByRole("group", { name: "Map view" });
+  const view = (name: string) =>
+    modes.getByRole("button", { name, exact: true });
+  await expect(view("Explore")).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Show MTR lines" }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("Rosewood");
+  await view("Photos").click();
+  await expect(page.locator(".pin.photos")).toHaveCount(1);
+  await expect(page.locator(".map-cards article")).toHaveCount(1);
+  await expect(search).toHaveValue("Rosewood");
+  await view("Prices").click();
+  await expect(page.locator(".pin.prices")).toContainText("19,880");
+  await expect(page.locator(".map-cards")).not.toContainText("17,980");
+  await page.locator(".pin.prices").click();
+  const preview = page.getByRole("dialog", { name: /Rosewood Hong Kong/ });
+  await expect(preview).toBeVisible();
+  await preview.getByRole("button", { name: /Save ·/ }).click();
+  await expect(
+    preview.getByRole("button", { name: /Remove bookmark/ }),
+  ).toBeVisible();
+  await expect(
+    preview.getByRole("button", { name: "Show on map" }),
+  ).toBeVisible();
+  await preview.getByRole("button", { name: "Compare" }).click();
+  await expect(
+    preview.getByRole("button", { name: "In comparison" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await preview.getByRole("link", { name: "View details" }).click();
+  await expect(page.locator(".single-map .pin")).toHaveCount(1);
+  await page.getByRole("link", { name: "Back to map" }).click();
+  await expect(view("Prices")).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "Show MTR lines" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(search).toHaveValue("Rosewood");
+  await expect(page.locator(".map-cards .bookmark")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByRole("button", { name: /^All \d+/ }).click();
+  await expect(page.locator(".map-cards article")).toHaveCount(158);
+  const sort = page.getByRole("button", { name: /^Sort by/ });
+  await sort.click();
+  await page.getByRole("button", { name: "Reset sort" }).click();
+  await expect(sort).toHaveAccessibleName(/Best match/);
+  await view("Explore").click();
+  await page.getByRole("button", { name: "Jump to area" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Tsim Sha Tsui \d+$/ })
+    .click();
+  await expect(page.locator(".members article").first()).toBeVisible();
+  await page.locator(".members [data-locate]").first().click();
+  await expect(page.locator(".pin")).toHaveCount(1);
+  await page.getByRole("button", { name: "Previous map view" }).click();
+  await expect(page.locator(".members article").nth(1)).toBeVisible();
+});

@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
 import {
@@ -66,14 +67,22 @@ async function localPhotos() {
   await Promise.all(Array.from({ length: 4 }, worker));
   return entries;
 }
-const [document, styles, chart, landscape, app] = await Promise.all([
+async function mapAssets() {
+  const data = await readFile(new URL("data/hong-kong.json.gz", dir));
+  const { layers } = JSON.parse(gunzipSync(data).toString());
+  return {
+    "globalThis.venueMapData": JSON.stringify(data.toString("base64")),
+    "globalThis.venueCoast": JSON.stringify(layers.overview),
+  };
+}
+const [document, styles, mapStyles, landscape, app] = await Promise.all([
   read("index.html"),
   read("guide.css"),
-  read("hong-kong.svg"),
+  read("map.css"),
   read("harbour.svg"),
-  localPhotos().then((files) =>
+  Promise.all([localPhotos(), mapAssets()]).then(([files, map]) =>
     build({
-      define: { "globalThis.venueFiles": JSON.stringify(files) },
+      define: { ...map, "globalThis.venueFiles": JSON.stringify(files) },
       entryPoints: [fileURLToPath(new URL("main.js", dir))],
       bundle: true,
       loader: { ".svg": "text" },
@@ -87,8 +96,7 @@ const [document, styles, chart, landscape, app] = await Promise.all([
   ),
 ]);
 const page = document
-  .replace("<!--styles-->", () => `<style>${styles}</style>`)
-  .replace("<!--chart-->", () => chart)
+  .replace("<!--styles-->", () => `<style>${styles}\n${mapStyles}</style>`)
   .replace("<!--landscape-->", () => landscape)
   .replace(
     "<!--application-->",

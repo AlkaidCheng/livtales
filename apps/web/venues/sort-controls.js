@@ -55,7 +55,7 @@ export function sortButton(settings, t, icon) {
   const reverse = automatic
     ? ""
     : `<button type="button" data-click="reverse" title="${t("Reverse order")}" aria-label="${t("Reverse order")} · ${dir}">${icon(direction)}</button>`;
-  return `<div class="sort-buttons"><button type="button" data-click="sort" aria-haspopup="dialog" aria-label="${t("Sort by")} · ${title}${dir ? " · " + dir : ""}">${automatic ? icon("sort") : ""}<span>${title}</span>${dir ? '<span class="direction-label">' + dir + "</span>" : ""}${icon("down")}</button>${reverse}</div>`;
+  return `<div class="sort-buttons"><button type="button" data-click="sort" data-compact="${t("Sort by")}" aria-haspopup="dialog" aria-label="${t("Sort by")} · ${title}${dir ? " · " + dir : ""}">${automatic ? icon("sort") : ""}<span>${title}</span>${dir ? '<span class="direction-label">' + dir + "</span>" : ""}${icon("down")}</button>${reverse}</div>`;
 }
 
 export function sortHint(key, guests) {
