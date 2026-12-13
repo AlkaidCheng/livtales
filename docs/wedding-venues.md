@@ -13,10 +13,17 @@ The guide opens with published unit prices. Enter a guest count to see estimated
 - Open the photo count on a listing for a larger gallery. On a venue page, swipe the photo strip, use its arrows or press the left and right keys. Select a photo for the full frame, thumbnail strip and source link. Selecting a room brings its identified photos to the front. Unavailable images drop out as the gallery loads. Select a colour under **Seen in photos** for a matching example. Each frame credits its publisher, with the room and publication date when known. A source date describes the article and may differ from the event date.
 - The icons beside the venue type open available Facebook, Instagram and REDnote profiles. A shared group profile is labelled **Brand account**. **More photos** links to selected wedding posts with supporting articles and a separate REDnote search. Visiting these platforms may require a login. The guide loads no social widgets.
 - Open a venue and choose a room to narrow down the menus. A property-wide package needs confirmation for the room you choose. With a menu tier and drinks selected, **Compare** adds that specific combination. A comparison can include up to four options, including different menus at the same venue.
-- **Map** opens a schematic drawing with all filtered properties. Drag or use the arrow keys to pan. Pinch, scroll or use the zoom controls to change scale. Click a count to open the group. **Numbered** shows eight matches at a time with the key below. On a venue page the map only shows that property. The map uses no external libraries or network requests. Check the original address before travelling.
+- **Map** opens **Explore** around Victoria Harbour. Switch to **Photos** for a gallery or **Prices** to scan starting rates. Select a venue to preview its photos, save it, or compare it. **View details** opens its rooms, menus and offers. **Back to map** restores the view.
 - Each LivTales space has its own shared shortlist. Members can read it. Owners and editors can add and remove venues. Changes appear when you return to the tab. Switch into a shared space before opening the guide to plan together. Someone invited only to a record can browse the guide without accessing the shortlist.
 - Existing links to a specific event keep that event’s bookmarks and permissions. The sidebar never reads an event or imports its bookmarks. An old event link still edits the event when a bookmark changes.
 - Planning inputs last for the current visit. **Copy link** shares only the selected venues, rooms and menu options. The recipient can enter their own guest count and budget. The hosted link still requires access to the selected space or legacy event. A link to a local file works only where that file exists at the same path.
+
+## Using the map
+
+- **Explore** groups nearby venues into pins with counts. The list follows the visible area. **Jump to area** or a count selects a group. Select a target beside a venue to isolate its pin. The back arrow returns to the previous view. Each venue page has a map of that property alone.
+- **Photos** uses thumbnail pins and a horizontal strip of venues. Swipe the strip to browse. On phones, drag the handle or use the arrow to resize the list.
+- **Prices** starts with the lowest comparable rate unless you have selected another order. Group pins show the lowest matching table price, or the starting fee for a ceremony search. Known service charges are included. An asterisk flags an unknown charge. **Quote** means there is no comparable rate. Check table sizes and minimums before comparing. Use **Filters** to set an upper limit on the starting price per table.
+- Drag or use arrow keys to pan. Pinch, scroll or use the zoom buttons to change scale. **Fit all** or Home frames the current results. The **All** button with the catalogue count also clears filters. **Numbered** pairs eight pins at a time with the list in any view. The train button toggles schematic MTR lines. Check the venue address before travelling.
 
 ## Prices and sources
 
@@ -29,6 +36,12 @@ Estimates round the required table count up, enforce published billing minimums,
 ## Build and maintain
 
 Run `pnpm --filter @livtales/web venues` to generate `apps/web/venues/dist/index.html`. The file works in a local browser with device-only bookmarks. The catalogue, map and estimates work offline.
+
+### Offline map
+
+The guide embeds a simplified [Hong Kong topographic map](https://data.gov.hk/en-data/dataset/hk-landsd-openmap-b50k-topographic-map-of-hong-kong) from the Lands Department. © Government of the Hong Kong SAR, Lands Department, DATA.GOV.HK. Keep the source credit and [terms of use](https://data.gov.hk/en/terms-and-conditions) with any update.
+
+The build reads `apps/web/venues/data/hong-kong.json.gz`. The JSON contains the source and named layers. Each entry stores the bounds in metres east and south of HK1980 grid point (835000, 817000), followed by an SVG path in four-metre units. The guide draws the overview immediately and decompresses the detailed layers on first map use. Browsers without gzip stream support keep the outline. No external map library or tile requests are required.
 
 ### Local photos
 

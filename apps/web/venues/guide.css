@@ -91,14 +91,12 @@ nav a,
 .shortcuts,
 .utilities,
 .modes,
-.pager,
 .actions,
 .control-end,
 .search,
 .arrange,
 .compare-tools,
-.assumptions,
-.map-stats {
+.assumptions {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +179,6 @@ main {
 }
 .shell,
 .summary,
-.map-top,
 .section-title,
 .toolbar,
 .subhead,
@@ -728,7 +725,6 @@ footer {
 }
 .overview,
 .block,
-.atlas,
 .comparison {
   padding: 28px;
   background: white;
@@ -859,8 +855,7 @@ footer {
 }
 .assumptions + p,
 .sources p,
-.offers p,
-.atlas p {
+.offers p {
   font-size: 14px;
   color: var(--secondary);
 }
@@ -933,219 +928,6 @@ li + li {
   margin-top: 8px;
 }
 
-.atlas {
-  padding: 20px;
-}
-.atlas h3 {
-  margin: 26px 0 14px;
-}
-.map-wrap {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid #cedce8;
-  border-radius: 17px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-.viewport {
-  position: relative;
-  overflow: clip;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
-  height: clamp(390px, 58vh, 690px);
-  background: #e1ecf5;
-  isolation: isolate;
-}
-.viewport:active {
-  cursor: grabbing;
-}
-.viewport:focus-visible {
-  outline-offset: -4px;
-}
-.solo .viewport {
-  height: 360px;
-}
-.map-canvas,
-.pins,
-.regions {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-}
-.coast {
-  fill: #faf8f6;
-  stroke: #a3afc1;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.coast path,
-.coast {
-  vector-effect: non-scaling-stroke;
-}
-.regions {
-  z-index: 1;
-}
-.regions span {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: #636579;
-  font: italic 17px/1.1 var(--serif);
-  text-shadow: 0 0 6px white;
-  width: max-content;
-}
-.regions .pin-label {
-  border-radius: 9px;
-  font:
-    550 13px/1.25 -apple-system,
-    sans-serif;
-  color: #643752;
-  background: #fffefeee;
-  box-shadow: var(--shadow);
-  padding: 5px 8px;
-  max-width: 165px;
-}
-.regions i {
-  height: 1px;
-  background: var(--berry);
-  position: absolute;
-  transform-origin: left;
-}
-.regions i:before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: -3px;
-  width: 7px;
-  height: 7px;
-  background: var(--berry);
-  border-radius: 50%;
-}
-.pins {
-  z-index: 2;
-}
-.pin {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-  border-radius: 50%;
-  font: 650 15px/1 sans-serif;
-  width: 44px;
-  height: 44px;
-}
-.pin.group,
-.pin.number {
-  background: #eadff3;
-  color: #523771;
-  border: 1.5px solid #867099;
-  box-shadow:
-    0 0 0 5px #e3d9efab,
-    0 3px 12px #604f8224;
-}
-.pin.number {
-  background: #f7e6ee;
-  color: #753e5b;
-  box-shadow: 0 2px 10px #70506a26;
-  border-color: #a5768f;
-}
-.pin svg {
-  width: 36px;
-  height: 44px;
-  filter: drop-shadow(0 3px 2px #42384a18);
-}
-.map-tools,
-.members,
-.map-stats {
-  position: absolute;
-  border-radius: 14px;
-  background: #fffefffa;
-  box-shadow: 0 3px 12px #554d6626;
-}
-.map-tools {
-  right: 12px;
-  top: 12px;
-  display: grid;
-}
-.map-tools button + button {
-  border-top: 1px solid var(--line);
-}
-.map-stats {
-  pointer-events: none;
-  padding: 5px 10px;
-  font-size: 12px;
-  bottom: 10px;
-  left: 10px;
-}
-.map-stats output {
-  font-weight: 600;
-}
-.members {
-  top: 12px;
-  left: 12px;
-  max-height: 38%;
-  width: min(310px, 68%);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 6px 10px;
-}
-.members button {
-  display: block;
-  font-size: 14px;
-  text-align: left;
-  color: var(--accent);
-  width: 100%;
-  border-radius: 8px;
-  padding: 4px 8px;
-}
-.members button:first-child {
-  width: 42px;
-  position: sticky;
-  top: 0;
-  float: right;
-  background: white;
-  text-align: center;
-  font-size: 23px;
-}
-.map-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 26px;
-}
-.map-list a {
-  display: flex;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding: 14px 4px;
-  gap: 12px;
-}
-.map-list b {
-  color: var(--berry);
-  background: var(--rose);
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-.map-list a > small {
-  margin-left: auto;
-  text-align: right;
-}
-.map-list .title {
-  font-weight: 550;
-}
-.map-list .title + small {
-  margin: 2px 0 0;
-  font-size: 13px;
-}
-.pager {
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-}
 .compare-tools {
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -1279,14 +1061,12 @@ dialog .field + small {
   button:enabled:hover,
   nav a:hover,
   .modes a:hover,
-  .map-list a:hover,
   .round:hover {
     background-color: var(--lilac);
     color: var(--accent);
   }
   .primary:enabled:hover,
-  .bookmark:enabled:hover,
-  .pin:enabled:hover {
+  .bookmark:enabled:hover {
     background-color: var(--rose);
   }
   .venue-card:has(a:hover) {
@@ -1345,9 +1125,6 @@ dialog .field + small {
   }
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .map-list {
-    grid-template-columns: 1fr;
   }
   .compact {
     grid-template-columns: 128px 1fr minmax(190px, 0.9fr);
@@ -1487,9 +1264,6 @@ dialog .field + small {
   .arrange {
     gap: 5px;
   }
-  .map-top {
-    flex-wrap: wrap;
-  }
   .overview,
   .rate {
     grid-template-columns: 1fr;
@@ -1498,7 +1272,6 @@ dialog .field + small {
     min-height: 0;
     aspect-ratio: 1.36;
   }
-  .atlas,
   .block,
   .intro {
     padding: 20px;
@@ -1673,8 +1446,7 @@ dialog .field + small {
     font-size: 12px;
   }
   .overview,
-  .block,
-  .atlas {
+  .block {
     border-radius: 18px;
     margin-bottom: 16px;
   }
@@ -1733,35 +1505,6 @@ dialog .field + small {
   }
   .quote strong {
     font-size: 19px;
-  }
-  .atlas {
-    padding: 10px;
-  }
-  .map-top {
-    gap: 2px;
-  }
-  .atlas .modes button {
-    padding: 0 9px;
-  }
-  .atlas p {
-    font-size: 13px;
-  }
-  .viewport {
-    height: clamp(320px, 54dvh, 520px);
-  }
-  .solo .viewport {
-    height: 270px;
-  }
-  .map-tools {
-    top: 7px;
-    right: 7px;
-  }
-  .map-list a {
-    gap: 7px;
-    font-size: 14px;
-  }
-  .map-list a > small {
-    max-width: 24%;
   }
   .compare-tools {
     gap: 5px;
@@ -1844,8 +1587,7 @@ dialog .field + small {
   .subhead a,
   .compare-tools .check,
   .bookmark,
-  .actions,
-  .map-tools {
+  .actions {
     display: none;
   }
   main {
@@ -2523,9 +2265,6 @@ dialog:has(.large) {
   color: var(--secondary);
   background: #f7f5f6;
   font-weight: 400;
-}
-.map-list a > small {
-  overflow-wrap: anywhere;
 }
 dialog[open]:has(#sort-form) {
   width: min(525px, 96%);
