@@ -1,3 +1,4 @@
+import { colours, orderPhotos, publisher } from "./decor.js";
 import galleries from "./data/galleries.json";
 
 const files = globalThis.venueFiles ?? {};
@@ -26,29 +27,36 @@ function setPhoto(img, url, onFailure) {
 // A selected room takes the first position. A venue-wide photo never inherits a room label.
 export function photosFor(venue, room) {
   const photos = new Map();
-  const add = (url, source, roomName) => {
-    if (!url) return;
-    const old = photos.get(url);
-    if (!old || (!old.room && roomName))
-      photos.set(url, { url, source, room: roomName });
-  };
-  add(venue.photo, venue.photoSource ?? venue.sources[0]);
+  function add(item) {
+    if (!item.url) return;
+    const existing = photos.get(item.url);
+    if (!existing || (!existing.room && item.room)) photos.set(item.url, item);
+  }
+  add({
+    url: venue.photo,
+    source: venue.photoSource ?? venue.sources[0],
+    room: venue.photoRoom,
+    colors: venue.photoColors,
+    date: venue.photoDate,
+    caption: venue.photoCaption,
+  });
   for (const hall of venue.rooms)
-    add(
-      hall.photo,
-      hall.photoSource ?? venue.photoSource ?? venue.sources[0],
-      hall.name,
-    );
-  for (const entry of galleries[venue.id] ?? [])
-    add(entry.url, entry.source, entry.room);
+    add({
+      url: hall.photo,
+      source: hall.photoSource ?? venue.photoSource ?? venue.sources[0],
+      room: hall.name,
+      colors: hall.photoColors,
+    });
+  for (const item of galleries[venue.id] ?? []) add(item);
+  // Prefer offline copies and identified rooms. For otherwise equal photos
+  // show newer dated sources first, retaining the catalogue order for ties.
   const items = [...photos.values()].sort(
-    (a, b) => Number(!!files[b.url]) - Number(!!files[a.url]),
+    (a, b) =>
+      Number(!!files[b.url]) - Number(!!files[a.url]) ||
+      Number(!!b.room) - Number(!!a.room) ||
+      (b.date ?? "").localeCompare(a.date ?? ""),
   );
-  if (room)
-    items.sort(
-      (a, b) => Number(b.room === room.name) - Number(a.room === room.name),
-    );
-  return items;
+  return room ? orderPhotos(items, room) : items;
 }
 
 // Native horizontal scrolling handles trackpads, momentum and touch. Arrow keys
@@ -78,13 +86,16 @@ export function mountGallery(
   const track = make("div", "slides", rail);
   const controls = make("div", "album-controls", rail);
   const caption = make("div", "credit", figure);
-  const info = make("span", "credit-name", caption);
+  const meta = make("div", "credit-meta", caption);
+  const info = make("strong", "credit-name", meta);
+  const tags = make("span", "credit-tones", meta);
+  const origin = make("div", "credit-origin", caption);
   const counter = make("span", "counter", caption);
   counter.setAttribute("aria-live", "polite");
-  const link = make("a", "textlink", caption);
+  const link = make("a", "textlink", origin);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.innerHTML = t("Photo source") + icon("external");
+  const date = make("time", "credit-date", origin);
   const strip = full ? make("div", "filmstrip", figure) : null;
   const frames = [];
   let index = 0;
@@ -106,14 +117,32 @@ export function mountGallery(
     if (!frame) {
       track.innerHTML = fallback;
       info.textContent = t("Illustration");
+      tags.textContent = "";
+      date.hidden = true;
+      link.removeAttribute("aria-label");
       counter.textContent = "";
       link.textContent = t("View gallery");
       link.href = source;
       return;
     }
     counter.textContent = multi ? index + 1 + " / " + frames.length : "";
-    info.textContent = frame.item.room ? t(frame.item.room) : title;
-    link.href = frame.item.source;
+    const item = frame.item;
+    info.textContent = t(item.room || item.caption || "Room unconfirmed");
+    info.title = item.room || title;
+    tags.textContent = (item.colors ?? [])
+      .map((c) => t(colours[c]))
+      .join(" · ");
+    link.href = item.source;
+    const credit = t(publisher(item.source));
+    link.textContent = credit;
+    link.insertAdjacentHTML("beforeend", icon("external"));
+    link.title = `${t("Photo source")} · ${credit}`;
+    link.setAttribute("aria-label", link.title);
+    date.hidden = !item.date;
+    if (item.date) {
+      date.dateTime = item.date;
+      date.textContent = `${t("Published")} · ${item.date}`;
+    }
     for (const f of frames) {
       if (!full) f.slide.tabIndex = f === frame ? 0 : -1;
       f.thumb?.setAttribute("aria-pressed", String(f === frame));
@@ -153,8 +182,12 @@ export function mountGallery(
     go(selected, true);
   }
   items.forEach((item, i) => {
-    const label =
-      title + " · " + (item.room ? t(item.room) + " · " : "") + (i + 1);
+    const label = [
+      title,
+      t(item.room || item.caption || "Room unconfirmed"),
+      t(publisher(item.source)),
+      i + 1,
+    ].join(" · ");
     const slide = full
       ? make("div", "slide", track)
       : button("slide", t("View full photo") + " · " + label, track, () =>
@@ -167,6 +200,7 @@ export function mountGallery(
       frame.thumb = button("thumbnail", label, strip, () =>
         go(frames.indexOf(frame)),
       );
+      frame.thumb.title = label;
       const miniature = make("img", "", frame.thumb);
       miniature.alt = "";
       setPhoto(miniature, item.url, () => miniature.remove());

@@ -64,8 +64,32 @@ test("shares a wedding shortlist through the event and explores the offline map 
       page.getByRole("spinbutton", { name: new RegExp(label, "u") }),
     ).toHaveValue("");
   }
-  await page.getByRole("searchbox").fill("Dorsett Tsuen Wan");
   const listing = page.locator(".venue-card");
+  await expect(listing).toHaveCount(24);
+  const headings = listing.getByRole("heading");
+  const firstBatch = await headings.allTextContents();
+  await listing.last().scrollIntoViewIfNeeded();
+  const nextVenue = headings.nth(firstBatch.length).getByRole("link");
+  await expect(nextVenue).toBeVisible();
+  expect(
+    (await headings.allTextContents()).slice(0, firstBatch.length),
+  ).toEqual(firstBatch);
+  await nextVenue.click();
+  await page.getByRole("link", { name: "Back to results" }).click();
+  await expect(nextVenue).toBeInViewport();
+
+  const palette = page.locator(".palette");
+  await palette.locator("summary").click();
+  await palette.getByRole("button", { name: "Blush pink" }).click();
+  await palette.getByLabel("Venue-listed themes only").check();
+  await expect(listing.first()).toBeVisible();
+  await expect(listing.first().locator(".card-palette")).toContainText(
+    "Venue-listed décor",
+  );
+  await palette.getByRole("button", { name: "All colours" }).click();
+  await palette.locator("summary").click();
+  await page.getByRole("searchbox").fill("Dorsett Tsuen Wan");
+  await expect(listing).toHaveCount(1);
   await expect(listing).toContainText("per table");
   const guests = page.getByRole("spinbutton", { name: "Guests" });
   await guests.fill("132");
@@ -95,12 +119,27 @@ test("shares a wedding shortlist through the event and explores the offline map 
     .getByRole("link")
     .click();
   await expect(page.locator(".pin")).toHaveCount(1);
+  const profiles = page.getByRole("group", { name: "Official pages" });
+  await expect(
+    profiles.getByRole("link", { name: /Instagram/ }),
+  ).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.instagram\.com\/dorsetttsuenwan\/?$/u,
+  );
+  await expect(profiles.getByRole("link", { name: /Facebook/ })).toBeVisible();
   const album = page.locator(".showcase");
+  await expect(album.getByRole("link", { name: /Photo source/ })).toContainText(
+    "dorsetthotels.com",
+  );
+  await expect(album.locator(".credit-name")).toContainText("Grand Ballroom");
   await album.getByRole("button", { name: "Next photo" }).click();
   await expect(album.locator(".counter")).toHaveText(/^2 \/ /u);
   await album.locator(".slide").nth(1).click();
   const viewer = page.getByRole("dialog", { name: "Gallery" });
   await expect(viewer.locator(".counter")).toHaveText(/^2 \/ /u);
+  await expect(viewer.locator(".credit-name")).toHaveText(
+    (await album.locator(".credit-name").textContent()) ?? "",
+  );
   await viewer.getByRole("button", { name: "Previous photo" }).click();
   await expect(viewer.locator(".counter")).toHaveText(/^1 \/ /u);
   await viewer.getByRole("button", { name: "Close" }).click();
