@@ -6,12 +6,28 @@ import type { ReactNode } from "react";
 
 import "./styles.css";
 import "./collections.css";
+import "./install-suggestion.css";
 import "./print.css";
 import { Providers } from "./providers";
 import { LocaleSync } from "../i18n/locale-sync";
 import { displayBootstrap } from "../lib/display-preferences";
 
 export const dynamic = "force-dynamic";
+
+// Chrome can offer installation before the client bundle has loaded.
+const installBootstrap = `(() => {
+  let offer;
+  function capture(event) {
+    event.preventDefault();
+    offer = event;
+  }
+  window.addEventListener("beforeinstallprompt", capture);
+  window.takeLivTalesInstallOffer = () => {
+    window.removeEventListener("beforeinstallprompt", capture);
+    delete window.takeLivTalesInstallOffer;
+    return offer;
+  };
+})()`;
 
 const description =
   "A thoughtful home for your events, plans, and everyday details.";
@@ -78,6 +94,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script nonce={nonce}>{displayBootstrap}</script>
+        <script nonce={nonce}>{installBootstrap}</script>
       </head>
       <body>
         <NextIntlClientProvider>

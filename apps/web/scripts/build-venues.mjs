@@ -75,28 +75,33 @@ async function mapAssets() {
     "globalThis.venueCoast": JSON.stringify(layers.overview),
   };
 }
-const [document, styles, mapStyles, landscape, app] = await Promise.all([
-  read("index.html"),
-  read("guide.css"),
-  read("map.css"),
-  read("harbour.svg"),
-  Promise.all([localPhotos(), mapAssets()]).then(([files, map]) =>
-    build({
-      define: { ...map, "globalThis.venueFiles": JSON.stringify(files) },
-      entryPoints: [fileURLToPath(new URL("main.js", dir))],
-      bundle: true,
-      loader: { ".svg": "text" },
-      format: "iife",
-      target: "es2022",
-      write: false,
-      minify: true,
-      charset: "utf8",
-      legalComments: "none",
-    }),
-  ),
-]);
+const [document, styles, mapStyles, installStyles, landscape, app] =
+  await Promise.all([
+    read("index.html"),
+    read("guide.css"),
+    read("map.css"),
+    read("../app/install-suggestion.css"),
+    read("harbour.svg"),
+    Promise.all([localPhotos(), mapAssets()]).then(([files, map]) =>
+      build({
+        define: { ...map, "globalThis.venueFiles": JSON.stringify(files) },
+        entryPoints: [fileURLToPath(new URL("main.js", dir))],
+        bundle: true,
+        loader: { ".svg": "text" },
+        format: "iife",
+        target: "es2022",
+        write: false,
+        minify: true,
+        charset: "utf8",
+        legalComments: "none",
+      }),
+    ),
+  ]);
 const page = document
-  .replace("<!--styles-->", () => `<style>${styles}\n${mapStyles}</style>`)
+  .replace(
+    "<!--styles-->",
+    () => `<style>${styles}\n${mapStyles}\n${installStyles}</style>`,
+  )
   .replace("<!--landscape-->", () => landscape)
   .replace(
     "<!--application-->",

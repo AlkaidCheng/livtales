@@ -2124,20 +2124,27 @@ lists the clear space, minimum sizes, and colours.
 
 ## Install as an app
 
-The app installs from its own control rather than from the browser's
-timing. Where the browser can install web apps (Chrome and its relatives
-on Android and the desktop), More offers Install app as soon as the
-browser has made its prompt available, and Settings > Appearance carries
-the same control; choosing it raises the browser's prompt, and once
-accepted the control goes. Safari on iPhone and iPad never prompts, so
-there the control opens the two steps instead, in a dialog titled Install
-LivTales: Share in Safari's toolbar, then Add to Home Screen. Other
-browsers install from their own menu, which the Settings row says.
-On recent iOS versions, enable **Open as Web App** before tapping **Add**. In Android Chrome, use **Add to Home screen** and choose **Install**. Start from the LivTales Events page so the browser can find the app manifest.
+On a supported phone or tablet, LivTales offers a small panel near the bottom
+of the sign-in page, workspace or hosted venue guide after a short delay.
+It leaves focus on the page and skips the offer while a field or dialog is
+active. Choose **Not now**, press Escape or tap outside to hide it for 30
+days in this browser. The workspace and guide share this preference.
+When browser storage is unavailable, the choice lasts for the page visit.
+The panel stays hidden in an installed app and in the standalone offline guide.
 
-Installed, the app opens from the home screen as its own window
-(standalone display on both platforms); the account, the data, and
-everything else are unchanged.
+- **Install app** opens the browser's own confirmation after a tap.
+- **Open or install** lets supporting browsers offer to open an existing
+  installation or install LivTales. The browser controls which action it offers.
+- **Show steps** on iPhone or iPad explains how to use Safari's Share menu.
+  Choose **Add to Home Screen**, turn on **Open as Web App** if shown,
+  then tap **Add**. Safari can still show instructions in a browser tab
+  when an icon already exists on the home screen.
+
+The automatic reminder leaves manual installation available in **More**
+and **Settings → Appearance** when the browser supports it. A native
+confirmation can be used once. If you dismiss it, the browser decides
+when it can offer another. Other browsers may provide installation in
+their own menus.
 
 The manifest (`id`, `scope`, and `start_url` at the root, standalone
 display, the name and short name LivTales, the icons) and the app icon

@@ -87,7 +87,7 @@ export function AppearanceSection() {
               onClick={installer.activate}
               type="button"
             >
-              {install("title")}
+              {install(installer.mode === "web" ? "openOrInstall" : "title")}
             </button>
           )
         }

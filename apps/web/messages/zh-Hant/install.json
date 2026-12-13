@@ -4,5 +4,12 @@
   "iosStep1": "點按 Safari 工具列中的「分享」。",
   "iosStep2": "選擇「加入主畫面」。",
   "note": "像應用一樣從主畫面開啟；其他一切不變。",
-  "browserMenu": "從瀏覽器選單安裝。"
+  "browserMenu": "從瀏覽器選單安裝。",
+  "intro": "將 LivTales 加入主畫面，輕點一下即可開啟。",
+  "later": "稍後再說",
+  "showSteps": "查看步驟",
+  "done": "完成",
+  "iosStep3": "如有「以網頁 App 打開」選項，請將它開啟，再點按「加入」。",
+  "useApp": "使用 LivTales App",
+  "openOrInstall": "開啟或安裝"
 }

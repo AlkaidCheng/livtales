@@ -1,16 +1,19 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { type ReactNode, useCallback, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 
 import { type InstallMode, useInstallApp } from "../lib/use-install-app";
+import { suggestInstall } from "../lib/install-suggestion";
 import { useSessionDialog } from "../lib/use-session-dialog";
 import { EditorDialogHeader } from "./editor-dialog-controls";
 
-/**
- * The two steps Safari on iOS asks for, since it never prompts: Share,
- * then Add to Home Screen.
- */
+export function InstallSuggestion() {
+  const locale = useLocale();
+  useEffect(() => suggestInstall(locale), [locale]);
+  return null;
+}
+
 function InstallSteps({ onClose }: { readonly onClose: () => void }) {
   const t = useTranslations("install");
   const common = useTranslations("common");
@@ -35,6 +38,7 @@ function InstallSteps({ onClose }: { readonly onClose: () => void }) {
         <ol className="install-app-steps">
           <li>{t("iosStep1")}</li>
           <li>{t("iosStep2")}</li>
+          <li>{t("iosStep3")}</li>
         </ol>
       </div>
       <footer className="event-create-footer">
@@ -65,7 +69,8 @@ export function useInstallControl(): {
   const [stepsOpen, setStepsOpen] = useState(false);
   const closeSteps = useCallback(() => setStepsOpen(false), []);
   const activate = useCallback(() => {
-    if (install.mode === "prompt") void install.prompt();
+    if (install.mode === "prompt" || install.mode === "web")
+      void install.prompt();
     else if (install.mode === "ios") setStepsOpen(true);
   }, [install]);
   return {

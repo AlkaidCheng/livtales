@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { act, renderHook } from "@testing-library/react";
+import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { useInstallApp } from "../lib/use-install-app";
@@ -32,6 +32,7 @@ function stubUserAgent(userAgent: string, touchPoints = 0) {
 
 describe("useInstallApp", () => {
   afterEach(() => {
+    cleanup();
     vi.unstubAllGlobals();
   });
 
@@ -63,7 +64,7 @@ describe("useInstallApp", () => {
     expect(result.current.mode).toBe("none");
   });
 
-  it("keeps the prompt for another try after a dismissal", async () => {
+  it("requires a fresh browser offer after a dismissal", async () => {
     stubDisplayMode(false);
     stubUserAgent("Mozilla/5.0 (Windows NT 10.0) Chrome/130.0");
     const { result } = renderHook(() => useInstallApp());
@@ -75,6 +76,10 @@ describe("useInstallApp", () => {
       accepted = await result.current.prompt();
     });
     expect(accepted).toBe(false);
+    expect(result.current.mode).toBe("none");
+    act(() => {
+      window.dispatchEvent(installPromptEvent("accepted").event);
+    });
     expect(result.current.mode).toBe("prompt");
   });
 

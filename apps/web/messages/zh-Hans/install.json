@@ -4,5 +4,12 @@
   "iosStep1": "点按 Safari 工具栏中的“分享”。",
   "iosStep2": "选择“添加到主屏幕”。",
   "note": "像应用一样从主屏幕打开；其他一切不变。",
-  "browserMenu": "从浏览器菜单安装。"
+  "browserMenu": "从浏览器菜单安装。",
+  "intro": "将 LivTales 添加到主屏幕，轻点即可打开。",
+  "later": "暂时不用",
+  "showSteps": "查看步骤",
+  "done": "完成",
+  "iosStep3": "如果有“作为网页 App 打开”选项，请将它打开，再轻点“添加”。",
+  "useApp": "使用 LivTales 应用",
+  "openOrInstall": "打开或安装"
 }

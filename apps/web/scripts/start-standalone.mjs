@@ -16,4 +16,10 @@ await cp(
   },
 );
 
+await cp(
+  new URL("../public/", import.meta.url),
+  new URL("public/", standaloneAppDirectory),
+  { recursive: true, force: true },
+);
+
 await import(new URL("server.js", standaloneAppDirectory).href);

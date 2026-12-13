@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
 
 import { AccountPage } from "../../components/account-page";
+import { InstallSuggestion } from "../../components/install-app";
 import { ErrorNotice } from "../../components/feedback";
 import {
   usePasswordSignIn,
@@ -49,6 +50,7 @@ export default function SignInPage() {
 
   return (
     <AccountPage>
+      <InstallSuggestion />
       <form className="account-card" onSubmit={handleSubmit}>
         <h1 className="account-title">{t("signIn.title")}</h1>
         <label className="field">
