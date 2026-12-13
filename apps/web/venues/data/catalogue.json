@@ -73,7 +73,10 @@
       "At eight tables, fresh flowers, dressing room and AV. Dinner adds a suite, personalised backdrop and mahjong room."
     ],
     "notes": "Admiralty Exit F via Pacific Place. Confirm booking minimum separately from the eight-table benefits.",
-    "photo": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/Corporate/dlp/isl-newly-renovated-island-ballroom/ISL_Ballroom_DLP_Box1_NEW_1140x760.jpg?h=650&hash=022F1D5B681760E144E72218E37AA64A&iar=0&w=1140"
+    "photo": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/Corporate/dlp/isl-newly-renovated-island-ballroom/ISL_Ballroom_DLP_Box1_NEW_1140x760.jpg?h=650&hash=022F1D5B681760E144E72218E37AA64A&iar=0&w=1140",
+    "photoRoom": "Island Ballroom",
+    "photoColors": ["champagne"],
+    "photoSource": "https://www.shangri-la.com/hongkong/islandshangrila/weddings-celebrations/"
   },
   {
     "id": "harbour",
@@ -101,13 +104,12 @@
         "name": "Salon Rooms",
         "notes": "Seven connecting rooms overlook Victoria Harbour.",
         "photo": "https://static.wixstatic.com/media/5bca2f_8ab524ff96ca468fabebd619c00bd40f~mv2.jpg/v1/fill/w_560%2Ch_420%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/5bca2f_8ab524ff96ca468fabebd619c00bd40f~mv2.jpg",
-        "photoSource": "https://www.mygiftdeco.com/post/harbour-grand-hong-kong"
+        "photoSource": "https://www.mygiftdeco.com/post/harbour-grand-hong-kong",
+        "photoColors": ["brown", "champagne"]
       },
       {
         "name": "Grand Ballroom",
-        "notes": "Pillar-free with a 7 m ceiling. Divides into two ballrooms.",
-        "photo": "https://static.wixstatic.com/media/5bca2f_e73e850b2f5f46b5b7547d168ae124cf~mv2.jpg/v1/fill/w_1480%2Ch_1062%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/5bca2f_e73e850b2f5f46b5b7547d168ae124cf~mv2.jpg",
-        "photoSource": "https://www.mygiftdeco.com/post/harbour-grand-hong-kong"
+        "notes": "Pillar-free with a 7 m ceiling. Divides into two ballrooms."
       },
       {
         "name": "Le 188° Terrace",
@@ -141,7 +143,9 @@
     ],
     "notes": "Fortress Hill Exit A. Dinner terms end in 2027, while the offers index says 2028. Check blackout dates and minimum spend.",
     "photo": "https://www.harbourgrand.com/hongkong/files/index_shortcut/209/ba81c453-a546-4194-b433-da26e2609848.jpg",
-    "photoSource": "https://www.harbourgrand.com/hongkong/sc/"
+    "photoSource": "https://www.harbourgrand.com/hongkong/sc/",
+    "photoColors": ["white", "red"],
+    "photoRoom": "Grand Ballroom"
   },
   {
     "id": "murray",
@@ -241,7 +245,10 @@
       "Niccolo Room adds flowers, microphones and parking at five tables or 60 guests. LED wall and overnight stay at ten tables or 120 guests."
     ],
     "notes": "Tea ceremony set supplied. The FAQ gives different broad rates. Confirm the dated package and minimum spend.",
-    "photo": "https://www.niccolohotels.com/getmedia/3fb2e6da-aa34-472b-a623-bcfdaeb07ad2/THE-MURRAY-Niccolo-Room-Banquet-HiRes-1000x560"
+    "photo": "https://www.niccolohotels.com/getmedia/3fb2e6da-aa34-472b-a623-bcfdaeb07ad2/THE-MURRAY-Niccolo-Room-Banquet-HiRes-1000x560",
+    "photoRoom": "Niccolo Room",
+    "photoColors": ["white", "brown"],
+    "photoSource": "https://www.niccolohotels.com/en/the-murray-hong-kong/events/venue-the-murray-hong-kong/niccolo-room"
   },
   {
     "id": "alexandra",
@@ -367,7 +374,9 @@
       "Royal Romance offers a service waiver for bookings by 31 Aug 2027, décor at six tables and a wine upgrade at eight. Confirm the event date and actual minimum."
     ],
     "photo": "https://wedding.esdlife.com/uploads/2021/01/Pic-1-ball-room_640.jpg",
-    "photoSource": "https://wedding.esdlife.com/articles/limited-offer/%E7%B6%B2%E4%B8%8A%E5%A9%9A%E5%B1%95%E5%84%AA%E6%83%A0-%E6%AD%B7%E5%B1%B1%E9%85%92%E5%BA%97%E5%A9%9A%E5%AE%B4%E5%8F%AF%E4%BA%AB%E6%9C%80%E9%AB%9892%E6%8A%98/"
+    "photoSource": "https://wedding.esdlife.com/articles/limited-offer/%E7%B6%B2%E4%B8%8A%E5%A9%9A%E5%B1%95%E5%84%AA%E6%83%A0-%E6%AD%B7%E5%B1%B1%E9%85%92%E5%BA%97%E5%A9%9A%E5%AE%B4%E5%8F%AF%E4%BA%AB%E6%9C%80%E9%AB%9892%E6%8A%98/",
+    "photoRoom": "Grand Ballroom",
+    "photoColors": ["champagne", "white", "red"]
   },
   {
     "id": "st-regis",
@@ -405,7 +414,10 @@
     ],
     "rates": [],
     "notes": "Private lift from the entrance and car park. Ask about a Chinese dinner or Western lunch in the smaller hall.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgxr-ballroom-banquet-setup-9445%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgxr-ballroom-banquet-setup-9445%3AWide-Hor?fit=constrain&wid=1920",
+    "photoRoom": "Astor Ballroom",
+    "photoColors": ["red", "white"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgxr-the-st-regis-hong-kong/events/"
   },
   {
     "id": "upper-house",
@@ -437,7 +449,10 @@
       }
     ],
     "rates": [],
-    "photo": "https://edge.sitecorecloud.io/swirehotels1-swirehotels-production-ebf6/media/Project/Upper-House/upper-house/hongkong/Private-Events/sky-lounge/The-Upper-House_Sky-Lounge-%281%29.jpg?h=3600&iar=0&w=5400"
+    "photo": "https://edge.sitecorecloud.io/swirehotels1-swirehotels-production-ebf6/media/Project/Upper-House/upper-house/hongkong/Private-Events/sky-lounge/The-Upper-House_Sky-Lounge-%281%29.jpg?h=3600&iar=0&w=5400",
+    "photoRoom": "Sky Lounge",
+    "photoColors": ["white", "brown"],
+    "photoSource": "https://www.upperhouse.com/en/hongkong/private-events/weddings/"
   },
   {
     "id": "landmark-mo",
@@ -473,7 +488,10 @@
     "rates": [],
     "notes": "Published capacities cover private events. Confirm seated numbers for the wedding layout.",
     "photo": "https://images.squarespace-cdn.com/content/v1/6260a0f4f2a1571c44b03c6e/174ba750-38e2-4ba6-a67d-afbc126066d0/IMG_3338.jpeg?format=1500w",
-    "photoSource": "https://www.travelsforstars.com/blog/2025/05/08/amber-hong-kong"
+    "photoSource": "https://www.travelsforstars.com/blog/2025/05/08/amber-hong-kong",
+    "photoRoom": "Amber",
+    "photoDate": "2025-05-08",
+    "photoColors": ["champagne", "brown"]
   },
   {
     "id": "ocean-marriott",
@@ -524,7 +542,10 @@
     ],
     "rates": [],
     "notes": "Banquet capacities come from the event chart. Ask which partitions allow a private wedding and stage.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgop-ballroom-9416%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgop-ballroom-9416%3AWide-Hor?fit=constrain&wid=1920",
+    "photoRoom": "Grand Ballroom 1+2+3+5",
+    "photoColors": ["white", "blue"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgop-hong-kong-ocean-park-marriott-hotel/events/"
   },
   {
     "id": "four-seasons",
@@ -621,7 +642,9 @@
       }
     ],
     "notes": "Weekend and public holiday lunch, 11 am–2.30 pm. Confirm minimum spend and which ballroom sections qualify.",
-    "photo": "https://www.fourseasons.com/alt/img-opt/~70.1530.0%2C0000-130%2C3750-2500%2C0000-1406%2C2500/publish/content/dam/fourseasons/images/web/HKG/HKG_6738_original.jpg"
+    "photo": "https://www.fourseasons.com/alt/img-opt/~70.1530.0%2C0000-130%2C3750-2500%2C0000-1406%2C2500/publish/content/dam/fourseasons/images/web/HKG/HKG_6738_original.jpg",
+    "photoRoom": "Harbour View Ballroom",
+    "photoSource": "https://www.fourseasons.com/hongkong/weddings/venues/"
   },
   {
     "id": "conrad",
@@ -684,7 +707,10 @@
       "Western set lunch and dinner benefits start at 60 guests, including one bottle per table corkage-free."
     ],
     "notes": "Confirm wedding access to the smaller banquet rooms before comparing with the main ballroom.",
-    "photo": "https://assets.hiltonstatic.com/hilton-asset-cache/image/upload/c_fill%2Cw_695%2Ch_695%2Cq_80%2Cf_auto%2Cg_auto/Imagery/Property%20Photography/Conrad/H/HKGHCCI/Ballroom%20Wedding.jpg"
+    "photo": "https://assets.hiltonstatic.com/hilton-asset-cache/image/upload/c_fill%2Cw_695%2Ch_695%2Cq_80%2Cf_auto%2Cg_auto/Imagery/Property%20Photography/Conrad/H/HKGHCCI/Ballroom%20Wedding.jpg",
+    "photoRoom": "Grand Ballroom",
+    "photoColors": ["champagne"],
+    "photoSource": "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/weddings/"
   },
   {
     "id": "jw-marriott",
@@ -762,7 +788,10 @@
       }
     ],
     "notes": "A guaranteed minimum charge applies in the main ballroom. Ask about smaller salon options.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/jw-hkgdt-jw-marriott-ballroom-39220%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/jw-hkgdt-jw-marriott-ballroom-39220%3AWide-Hor?fit=constrain&wid=1920",
+    "photoRoom": "JW Marriott Ballroom",
+    "photoColors": ["white"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgdt-jw-marriott-hotel-hong-kong/events/"
   },
   {
     "id": "mandarin-oriental",
@@ -792,7 +821,8 @@
     "rates": [],
     "notes": "Ask the wedding team about a private layout for a smaller group and the venue styling charge.",
     "photo": "https://www.hkwvdb.com/venue-photo/Mandarin%20Oriental%20Hotel/photo/Mandarin-Oriental-Hotel-wedding-02.jpg",
-    "photoSource": "https://www.hkwvdb.com/en/wedding-venues-details/mandarin-oriental-hotel/62"
+    "photoSource": "https://www.hkwvdb.com/en/wedding-venues-details/mandarin-oriental-hotel/62",
+    "photoColors": ["white", "pink", "lavender"]
   },
   {
     "id": "meridien-cyberport",
@@ -835,7 +865,10 @@
     ],
     "rates": [],
     "notes": "Pet-friendly wedding options, outdoor ceremony venues and custom catering. Ask about transport for guests.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/md-hkgmd-wedding-34602%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/md-hkgmd-wedding-34602%3AWide-Hor?fit=constrain&wid=1920",
+    "photoRoom": "Le Méridien Ballroom",
+    "photoColors": ["white"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgmd-le-meridien-hong-kong-cyberport/events/"
   },
   {
     "id": "fullerton",
@@ -897,7 +930,10 @@
       }
     ],
     "notes": "Compare the eight-table Pavilion with JADE. Allow for onward transport from Ocean Park station.",
-    "photo": "https://image-tc.galaxy.tf/wijpeg-37m6ji0hmfsqxi758gmy64usf/the-pavilion-1_wide.jpg?crop=0%2C105%2C2000%2C1125&width=1200"
+    "photo": "https://image-tc.galaxy.tf/wijpeg-37m6ji0hmfsqxi758gmy64usf/the-pavilion-1_wide.jpg?crop=0%2C105%2C2000%2C1125&width=1200",
+    "photoRoom": "The Pavilion",
+    "photoColors": ["white", "champagne"],
+    "photoSource": "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/weddings"
   },
   {
     "id": "east-hong-kong",
@@ -932,7 +968,10 @@
       }
     ],
     "notes": "The rooftop advertises up to 190 guests overall. Confirm ceremony seating and whether a full meal is included.",
-    "photo": "https://edge.sitecorecloud.io/swirehotels1-swirehotels-production-ebf6/media/Project/EAST-Hotels/HongKong/Meetings-and-Events/Sugar-Venue/V3-NK/EHK-events---Sugar-wedding.png?h=1500&iar=0&w=1000"
+    "photo": "https://edge.sitecorecloud.io/swirehotels1-swirehotels-production-ebf6/media/Project/EAST-Hotels/HongKong/Meetings-and-Events/Sugar-Venue/V3-NK/EHK-events---Sugar-wedding.png?h=1500&iar=0&w=1000",
+    "photoRoom": "Sugar",
+    "photoColors": ["white"],
+    "photoSource": "https://www.easthotels.com/en/hongkong/meetings-and-events/sugar/"
   },
   {
     "id": "harbour-plaza-north-point",
@@ -1002,7 +1041,8 @@
     ],
     "notes": "Quarry Bay Exit C. Capacities use round tables. Confirm the meal period, table size and dates for the entry prices.",
     "photo": "https://www.venuehub.hk/media/www.venuehub.hk/venue-img/cache/java-rooms-04-1600x750%2Cq%3D85.jpg",
-    "photoSource": "https://www.venuehub.hk/venues/java-rooms"
+    "photoSource": "https://www.venuehub.hk/venues/java-rooms",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "regal-hongkong",
@@ -1096,7 +1136,8 @@
       }
     ],
     "notes": "Chinese dinner description and terms contradict each other on service. Confirm net totals and date-specific minimums.",
-    "photo": "https://www.regalhotel.com/sites/regal/files/styles/width_1100/public/2026-06/Western%20Wedding%20Dinner%202026_Image.jpg.webp?itok=Bg1FkWtM"
+    "photo": "https://www.regalhotel.com/sites/regal/files/styles/width_1100/public/2026-06/Western%20Wedding%20Dinner%202026_Image.jpg.webp?itok=Bg1FkWtM",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "hari",
@@ -1131,7 +1172,10 @@
     ],
     "notes": "Cocktail package. Ask for a seated lunch quote.",
     "photo": "https://www.thehari.com/hong-kong/wp-content/uploads/sites/5/2022/07/The-Hari-Zoku-Interior-9_web-1367x1033.webp",
-    "walk": 6
+    "walk": 6,
+    "photoRoom": "Zoku Restaurant",
+    "photoColors": ["brown"],
+    "photoSource": "https://www.thehari.com/hong-kong/wedding/"
   },
   {
     "id": "dorsett-wanchai",
@@ -1161,7 +1205,10 @@
     ],
     "rates": [],
     "notes": "The prose mentions 140 banquet guests. Use the lower chart figure pending confirmation.",
-    "photo": "https://www.dorsetthotels.com/images/dorsett-wanchai/meeting/xin-hua-room/new-S360-desktop.webp"
+    "photo": "https://www.dorsetthotels.com/images/dorsett-wanchai/meeting/xin-hua-room/new-S360-desktop.webp",
+    "photoRoom": "Xin Hua Room",
+    "photoColors": ["black"],
+    "photoSource": "https://www.dorsetthotels.com/dorsett-wanchai/meetings-and-events/meetings/"
   },
   {
     "id": "renaissance",
@@ -1214,7 +1261,10 @@
     ],
     "rates": [],
     "notes": "Harbour views and a dedicated wedding team. Check whether dining and ceremony can share the smaller rooms.",
-    "photo": "https://cache.marriott.com/is/image/marriotts7prod/hkghv-wedding-0170%3AClassic-Hor?fit=constrain&wid=1300"
+    "photo": "https://cache.marriott.com/is/image/marriotts7prod/hkghv-wedding-0170%3AClassic-Hor?fit=constrain&wid=1300",
+    "photoRoom": "Oasis Room",
+    "photoColors": ["red", "brown"],
+    "photoSource": "https://www.marriott.com/hotels/event-planning/wedding-planning/hkghv-renaissance-hong-kong-harbour-view-hotel/"
   },
   {
     "id": "park-lane",
@@ -1296,7 +1346,10 @@
       "11–13 Dec 2026 fair bookings only. Jan–Aug 2027 five-table Chinese packages from $60,000 lunch or $70,000 dinner, service included."
     ],
     "notes": "Confirm blackout dates. The 2026 Chinese dinner sheet adds accommodation and cake at ten tables.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/ak-hkgak-park-lane-room-19328%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/ak-hkgak-park-lane-room-19328%3AWide-Hor?fit=constrain&wid=1920",
+    "photoRoom": "Park Lane Room",
+    "photoColors": ["white", "red"],
+    "photoSource": "https://www.parklane.com.hk/en/wedding"
   },
   {
     "id": "harbourview-wan-chai",
@@ -1487,7 +1540,8 @@
     "walk": 3,
     "notes": "Ten tables plus a room-specific food and beverage minimum. Ask whether a smaller party can pay for the minimum.",
     "photo": "https://www.venuehub.hk/media/venue_files/cache/12-c298f-1600x750%2Cq%3D85%2Ce%3Djpeg.jpg",
-    "photoSource": "https://www.venuehub.hk/venues/glass-pavilion"
+    "photoSource": "https://www.venuehub.hk/venues/glass-pavilion",
+    "photoColors": ["white"]
   },
   {
     "id": "arca",
@@ -1587,7 +1641,9 @@
     ],
     "notes": "Confirm the space and minimum spend. Promotional extras required confirmation by 28 February 2026.",
     "photo": "https://www.thearca.com/wp-content/uploads/2021/11/DSC02274a-1-968x645.jpg",
-    "photoSource": "https://www.thearca.com/event/assembly/"
+    "photoSource": "https://www.thearca.com/event/assembly/",
+    "photoRoom": "Arca Assembly",
+    "photoColors": ["white"]
   },
   {
     "id": "grand-hyatt",
@@ -1692,7 +1748,9 @@
       "Dinner benefits from five tables include a harbour-view room, fresh flowers, tea set and butler."
     ],
     "notes": "Chinese menus seat 10–12 per table. Beverage packages and minimum charges depend on the booking.",
-    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/10/13/0126/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.jpg/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.16x9.jpg?imwidth=2560"
+    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/10/13/0126/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.jpg/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.16x9.jpg?imwidth=2560",
+    "photoRoom": "Poolhouse",
+    "photoSource": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/weddings"
   },
   {
     "id": "hyatt-centric",
@@ -1755,7 +1813,9 @@
       }
     ],
     "notes": "Older Cruise brochures disagree on menu rates. Confirm current prices, service and how drinks count toward the minimum.",
-    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2026/04/24/0143/HKGCT-P0432-Wedding-With-Models-Dining-Room.jpg/HKGCT-P0432-Wedding-With-Models-Dining-Room.16x9.jpg?imwidth=2560"
+    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2026/04/24/0143/HKGCT-P0432-Wedding-With-Models-Dining-Room.jpg/HKGCT-P0432-Wedding-With-Models-Dining-Room.16x9.jpg?imwidth=2560",
+    "photoRoom": "Sichuan Verandah",
+    "photoSource": "https://www.hyatt.com/hyatt-centric/en-US/hkgct-hyatt-centric-victoria-harbour-hong-kong/weddings"
   },
   {
     "id": "gloucester-luk-kwok",
@@ -1808,7 +1868,9 @@
       }
     ],
     "notes": "The linked menu expired in 2025. Ask for the current five-table and twelve-table benefits.",
-    "photo": "https://gloucesterlukkwok.com.hk/wp-content/uploads/sites/217/2022/06/GLK-195-1-100x100.jpg"
+    "photo": "https://gloucesterlukkwok.com.hk/wp-content/uploads/sites/217/2022/06/GLK-195-1-100x100.jpg",
+    "photoRoom": "Canton Room",
+    "photoSource": "https://gloucesterlukkwok.com.hk/banquets-meetings/canton-room/"
   },
   {
     "id": "eaton",
@@ -1870,7 +1932,8 @@
       "https://www.eatonworkshop.com/media/kpaavswa/2026_wedding_chinese-lunch-package.pdf#page=2",
       "https://www.bespoke-wedding.com/blog/28224"
     ],
-    "photo": "https://www.eatonworkshop.com/media/5oumag41/led-wall-wedding.jpg?width=750&height=560&v=1dcfed6422e76b0"
+    "photo": "https://www.eatonworkshop.com/media/5oumag41/led-wall-wedding.jpg?width=750&height=560&v=1dcfed6422e76b0",
+    "photoColors": ["white", "red"]
   },
   {
     "id": "city",
@@ -1921,7 +1984,8 @@
       "https://thecityview.com.hk/en/the-cityview-limited-time-wedding-offer/"
     ],
     "photo": "https://wevow.esdlife.com/f/photo/aa436d0cdbfa70baa2ffbdd8cd64d77c0a92ec6be48642bb942458dd430ff28f",
-    "photoSource": "https://wevow.esdlife.com/m/The-Cityview-%E5%9F%8E%E6%99%AF%E5%9C%8B%E9%9A%9B-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/The-Cityview-%E5%9F%8E%E6%99%AF%E5%9C%8B%E9%9A%9B-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoColors": ["white", "brown"]
   },
   {
     "id": "cordis",
@@ -2103,23 +2167,23 @@
     "lon": 114.1786,
     "rooms": [
       {
-        "name": "1994",
+        "name": "Private Dining Room 1994",
         "max": 36
       },
       {
-        "name": "1972",
+        "name": "Private Dining Room 1972",
         "max": 12
       },
       {
-        "name": "1937 (A)",
+        "name": "Private Dining Room 1937 (A)",
         "max": 24
       },
       {
-        "name": "1937 (B)",
+        "name": "Private Dining Room 1937 (B)",
         "max": 24
       },
       {
-        "name": "1937 (A + B)",
+        "name": "Private Dining Room 1937 (A + B)",
         "max": 60,
         "notes": "48 with LED wall, 60 without. The wedding banquet add-on starts at HK$12,888 net per table."
       },
@@ -2129,6 +2193,12 @@
       },
       {
         "name": "Above & Beyond"
+      },
+      {
+        "name": "Silverbox Ballroom",
+        "max": 420,
+        "tables": 35,
+        "notes": "Up to 35 Chinese tables or 270 for Western dining."
       }
     ],
     "rates": [
@@ -2188,7 +2258,10 @@
       "https://www.hotel-icon.com/zh-tw/public/event/files/2025-2027-Chinese-Wedding-Dinner-Menu.pdf#page=2",
       "https://www.hotel-icon.com/public/images/private_dining_floorplan.pdf#page=1"
     ],
-    "photo": "https://cdn.hotel-icon.com/public/offer/images/392/PDR1994-wedding.jpg"
+    "photo": "https://cdn.hotel-icon.com/public/offer/images/392/PDR1994-wedding.jpg",
+    "photoRoom": "Private Dining Room 1994",
+    "photoColors": ["white"],
+    "photoSource": "https://www.hotel-icon.com/offers/intimate-wedding-package"
   },
   {
     "id": "harbour-grand-kowloon",
@@ -2275,7 +2348,10 @@
       "https://www.harbourgrand.com/kowloon/en/offers/offer-2720.html",
       "https://www.harbourgrand.com/kowloon/files/wedding_venue_attachment/5/en/HGKLN_Banquet_1F_Capacity_en_update%20211214.pdf?_v=1771193349#page=1"
     ],
-    "photo": "https://www.harbourgrand.com/kowloon/files/wedding_venue_files/299/8216113b-4fa4-4a01-8dbd-638d77f4e3b2.jpeg"
+    "photo": "https://www.harbourgrand.com/kowloon/files/wedding_venue_files/299/8216113b-4fa4-4a01-8dbd-638d77f4e3b2.jpeg",
+    "photoRoom": "Grand Salon",
+    "photoColors": ["lavender", "champagne"],
+    "photoSource": "https://www.harbourgrand.com/kowloon/en/weddings/wedding-venue-299.html"
   },
   {
     "id": "regal-kowloon",
@@ -2347,7 +2423,8 @@
       "https://www.regalhotel.com/en/promotions/western-wedding-lunch-2026-0",
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/Regal-Kowloon-Hotel.html"
     ],
-    "photo": "https://www.regalhotel.com/sites/regal/files/styles/wide/public/2026-07/Banquet.jpg.webp?itok=OPZRvo6q"
+    "photo": "https://www.regalhotel.com/sites/regal/files/styles/wide/public/2026-07/Banquet.jpg.webp?itok=OPZRvo6q",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "mira",
@@ -2440,7 +2517,25 @@
       "https://www.themirahotel.com/hong-kong/en/weddings/",
       "https://www.themirahotel.com/hong-kong/en/help/"
     ],
-    "photo": "https://img.themirahotel.com/wp-content/uploads/2024/04/wedding-lunch-ballroom-d-169.jpg"
+    "photo": "https://img.themirahotel.com/wp-content/uploads/2024/04/wedding-lunch-ballroom-d-169.jpg",
+    "decor": {
+      "colors": [
+        "red",
+        "silver",
+        "lavender",
+        "green",
+        "blue",
+        "champagne",
+        "white",
+        "black",
+        "pink"
+      ],
+      "text": "The 2025–26 wedding lunch brochure lists 13 themes, including ruby, sapphire, emerald and rose gold. Confirm which themes still apply.",
+      "source": "https://img.themirahotel.com/wp-content/uploads/2025/06/2025-2026-Wedding-Lunch-Booking-Privileges.pdf#page=1"
+    },
+    "photoRoom": "The Ballroom",
+    "photoColors": ["white", "champagne"],
+    "photoSource": "https://www.themirahotel.com/hong-kong/en/weddings/"
   },
   {
     "id": "langham",
@@ -2503,7 +2598,15 @@
       "https://www.langhamhotels.com/content/dam/langhamhotels/tlhkg-pdfs/251020_Catering_Ballroom%20Package%202026.pdf#page=5",
       "https://www.langhamhotels.com/content/dam/langhamhotels/tlhkg-pdfs/251020_Catering_Chalet%20Package%202026.pdf#page=11"
     ],
-    "photo": "https://assets.langhamhotels.com/is/image/langhamhotelsstage/tlhkg-ballroom-round-table-setup"
+    "photo": "https://assets.langhamhotels.com/is/image/langhamhotelsstage/tlhkg-ballroom-round-table-setup",
+    "decor": {
+      "colors": ["pink"],
+      "text": "The hotel shows a pink wedding setup in The Langham Chalet.",
+      "source": "https://www.langhamhotels.com/en/the-langham/hong-kong/events/weddings/wedding-venues-listing/chalet/"
+    },
+    "photoRoom": "The Ballroom",
+    "photoColors": ["white", "champagne"],
+    "photoSource": "https://www.langhamhotels.com/en/the-langham/hong-kong/events/weddings/"
   },
   {
     "id": "sheraton",
@@ -2549,7 +2652,10 @@
       "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/events/",
       "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/photos/"
     ],
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsi-ching-room--31477-25909:Feature-Hor?wid=1920&fit=constrain"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsi-ching-room--31477-25909:Feature-Hor?wid=1920&fit=constrain",
+    "photoRoom": "Ching",
+    "photoColors": ["peach", "white"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/weddings/"
   },
   {
     "id": "peninsula",
@@ -2631,7 +2737,10 @@
       "https://www.rosewoodhotels.com/en/hong-kong/events/weddings",
       "https://www.rosewoodhotels.com/en/hong-kong/events/event-space-listing"
     ],
-    "photo": "https://picasso.rosewoodhotelgroup.com/transform/37e2f2da-0869-48bd-8389-547934fe60de/RWHKG_3-0_Brand-com_Assets_Facilities_Events_Pavilion-Hall"
+    "photo": "https://picasso.rosewoodhotelgroup.com/transform/37e2f2da-0869-48bd-8389-547934fe60de/RWHKG_3-0_Brand-com_Assets_Facilities_Events_Pavilion-Hall",
+    "photoRoom": "Pavilion Hall",
+    "photoColors": ["black", "white"],
+    "photoSource": "https://www.rosewoodhotels.com/en/hong-kong/events/weddings"
   },
   {
     "id": "gateway",
@@ -2666,7 +2775,10 @@
       "https://www.marcopolohotels.com/en/gateway-hotel-hong-kong/faqs/weddings-and-banquets",
       "https://www.marcopolohotels.com/en/gateway-hotel-hong-kong/events/venue-gateway-hong-kong"
     ],
-    "photo": "https://www.marcopolohotels.com/getmedia/ef5487ab-5648-4298-9f33-3be9b613f69d/gtw-events-weddings-venue-2-ocher,fuchsia-turquoise_1000x560.jpg?width=1000&height=560&ext=.jpg"
+    "photo": "https://www.marcopolohotels.com/getmedia/ef5487ab-5648-4298-9f33-3be9b613f69d/gtw-events-weddings-venue-2-ocher,fuchsia-turquoise_1000x560.jpg?width=1000&height=560&ext=.jpg",
+    "photoRoom": "Fuchsia + Turquoise",
+    "photoColors": ["white", "blue"],
+    "photoSource": "https://www.marcopolohotels.com/en/gateway-hotel-hong-kong/events/weddings"
   },
   {
     "id": "marco-polo",
@@ -2714,7 +2826,10 @@
       "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/offers/wedding-bliss-preview",
       "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/venue-marco-polo-hongkong-hotel"
     ],
-    "photo": "https://www.marcopolohotels.com/getmedia/8e68b1e0-518d-49bf-9e1e-c57af55b1f1f/hkh-events-weddings-venue-3-jade_1000x560.jpg?width=1000&height=560&ext=.jpg"
+    "photo": "https://www.marcopolohotels.com/getmedia/8e68b1e0-518d-49bf-9e1e-c57af55b1f1f/hkh-events-weddings-venue-3-jade_1000x560.jpg?width=1000&height=560&ext=.jpg",
+    "photoRoom": "Jade",
+    "photoColors": ["red", "pink"],
+    "photoSource": "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/weddings"
   },
   {
     "id": "kowloon-hotel",
@@ -2786,7 +2901,10 @@
       "https://www.harbour-plaza.com/kowloonhotel/en/offers/weddings.html",
       "https://www.harbour-plaza.com/kowloonhotel/files/wedding_venue_attachment/10/tc/Capacity%20Chart%202020.pdf?_v=1771970875#page=1"
     ],
-    "photo": "https://www.harbour-plaza.com/kowloonhotel/files/wedding_venue_files/312/ad8fa933-f289-4b14-b66c-a7deaaaa81e7.jpeg"
+    "photo": "https://www.harbour-plaza.com/kowloonhotel/files/wedding_venue_files/312/ad8fa933-f289-4b14-b66c-a7deaaaa81e7.jpeg",
+    "photoRoom": "Loong Yat Heen",
+    "photoColors": ["brown", "white"],
+    "photoSource": "https://www.harbour-plaza.com/kowloonhotel/en/weddings/"
   },
   {
     "id": "new-world-millennium",
@@ -2859,7 +2977,10 @@
       "https://newworldmillenniumhotel.com/en/events/grand-ballroom/",
       "https://newworldmillenniumhotel.com/en/events/event-room/"
     ],
-    "photo": "https://i0.wp.com/newworldmillenniumhotel.com/en/en/wp-content/uploads/2025/05/Garden-Room-2.1-Banner-1024x683.jpg?resize=950%2C634&ssl=1"
+    "photo": "https://i0.wp.com/newworldmillenniumhotel.com/en/en/wp-content/uploads/2025/05/Garden-Room-2.1-Banner-1024x683.jpg?resize=950%2C634&ssl=1",
+    "photoRoom": "Garden Room",
+    "photoColors": ["white"],
+    "photoSource": "https://newworldmillenniumhotel.com/en/events/"
   },
   {
     "id": "hyatt-tsim-sha-tsui",
@@ -2971,7 +3092,8 @@
       "https://assets.hyatt.com/content/dam/hyatt/hyattdam/documents/2019/10/14/1123/Hyatt-Regency-Hong-Kong-Tsim-Sha-Tsui-Capacity-Chart-English.pdf#page=1"
     ],
     "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2014/09/21/1408/HONHR-P275-Salon-IV-and-V-Wedding-Lunch.jpg/HONHR-P275-Salon-IV-and-V-Wedding-Lunch.16x9.jpg?imwidth=2560",
-    "photoSource": "https://www.hyatt.com/hyatt-regency/en-US/honhr-hyatt-regency-hong-kong-tsim-sha-tsui/weddings"
+    "photoSource": "https://www.hyatt.com/hyatt-regency/en-US/honhr-hyatt-regency-hong-kong-tsim-sha-tsui/weddings",
+    "photoRoom": "Salon IV + V"
   },
   {
     "id": "kowloon-shangri-la",
@@ -3158,7 +3280,10 @@
       "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/hongkong_kerry/weddings-celebrations/PDF/KHHK_Wedding_Lunch_2024_2025.pdf#page=1",
       "https://www.shangri-la.com/hongkong/kerry/meetings-events/event-spaces/"
     ],
-    "photo": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/hongkong_kerry/weddings-celebrations/img/KHHK_Event_Grand_Ballroom_1920x940_1.jpg"
+    "photo": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/hongkong_kerry/weddings-celebrations/img/KHHK_Event_Grand_Ballroom_1920x940_1.jpg",
+    "photoRoom": "Grand Ballroom",
+    "photoColors": ["white"],
+    "photoSource": "https://www.shangri-la.com/hongkong/kerry/weddings-celebrations/"
   },
   {
     "id": "grand-stanford",
@@ -3234,7 +3359,8 @@
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/InterContinental-Grand-Stanford-Hong-Kong.html"
     ],
     "photo": "https://digital.ihg.com/is/image/ihg/intercontinental-hong-kong-4169239583-34x15?fit=fit%2C1&hei=850&op_sharpen=1",
-    "photoSource": "https://www.ihg.com/intercontinental/hotels/us/en/hong-kong/hkghb/hoteldetail/meetings-events"
+    "photoSource": "https://www.ihg.com/intercontinental/hotels/us/en/hong-kong/hkghb/hoteldetail/meetings-events",
+    "photoColors": ["white", "brown"]
   },
   {
     "id": "dorsett-kai-tak",
@@ -3294,7 +3420,10 @@
       "https://www.dorsetthotels.com/dorsett-kai-tak/meetings-and-events/grand-ballroom-b.html",
       "https://www.dorsetthotels.com/dorsett-kai-tak/meetings-and-events/grand-ballroom-a.html"
     ],
-    "photo": "https://www.dorsetthotels.com/images/dorsett-kai-tak/meeting/grand-ballroom/ballroom-banquet-S360-desktop.webp"
+    "photo": "https://www.dorsetthotels.com/images/dorsett-kai-tak/meeting/grand-ballroom/ballroom-banquet-S360-desktop.webp",
+    "photoRoom": "Grand Ballroom",
+    "photoColors": ["white"],
+    "photoSource": "https://www.dorsetthotels.com/dorsett-kai-tak/meetings-and-events/grand-ballroom.html"
   },
   {
     "id": "eight-degrees",
@@ -3434,7 +3563,10 @@
       "https://www.harbour-plaza.com/8degrees/files/brochure_files/215/en/A4%20Fact%20Sheet_Mar%202026_ENG.pdf#page=2",
       "https://www.harbour-plaza.com/8degrees/files/brochure_files/215/en/A4%20Fact%20Sheet_JUNE2024_ENG.pdf#page=2"
     ],
-    "photo": "https://www.harbour-plaza.com/8degrees/files/wedding_venue_files/304/15ae2781-405f-4fef-b99e-81e5e6a2a911.jpg"
+    "photo": "https://www.harbour-plaza.com/8degrees/files/wedding_venue_files/304/15ae2781-405f-4fef-b99e-81e5e6a2a911.jpg",
+    "photoRoom": "Garden Room",
+    "photoColors": ["pink", "white", "brown"],
+    "photoSource": "https://www.harbour-plaza.com/8degrees/en/weddings/wedding-venue-304.html"
   },
   {
     "id": "stage",
@@ -3495,7 +3627,9 @@
       "https://www.hotelstage.com/newsletter/yourweddingyourstage/",
       "https://www.hotelstage.com/wp-content/uploads/2026/02/HS_EVENT-PACKAGE-2026_13022026.pdf#page=1"
     ],
-    "photo": "https://www.hotelstage.com/wp-content/uploads/2024/12/Kitchen-Savvy-Reception-low.webp"
+    "photo": "https://www.hotelstage.com/wp-content/uploads/2024/12/Kitchen-Savvy-Reception-low.webp",
+    "photoRoom": "Kitchen Savvy",
+    "photoSource": "https://www.hotelstage.com/offers/wedding-package/"
   },
   {
     "id": "luxe-manor",
@@ -3520,7 +3654,10 @@
       "https://www.theluxemanor.com/events/dada-bar-lounge",
       "https://www.theluxemanor.com/events"
     ],
-    "photo": "https://image-tc.galaxy.tf/wijpeg-9bih5fnp9k8xnd9oa8m9bt3kv/dada-bar-lounge-lounge_standard.jpg?crop=222%2C0%2C1156%2C867"
+    "photo": "https://image-tc.galaxy.tf/wijpeg-9bih5fnp9k8xnd9oa8m9bt3kv/dada-bar-lounge-lounge_standard.jpg?crop=222%2C0%2C1156%2C867",
+    "photoRoom": "Dada Bar + Lounge",
+    "photoColors": ["red", "blue"],
+    "photoSource": "https://www.theluxemanor.com/events/dada-bar-lounge"
   },
   {
     "id": "royal-garden",
@@ -3635,7 +3772,8 @@
       "https://www.rghk.com.hk/uploads/documents/2026%20Western%20Wedding%20Set%20Dinner%20Package-250411103417.pdf#page=1",
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/The-Royal-Garden-Tsim-Sha-Tsui.html"
     ],
-    "photo": "https://www.rghk.com.hk/uploads/images/wedding-banner-01-170302094953.jpg"
+    "photo": "https://www.rghk.com.hk/uploads/images/wedding-banner-01-170302094953.jpg",
+    "photoColors": ["white", "green"]
   },
   {
     "id": "salisbury",
@@ -3692,7 +3830,8 @@
       "https://www.ymcahk.org.hk/thesalisbury/filemanager/en/content_52/OutdoorGardenWedding_20262027.pdf#page=1",
       "https://www.ymcahk.org.hk/thesalisbury/en/weddings/chinese_wedding/index.html"
     ],
-    "photo": "https://www.ymcahk.org.hk/thesalisbury/filemanager/en/content_42/photo_venues_01.jpg"
+    "photo": "https://www.ymcahk.org.hk/thesalisbury/filemanager/en/content_42/photo_venues_01.jpg",
+    "photoColors": ["white"]
   },
   {
     "id": "metropolis",
@@ -3754,7 +3893,9 @@
       "https://www.harbour-plaza.com/metropolis/files/offer/792/2026%20Patio_Wedding%20Ceremony%20n%20Cocktail%20Package.pdf?_v=1771279478#page=2",
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/Harbour-Plaza-Metropolis.html"
     ],
-    "photo": "https://www.harbour-plaza.com/metropolis/files/wedding_venue_files/306/04301473-3518-40d4-86e9-3d9532644794.jpg"
+    "photo": "https://www.harbour-plaza.com/metropolis/files/wedding_venue_files/306/04301473-3518-40d4-86e9-3d9532644794.jpg",
+    "photoRoom": "The Patio",
+    "photoSource": "https://www.harbour-plaza.com/metropolis/en/weddings/"
   },
   {
     "id": "w-hong-kong",
@@ -3819,7 +3960,10 @@
       "https://www.marriott.com/en-us/hotels/hkgwh-w-hong-kong/events/",
       "https://www.marriott.com/zh-hk/hotels/hkgwh-w-hong-kong/photos/"
     ],
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgwh-wedding-setup-5262:Wide-Hor?wid=1920&fit=constrain"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgwh-wedding-setup-5262:Wide-Hor?wid=1920&fit=constrain",
+    "photoRoom": "Great Room",
+    "photoColors": ["black"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgwh-w-hong-kong/events/"
   },
   {
     "id": "ritz-carlton",
@@ -3864,7 +4008,8 @@
       "https://www.ritzcarlton.com/en/hotels/hkgkw-the-ritz-carlton-hong-kong/weddings/",
       "https://www.ritzcarlton.com/en/hotels/hkgkw-the-ritz-carlton-hong-kong/events/"
     ],
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/rchkkow_00094_conversion:Wide-Hor?wid=1920&fit=constrain"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/rchkkow_00094_conversion:Wide-Hor?wid=1920&fit=constrain",
+    "photoColors": ["champagne", "white", "brown"]
   },
   {
     "id": "regent",
@@ -3937,7 +4082,8 @@
       "https://hongkong.regenthotels.com/weddings",
       "https://hongkong.regenthotels.com/meetings-events/capacities"
     ],
-    "photo": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2026/11/website_wedding-Scene3_278.jpg"
+    "photo": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2026/11/website_wedding-Scene3_278.jpg",
+    "photoColors": ["white", "pink"]
   },
   {
     "id": "royal-pacific",
@@ -3994,7 +4140,8 @@
       "https://www.sino-hotels.com/en/hk/the-royal-pacific-hotel/weddings-and-celebrations",
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/Royal-Pacific-Hotel.html"
     ],
-    "photo": "https://assets.sino-hotels.com/sino-prod/weddingEvent/1/en/ccf889c7-1841-4e83-bdbf-2d7d916fc79f.jpg"
+    "photo": "https://assets.sino-hotels.com/sino-prod/weddingEvent/1/en/ccf889c7-1841-4e83-bdbf-2d7d916fc79f.jpg",
+    "photoColors": ["white", "red"]
   },
   {
     "id": "park-hotel",
@@ -4074,7 +4221,8 @@
       "https://www.parkhotelgroup.com/park-hotel-hong-kong/events-celebrations/weddings-solemnisations",
       "https://www.parkhotelgroup.com/park-hotel-hong-kong/offers/wedding-package"
     ],
-    "photo": "https://image-tc.galaxy.tf/wijpeg-axr03s5mqoh6m5dk14ogd7vu/park-hotel-hong-kong-vip-room-wedding-tsim-sha-tsui-jpg.jpg?width=800"
+    "photo": "https://image-tc.galaxy.tf/wijpeg-axr03s5mqoh6m5dk14ogd7vu/park-hotel-hong-kong-vip-room-wedding-tsim-sha-tsui-jpg.jpg?width=800",
+    "photoColors": ["white"]
   },
   {
     "id": "prince-hotel",
@@ -4105,7 +4253,9 @@
       "https://www.marcopolohotels.com/en/prince-hotel-hong-kong/events/venue-prince-hotel-hong-kong",
       "https://www.marcopolohotels.com/zh-hk/prince-hotel-hong-kong/faqs/weddings-and-banquets"
     ],
-    "photo": "https://www.marcopolohotels.com/getmedia/07f4ee9f-4583-4db6-b0dd-b2b3331632d4/prn-savvy-3.jpg?width=1500&height=1000&ext=.jpg"
+    "photo": "https://www.marcopolohotels.com/getmedia/07f4ee9f-4583-4db6-b0dd-b2b3331632d4/prn-savvy-3.jpg?width=1500&height=1000&ext=.jpg",
+    "photoRoom": "SAVVY Private Dining Room II",
+    "photoSource": "https://www.marcopolohotels.com/en/prince-hotel-hong-kong/events/weddings"
   },
   {
     "id": "bp-international",
@@ -4173,7 +4323,8 @@
       "https://www.bpih.com.hk/promotions/wedding-packages?02ce52b3_page=1",
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/B-P-International.html"
     ],
-    "photo": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c4656d1db725d438989449_gwh%201906x667_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png"
+    "photo": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c4656d1db725d438989449_gwh%201906x667_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png",
+    "photoColors": ["white"]
   },
   {
     "id": "prudential",
@@ -4203,7 +4354,8 @@
       "https://www.prudentialhotel.com/weddings",
       "https://www.prudentialhotel.com/zt/weddings"
     ],
-    "photo": "https://image-tc.galaxy.tf/wijpeg-3z8gc2474yq0ctm5d0k7jhy8b/wedding-3.jpg?width=800"
+    "photo": "https://image-tc.galaxy.tf/wijpeg-3z8gc2474yq0ctm5d0k7jhy8b/wedding-3.jpg?width=800",
+    "photoColors": ["white", "brown"]
   },
   {
     "id": "nina-kowloon-east",
@@ -4230,7 +4382,10 @@
       "https://www.ninahotelgroup.com/media/rdoanv0m/20260204_nina_factsheet_200x260_ke_eng.pdf#page=3",
       "https://www.ninahotelgroup.com/nina-hotel-kowloon-east/offers/wedding-suite-package/"
     ],
-    "photo": "https://www.ninahotelgroup.com/media/swmevxk4/ke_220-function-room_2.jpg"
+    "photo": "https://www.ninahotelgroup.com/media/swmevxk4/ke_220-function-room_2.jpg",
+    "photoRoom": "220",
+    "photoColors": ["white"],
+    "photoSource": "https://www.ninahotelgroup.com/meetings-and-events/"
   },
   {
     "id": "kimberley",
@@ -4277,7 +4432,8 @@
       "https://www.hkwvdb.com/en/wedding-venues-details/the-kimberley-hotel/259"
     ],
     "photo": "https://wevow.esdlife.com/f/photo/63d37ad90673f036d66e310f2b5cc7687e6ab40cd9324e65874fad69729af803",
-    "photoSource": "https://wevow.esdlife.com/m/%E5%90%9B%E6%80%A1%E9%85%92%E5%BA%97-The-Kimberley-Hotel-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E5%90%9B%E6%80%A1%E9%85%92%E5%BA%97-The-Kimberley-Hotel-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoColors": ["champagne"]
   },
   {
     "id": "metropark-kowloon",
@@ -4314,7 +4470,8 @@
       "https://wedding.expo.com.hk/v10/m/wedding_mall_shop_profile.php?customerid=929"
     ],
     "photo": "https://pix10.agoda.net/property/76989419/0/b1679ca69a7c12e7c8053a3d7f6fdb45.jpeg?ce=2&s=1024x768",
-    "photoSource": "https://www.agoda.com/zh-hk/metropark-hotel-kowloon/hotel/hong-kong-hk.html"
+    "photoSource": "https://www.agoda.com/zh-hk/metropark-hotel-kowloon/hotel/hong-kong-hk.html",
+    "photoColors": ["white", "champagne", "red"]
   },
   {
     "id": "pond",
@@ -4377,7 +4534,8 @@
         "includes": "At least 60 guests. Whole indoor or venue hire adds AV, dressing room, toast and welcome sign."
       }
     ],
-    "photoSource": "https://pondsidehk.com/wedding-event/"
+    "photoSource": "https://pondsidehk.com/wedding-event/",
+    "photoColors": ["white"]
   },
   {
     "id": "my-garden",
@@ -4404,7 +4562,9 @@
     ],
     "photo": "https://static.wixstatic.com/media/29db79_b4c6335d42d442ed901e2cd3d94b1ae1~mv2.jpg/v1/fill/w_978%2Ch_587%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/MGGG.jpg",
     "notes": "5 Kent Road. Private villa with lawn, bridal room and a dog-friendly ceremony. Ask about exclusive hire and wet weather. Historical eight-table minimum from HK$78,888. Request a dated quote.",
-    "photoSource": "https://www.myseasons.com.hk/my-garden"
+    "photoSource": "https://www.myseasons.com.hk/my-garden",
+    "photoRoom": "My Garden",
+    "photoColors": ["pink", "green"]
   },
   {
     "id": "my-palace",
@@ -4437,7 +4597,14 @@
     ],
     "photo": "https://static.wixstatic.com/media/29db79_6aae1f343c334de7a8b57675b287f8a8~mv2.jpg/v1/fill/w_978%2Ch_587%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/GHHHHH.jpg",
     "notes": "7 Kent Road. Both halls offer a private bridal room and the option of the Sky Hall rooftop garden for vows.",
-    "photoSource": "https://www.myseasons.com.hk/grand-hall"
+    "photoSource": "https://www.myseasons.com.hk/grand-hall",
+    "decor": {
+      "colors": ["green", "white"],
+      "text": "The Grand Hall pairs green velvet curtains and overhead foliage with white décor.",
+      "source": "https://www.myseasons.com.hk/grand-hall"
+    },
+    "photoRoom": "Grand Hall",
+    "photoColors": ["green", "white"]
   },
   {
     "id": "my-day",
@@ -4464,7 +4631,14 @@
     ],
     "photo": "https://static.wixstatic.com/media/29db79_8511aeb4c7c64a62a8948b4765cb35b4~mv2.jpg/v1/fill/w_978%2Ch_587%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/MDDDDD.jpg",
     "notes": "6/F, Mira Place 1. Full-height windows, soft blue décor and an adjoining roof garden. Ask about the three-table private banquet with décor, lighting and sound.",
-    "photoSource": "https://www.myseasons.com.hk/my-day"
+    "photoSource": "https://www.myseasons.com.hk/my-day",
+    "decor": {
+      "colors": ["blue", "white", "pink"],
+      "text": "My Day pairs a pale blue and white hall with a pink and white floral arch on the terrace.",
+      "source": "https://www.myseasons.com.hk/my-day"
+    },
+    "photoRoom": "My Day",
+    "photoColors": ["white", "pink"]
   },
   {
     "id": "my-harbour",
@@ -4495,7 +4669,9 @@
     ],
     "photo": "https://static.wixstatic.com/media/29db79_115b0585ce354d9a88edd96f7708b6cf~mv2.jpg/v1/fill/w_440%2Ch_294%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/%E5%9B%9B%E5%AD%A3%E8%96%88_myseasons_Edited-07223.jpg",
     "notes": "S302 on the upper terrace. Minibus 86 from Telford Gardens. Wood finishes and harbour views. Ask about the three-table private banquet with décor, lighting and sound.",
-    "photoSource": "https://www.myseasons.com.hk/my-harbour"
+    "photoSource": "https://www.myseasons.com.hk/my-harbour",
+    "photoRoom": "Western or buffet layout",
+    "photoColors": ["brown", "white"]
   },
   {
     "id": "trb",
@@ -4571,7 +4747,9 @@
     "sources": ["https://www.louise.hk/events/"],
     "photo": "https://www.louise.hk/assets/images/Events/002.jpg",
     "notes": "PMQ, 35 Aberdeen Street. French dining in a heritage house. Whole venue holds 150 for cocktails. Check wedding arrangements and seated capacity across floors.",
-    "photoSource": "https://www.louise.hk/events/"
+    "photoSource": "https://www.louise.hk/events/",
+    "photoRoom": "Main Dining Room",
+    "photoColors": ["brown", "green"]
   },
   {
     "id": "ammo",
@@ -4593,7 +4771,9 @@
     "sources": ["https://www.ammo.com.hk/events", "https://www.ammo.com.hk/"],
     "photo": "https://static.wixstatic.com/media/f2e678_971fe5e06a4b45fca39ce4a0070de1a4~mv2.jpg/v1/fill/w_646%2Ch_319%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/f2e678_971fe5e06a4b45fca39ce4a0070de1a4~mv2.jpg",
     "notes": "Asia Society Hong Kong Center, 9 Justice Drive. Copper accents and greenery. Custom European menus, beverage options, speakers and two microphones.",
-    "photoSource": "https://www.ammo.com.hk/events"
+    "photoSource": "https://www.ammo.com.hk/events",
+    "photoRoom": "Dining room",
+    "photoColors": ["champagne", "brown", "black"]
   },
   {
     "id": "aqua-hk",
@@ -4645,7 +4825,8 @@
     ],
     "photo": "https://hutong.com.hk/wp-content/uploads/2022/11/Hutong-Main-Dining-Room-6.jpg",
     "notes": "18/F, H Zentre, 15 Middle Road. Red lanterns, harbour views and the Moon Gate terrace. Whole venue advertises 300 guests without a seated breakdown.",
-    "photoSource": "https://hutong.com.hk/private-events/"
+    "photoSource": "https://hutong.com.hk/private-events/",
+    "photoRoom": "Main dining room"
   },
   {
     "id": "rhkyc-kellett",
@@ -4687,7 +4868,9 @@
     ],
     "photo": "https://www.rhkyc.org.hk/storage/app/media/Banquet/Banquet%202.jpg",
     "notes": "Western harbour views. Ask about member sponsorship, a smaller Regatta layout and bad-weather arrangements.",
-    "photoSource": "https://www.rhkyc.org.hk/en/dining/private-events/banquet"
+    "photoSource": "https://www.rhkyc.org.hk/en/dining/private-events/banquet",
+    "photoRoom": "Regatta Room · full",
+    "photoColors": ["red", "white", "brown"]
   },
   {
     "id": "rhkyc-middle",
@@ -4716,7 +4899,9 @@
     ],
     "photo": "https://www.rhkyc.org.hk/storage/app/media/Banquet/04_Lawn-0-34-1599-1066-1740143631.jpeg",
     "notes": "Buffet lunches or dinners on the lawn. Check member access, guest transport and a rain backup.",
-    "photoSource": "https://www.rhkyc.org.hk/en/dining/private-events/banquet"
+    "photoSource": "https://www.rhkyc.org.hk/en/dining/private-events/banquet",
+    "photoRoom": "Lawn",
+    "photoColors": ["white", "black"]
   },
   {
     "id": "hkfc",
@@ -4799,7 +4984,8 @@
       "https://www.clubone.com.hk/clubone_event/smallparty/",
       "https://www.clubone.com.hk/table.html",
       "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E5%BE%B7%E8%97%9D%E6%9C%83/%E8%AD%89%E5%A9%9A%E5%A5%97%E9%A4%90.html",
-      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+      "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
     ],
     "rates": [
       {
@@ -4820,10 +5006,13 @@
     ],
     "notes": "P13–14, Telford Gardens podium, above the MTR. Minimum from about HK$30,000, depending on date. The group lists buffets from HK$480, the branch lunch page from HK$368. Verify which menu applies.",
     "offers": [
-      "Lunch buffet page lists a civil celebrant at HK$30,000 spend. Reconfirm date and spend basis."
+      "Lunch buffet page lists a civil celebrant at HK$30,000 spend. Reconfirm date and spend basis.",
+      "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
     ],
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/fac7fead96dafceaf80c1daffeae82a44abad934f2eadd470be47743886fc2cf?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoRoom": "四季軒",
+    "photoColors": ["blue", "white", "lavender"]
   },
   {
     "id": "club-natura",
@@ -4845,7 +5034,8 @@
     "sources": [
       "https://www.clubone.com.hk/clubone_event/smallparty/",
       "https://www.clubone.com.hk/table.html",
-      "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-The_Natura_%E7%84%B6%E5%A3%B9/%E5%8D%88%E9%96%93%E4%B8%AD%E5%BC%8F%E5%A9%9A%E5%AE%B4%E8%8F%9C%E5%96%AE.html"
+      "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-The_Natura_%E7%84%B6%E5%A3%B9/%E5%8D%88%E9%96%93%E4%B8%AD%E5%BC%8F%E5%A9%9A%E5%AE%B4%E8%8F%9C%E5%96%AE.html",
+      "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
     ],
     "rates": [
       {
@@ -4872,7 +5062,10 @@
         "from": true
       }
     ],
-    "notes": "P13–14, Telford Gardens podium. Hanging greenery, high ceiling and large LED screen. Published minimum around HK$30,000 up, depending on date."
+    "notes": "P13–14, Telford Gardens podium. Hanging greenery, high ceiling and large LED screen. Published minimum around HK$30,000 up, depending on date.",
+    "offers": [
+      "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
+    ]
   },
   {
     "id": "club-cruise",
@@ -4916,7 +5109,8 @@
     "sources": [
       "https://www.clubone.com.hk/clubone_event/smallparty/",
       "https://www.clubone.com.hk/table.html",
-      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-CRUISE88-ClubONE-CRUISE88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-CRUISE88-ClubONE-CRUISE88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+      "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
     ],
     "rates": [
       {
@@ -4937,7 +5131,11 @@
     ],
     "notes": "55–57 Tai Chung Kiu Road, beside the river. Coral Hall minimum starts around HK$30,000 by date. Ask whether branch menu prices cover that room.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/0cba576cd16d0f399c78c557b4899a58229eecacc3534189b024f0c4590aa389?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-CRUISE88-ClubONE-CRUISE88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-CRUISE88-ClubONE-CRUISE88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoColors": ["green"],
+    "offers": [
+      "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
+    ]
   },
   {
     "id": "club-victoria",
@@ -5015,7 +5213,8 @@
     "sources": [
       "https://www.clubone.com.hk/clubone_event/smallparty/",
       "https://www.clubone.com.hk/table.html",
-      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-K11%E7%A9%BA%E4%B8%AD%E8%8A%B1%E5%9C%92-ClubONE-Sky-Garden-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+      "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-K11%E7%A9%BA%E4%B8%AD%E8%8A%B1%E5%9C%92-ClubONE-Sky-Garden-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+      "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
     ],
     "rates": [
       {
@@ -5036,7 +5235,10 @@
     ],
     "notes": "SKY floor of K11 Art Mall, 18 Hanoi Road. Woodland décor, ceremonies and banquets. Minimum from about HK$30,000 depending on date.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/421d3a035d978e9a9a6d8fc7faf2993ead903649561d4c19aac51962a548923e?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-K11%E7%A9%BA%E4%B8%AD%E8%8A%B1%E5%9C%92-ClubONE-Sky-Garden-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-K11%E7%A9%BA%E4%B8%AD%E8%8A%B1%E5%9C%92-ClubONE-Sky-Garden-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "offers": [
+      "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
+    ]
   },
   {
     "id": "club-bay",
@@ -5176,7 +5378,8 @@
     ],
     "notes": "12 Science Park West Avenue, shops S061–S066. Five-metre ceiling, wraparound visuals, lawn and indoor garden. Minimum from about HK$40,000 depending on date.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/f26c98426ba8c4052841a3265d0900836b62d0b1521b4b229a9f76f711490040?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E2%80%A7-%E7%9B%9B%E5%AE%B4-The-Grand-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E2%80%A7-%E7%9B%9B%E5%AE%B4-The-Grand-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoColors": ["white", "pink"]
   },
   {
     "id": "club-bravo",
@@ -5219,7 +5422,9 @@
     ],
     "notes": "2/F, Kai Tak Youth Sports Ground. Daylight and views of the pitch. Minimum from around HK$25,000 by date. Cocktail rate of HK$368 up is separate.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/20045f22a9073479fe2e07d78bb87cc4cb4fb1db7fba4fb1998546be69f08d80?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%80%E4%B8%80%E8%99%9F-ClubONE-Bravo-VIP-Lounge-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%80%E4%B8%80%E8%99%9F-ClubONE-Bravo-VIP-Lounge-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoRoom": "Bravo VIP Lounge",
+    "photoColors": ["white"]
   },
   {
     "id": "club-cove",
@@ -5248,7 +5453,8 @@
     "sources": [
       "https://www.clubone.com.hk/clubone_event/smallparty/",
       "https://www.clubone.com.hk/table.html",
-      "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-cove88/%E4%B8%AD%E5%BC%8F%E5%A9%9A%E5%AE%B4%E5%A5%97%E9%A4%90.html"
+      "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-cove88/%E4%B8%AD%E5%BC%8F%E5%A9%9A%E5%AE%B4%E5%A5%97%E9%A4%90.html",
+      "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
     ],
     "rates": [
       {
@@ -5270,7 +5476,10 @@
         "from": true
       }
     ],
-    "notes": "Kai Tak Sports Park, Dining Cove DC-001–004B. Waterfront outlook and outdoor ceremony options. Branch menu differs from the HK$7,388–13,888 group listing. Confirm availability for Hall B."
+    "notes": "Kai Tak Sports Park, Dining Cove DC-001–004B. Waterfront outlook and outdoor ceremony options. Branch menu differs from the HK$7,388–13,888 group listing. Confirm availability for Hall B.",
+    "offers": [
+      "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
+    ]
   },
   {
     "id": "gold-coast-yacht",
@@ -5689,7 +5898,9 @@
         "until": "2025-12-31"
       }
     ],
-    "photoSource": "https://www.maison-es.com/wedding/"
+    "photoSource": "https://www.maison-es.com/wedding/",
+    "photoRoom": "Restaurant",
+    "photoColors": ["white", "green"]
   },
   {
     "id": "bless",
@@ -5772,7 +5983,8 @@
         "from": true
       }
     ],
-    "photoSource": "https://www.jtia.hk/weddingatjtia"
+    "photoSource": "https://www.jtia.hk/weddingatjtia",
+    "photoColors": ["white", "pink"]
   },
   {
     "id": "lake-house",
@@ -5892,7 +6104,8 @@
     ],
     "notes": "8/F, 79 Hoi Yuen Road, by the APM exit. High ceiling, chandeliers, lift stage and large bridal room. Confirm meal period and table size on the undated menu.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2026/10/1-scaled.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoColors": ["champagne", "white"]
   },
   {
     "id": "palace-the-one",
@@ -5985,7 +6198,8 @@
     ],
     "notes": "13/F, 100 Nathan Road, exit B1. Rising runway and harbour view. The 2019 walkthrough gives 13 tables for private hire of Hall B. Check smaller options and current rules. The directory lists 12 per table. Reconfirm seating and meal period.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/07/A1-1-scaled.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoColors": ["white"]
   },
   {
     "id": "palace-metropolis",
@@ -6031,7 +6245,8 @@
     ],
     "notes": "Shops 774–782, 6 Metropolis Drive, exit C. Harbour view, movable stage backdrop and large bridal room. Confirm meal period and table size on the undated menu.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/07/1-scaled.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoRoom": "Harbour View Hall · 海景廳"
   },
   {
     "id": "palace-shek-mun",
@@ -6082,7 +6297,8 @@
     ],
     "notes": "3/F, 1 On Kwan Street, exit C. Rooftop ceremony garden, high ceiling and LED display. Ask about garden hire. The directory lists 12 per table. Reconfirm seating and meal period.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/07/A2-scaled.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "palace-silvercord",
@@ -6129,7 +6345,9 @@
     ],
     "notes": "Shop 307, 30 Canton Road, exit A. Floral photo backdrop, near the Cultural Centre and Kowloon Park. Check the partition for a small party. Confirm meal period and table size on the undated menu.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/06/%E6%96%B0%E6%B8%AF%E4%B8%AD%E5%BF%83_12-1.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoRoom": "Banquet hall",
+    "photoColors": ["champagne"]
   },
   {
     "id": "palace-megabox",
@@ -6180,7 +6398,8 @@
     ],
     "notes": "13/F shop 4, 38 Wang Chiu Road. Shuttle from exit A. Pillar-free, chandeliers, 16-foot ceiling and rotating stage. The directory lists 12 per table. Reconfirm seating and meal period.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/07/IMG-20240808-WA0032.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoColors": ["white", "pink"]
   },
   {
     "id": "palace-china-hong-kong-city",
@@ -6274,7 +6493,9 @@
     ],
     "notes": "1/F, 126 Heung Sze Wui Road, exit F2. Large hall, LED screen and bridal room with private washroom. Confirm meal period and table size on the undated menu.",
     "photo": "https://palace-rest.com.hk/wp-content/uploads/2023/06/201902%E5%85%A81.jpg",
-    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/"
+    "photoSource": "https://palace-rest.com.hk/%E9%9B%86%E5%9C%98%E5%88%86%E5%BA%97/",
+    "photoRoom": "Banquet hall",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "jade-taikoo",
@@ -6298,9 +6519,7 @@
       "https://www.maximschinese.com.hk/banquet",
       "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E5%A4%AA%E5%8F%A4%E7%81%A3%E9%81%93-Jade-Garden-Taikoo-Wan-Road-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
     ],
-    "notes": "1/F, 14 Taikoo Wan Road. Full-height windows and a pillar-free hall.",
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/d678e6314366f893ce8842e5a63d14eada45bf1f583346e784e976d0bf321960?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E5%A4%AA%E5%8F%A4%E7%81%A3%E9%81%93-Jade-Garden-Taikoo-Wan-Road-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "notes": "1/F, 14 Taikoo Wan Road. Full-height windows and a pillar-free hall."
   },
   {
     "id": "jade-star",
@@ -6414,9 +6633,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/62ce5db1f5b0268a20389d0086242488a6b649a503ab4315b3d8d00affb3f4b2?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E8%91%B5%E9%9D%92%E5%8A%87%E9%99%A2-Jade-Garden-Kwai-Tsing-Theatre-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "jade-new-town",
@@ -6456,9 +6673,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/92e24ce533fadce8dcf9c7feb75f240725b8cdc2e484452fa55121e4a8f6b77d?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E6%96%B0%E5%9F%8E%E5%B8%82%E5%BB%A3%E5%A0%B4-Jade-Garden-New-Town-Plaza-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "jade-temple",
@@ -6482,9 +6697,7 @@
       "https://www.maximschinese.com.hk/banquet",
       "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E9%BB%83%E5%A4%A7%E4%BB%99%E4%B8%AD%E5%BF%83-Jade-Garden-Temple-Mall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
     ],
-    "notes": "G12, Temple Mall North. Pillar-free dining. Check partitions and the table count.",
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/31e4b5d12b9d13865fc410864a48fe6ee4c9243001cd4461be6fc059053d6f4e?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E9%BB%83%E5%A4%A7%E4%BB%99%E4%B8%AD%E5%BF%83-Jade-Garden-Temple-Mall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "notes": "G12, Temple Mall North. Pillar-free dining. Check partitions and the table count."
   },
   {
     "id": "jade-yoho",
@@ -6562,9 +6775,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/0b26f605704ed98310afaabd33bc54f6e117d93ff74f48cb989a59922b3234ed?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BF%A0%E5%9C%92-%E5%A4%A7%E5%9F%94%E8%B6%85%E7%B4%9A%E5%9F%8E-Jade-Garden-Tai-Po-Mega-Mall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "chiuchow-star",
@@ -6600,9 +6811,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/cbc9033e98a0cdebc9bbb9a061bc0fbdc78cb57fb78843b184f156e2762f7034?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%BD%AE%E5%BA%AD-%E6%98%9F%E5%85%89%E8%A1%8C-Chiuchow-Garden-Star-House-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "maxims-luk-yeung",
@@ -6676,9 +6885,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/1b230c2ea27a320190a0fe0b002521d773076f6ac560458c99bcaa1d02249688?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BE%8E%E5%BF%83%E7%9A%87%E5%AE%AE-%E6%B2%99%E7%94%B0%E5%A4%A7%E6%9C%83%E5%A0%82-Maxims-Palace-Sha-Tin-Town-Hall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "maxims-central",
@@ -6716,7 +6923,9 @@
       }
     ],
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/30fdec73f395aaec13bbe56565be4353fd854d5b66f07073373324b379db362e?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BE%8E%E5%BF%83%E7%9A%87%E5%AE%AE-%E4%B8%AD%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82-Maxims-Palace-City-Hall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E7%BE%8E%E5%BF%83%E7%9A%87%E5%AE%AE-%E4%B8%AD%E5%8D%80%E5%A4%A7%E6%9C%83%E5%A0%82-Maxims-Palace-City-Hall-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoRoom": "Banquet dining",
+    "photoColors": ["white", "red", "brown"]
   },
   {
     "id": "maxims-telford",
@@ -6754,9 +6963,7 @@
         "seats": 12,
         "includes": "Undated estimate for 12. Check current menus and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/2d6367ec6a3ccd407ef5b5fff53f82d946378b3e381749b1b3150808e83e58e1?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%BE%8E%E5%BF%83%E7%9A%87%E5%AE%AE-%E5%BE%B7%E7%A6%8F%E5%BB%A3%E5%A0%B4-Maxims-Palace-Telford-Plaza-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "maxims-shun-tak",
@@ -6830,9 +7037,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/f8f6621fb9bab7146fe233d21f1e5adbf821102574914bbaac3e6b846eef25d1?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E5%8C%97%E4%BA%AC%E6%A8%93-%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%BB%88-Peking-Garden-Alexandra-House-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "peking-metroplaza",
@@ -6876,9 +7081,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/f0769524c9e65f00158f6a0c482518491c272eab128842b79dd3b42941653aed?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E5%8C%97%E4%BA%AC%E6%A8%93-%E6%96%B0%E9%83%BD%E6%9C%83%E5%BB%A3%E5%A0%B4-Peking-Garden-Metroplaza-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "peking-moko",
@@ -6902,9 +7105,7 @@
       "https://www.maximschinese.com.hk/banquet",
       "https://wevow.esdlife.com/m/%E5%8C%97%E4%BA%AC%E6%A8%93-%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4-Peking-Garden-MOKO-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
     ],
-    "notes": "Shop 525, 193 Prince Edward Road West. Ask about corkage and mahjong facilities.",
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/d01309496ec309c4d609a2d6fdefb834b0e615782c584925ba78e86e4c076d8c?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E5%8C%97%E4%BA%AC%E6%A8%93-%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4-Peking-Garden-MOKO-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "notes": "Shop 525, 193 Prince Edward Road West. Ask about corkage and mahjong facilities."
   },
   {
     "id": "chiu-garden-causeway",
@@ -6982,9 +7183,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/812edad8345fed887906664fabd9d88e97056c1ec7b84bd9a7b9cf5b76959ae9?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%BD%AE%E6%B1%9F%E6%98%A5-%E8%8D%83%E7%81%A3%E5%BB%A3%E5%A0%B4-Chiuchow-Garden-Restaurant-Tsuen-Wan-Plaza-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "chiu-garden-infinitus",
@@ -7026,9 +7225,7 @@
         "seats": 12,
         "includes": "Undated estimate for 12. Check current menus and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/809995a18a7b2943adff49ec58f3c8f87413ea56dc744316bf0a18fd132f7034?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%BD%AE%E6%B1%9F%E6%98%A5-%E7%84%A1%E9%99%90%E6%A5%B5%E5%BB%A3%E5%A0%B4-Chiuchow-Garden-Restaurant-Infinitus-Plaza-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "chiu-garden-spot",
@@ -7064,9 +7261,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/657521cffefffb720284d2176c9164c2110b78b874ba4a8291b0b94cfdbe0b63?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%BD%AE%E6%B1%9F%E6%98%A5-%E4%B8%8A%E6%B0%B4%E5%8C%AF-Chiuchow-Garden-Restaurant-Spot-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "chiuchow-central",
@@ -7102,9 +7297,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/e610ebfa9f1b36eae9835b015cc9c59d48e8efff491e44b480e52a102e229d0f?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%BD%AE%E5%BA%AD-%E5%B0%87%E8%BB%8D%E6%BE%B3%E4%B8%AD%E5%BF%83-Chiuchow-Garden-Park-Central-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "the-square-central",
@@ -7170,9 +7363,7 @@
         "from": true,
         "includes": "Undated listing. Verify menu, table size and service charge."
       }
-    ],
-    "photo": "https://wevow.esdlife.com/f/extrathumbnail/696e971e8603d1fe84f8d29ab0865dd7b59e4c65d8a94c5ba13d4adcdac84dad?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E7%B4%AB%E7%8E%89%E8%98%AD-%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A0%B4-Shanghai-Garden-Exchange-Square-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    ]
   },
   {
     "id": "serenade-tst",
@@ -7198,7 +7389,9 @@
     ],
     "notes": "1–2/F, Hong Kong Cultural Centre. Cantonese restaurant with harbour views and full-height windows.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/05ba8519160a3b59ce6c9c6d4026fba533ab9b24e5154a569d8d730af190b6ab?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%98%A0%E6%9C%88%E6%A8%93-Serenade-Chinese-Restaurant-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%98%A0%E6%9C%88%E6%A8%93-Serenade-Chinese-Restaurant-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "photoRoom": "Banquet dining",
+    "photoColors": ["white"]
   },
   {
     "id": "maxims-tuen-mun",
@@ -7403,7 +7596,8 @@
       "https://www.maximschinese.com.hk/brand/8",
       "https://www.maximschinese.com.hk/banquet"
     ],
-    "notes": "1/F, shop 1035. Confirm minimum spend for a private Chiu Chow banquet."
+    "notes": "1/F, shop 1035. Confirm minimum spend for a private Chiu Chow banquet.",
+    "morePhotos": "https://www.openrice.com/en/hongkong/r-chiuchow-garden-yuen-long-chiu-chow-congee-r896951/photos/all"
   },
   {
     "id": "chiuchow-taikoo",
@@ -7441,24 +7635,28 @@
         "name": "Grand Ballroom A",
         "tables": 12,
         "notes": "Private bridal room and stage",
-        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom-1/dorsett-tsuen-wan---ballroom-1-copy-S360-desktop.webp"
+        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom-1/dorsett-tsuen-wan---ballroom-1-copy-S360-desktop.webp",
+        "photoColors": ["white", "lavender"]
       },
       {
         "name": "Grand Ballroom B",
         "tables": 12,
         "notes": "Built-in projection screen",
-        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom-2/dorsett-tsuen-wan---ballroom-2-copy-S360-desktop.webp"
+        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom-2/dorsett-tsuen-wan---ballroom-2-copy-S360-desktop.webp",
+        "photoColors": ["red", "lavender"]
       },
       {
         "name": "Grand Ballroom C",
         "tables": 15,
         "notes": "Floor-to-ceiling windows",
-        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom/dorsett-tsuen-wan---ballroom-2-copy-S360-desktop.webp"
+        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/ballroom/dorsett-tsuen-wan---ballroom-2-copy-S360-desktop.webp",
+        "photoColors": ["red", "lavender"]
       },
       {
         "name": "Grand Ballroom",
         "tables": 50,
-        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/grand-ballroom/grand-ballroom-meeting---celebration-page-2--copy-S360-desktop.webp"
+        "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/grand-ballroom/grand-ballroom-meeting---celebration-page-2--copy-S360-desktop.webp",
+        "photoColors": ["champagne", "white"]
       }
     ],
     "sources": [
@@ -7498,7 +7696,8 @@
       "30% off designated restaurant meals or the Breeze after-party, separate from the banquet bill. Check eligibility."
     ],
     "walk": 8,
-    "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/grand-ballroom/grand-ballroom-meeting---celebration-page-2--copy-S360-desktop.webp"
+    "photo": "https://www.dorsetthotels.com/images/dorsett-tsuen-wan/meeting/grand-ballroom/grand-ballroom-meeting---celebration-page-2--copy-S360-desktop.webp",
+    "photoColors": ["champagne", "white"]
   },
   {
     "id": "hyatt",
@@ -7610,7 +7809,8 @@
     ],
     "rates": [],
     "notes": "Three sections of a pillar-free ballroom.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/cy-hkgst-cy-hkgst-ballroom-wedding-10461%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/cy-hkgst-cy-hkgst-ballroom-wedding-10461%3AWide-Hor?fit=constrain&wid=1920",
+    "photoColors": ["pink", "champagne", "white"]
   },
   {
     "id": "alva",
@@ -7679,7 +7879,8 @@
     ],
     "notes": "Ask which room takes the quoted 10–12 person menu.",
     "photo": "https://livedoor.blogimg.jp/FX6000009/imgs/f/f/ff6d7a34.jpg",
-    "photoSource": "https://amet.livedoor.biz/archives/55854515.html"
+    "photoSource": "https://amet.livedoor.biz/archives/55854515.html",
+    "photoColors": ["white", "champagne"]
   },
   {
     "id": "regal-riverside",
@@ -7707,7 +7908,8 @@
       "https://sccd-cn.regalhotel.com/en/regal-riverside-hotel/Meetings-and-Events"
     ],
     "rates": [],
-    "photo": "https://cdn-cn.regalhotel.com/sites/regal/files/styles/width_1100/public/2026-06/Image%201_Media%20Image_46.jpg.webp?itok=GhEE5kYn"
+    "photo": "https://cdn-cn.regalhotel.com/sites/regal/files/styles/width_1100/public/2026-06/Image%201_Media%20Image_46.jpg.webp?itok=GhEE5kYn",
+    "photoColors": ["pink", "red"]
   },
   {
     "id": "nina-tww",
@@ -7740,6 +7942,9 @@
       },
       {
         "name": "Sky Lounge"
+      },
+      {
+        "name": "Function Room H"
       }
     ],
     "sources": [
@@ -7787,7 +7992,9 @@
       }
     ],
     "notes": "Chinese menus seat 10–12. Check service and room applicability.",
-    "photo": "https://www.ninahotelgroup.com/media/ytkndmul/20220829_tww_nina-ballroom_side-angle_re_1440x768.jpg"
+    "photo": "https://www.ninahotelgroup.com/media/ytkndmul/20220829_tww_nina-ballroom_side-angle_re_1440x768.jpg",
+    "photoColors": ["white", "pink", "champagne"],
+    "photoRoom": "Nina Ballroom"
   },
   {
     "id": "panda",
@@ -7892,6 +8099,9 @@
       },
       {
         "name": "The Chapel"
+      },
+      {
+        "name": "Function Rooms"
       }
     ],
     "sources": [
@@ -7902,7 +8112,9 @@
     "rates": [],
     "notes": "Check opening and availability of WM Cove.",
     "photo": "https://www.wmhotel.hk/upload/images/wedding/20250729152607_406.jpg",
-    "photoSource": "https://www.wmhotel.hk/en/weddings"
+    "photoSource": "https://www.wmhotel.hk/en/weddings",
+    "photoColors": ["white", "red", "green"],
+    "photoRoom": "Function Rooms"
   },
   {
     "id": "resort-city",
@@ -7949,7 +8161,8 @@
       }
     ],
     "photo": "https://www.harbour-plaza.com/resortcity/files/offer_files/822/e19f25ed-8842-4d30-9fd3-83ee06b683ec.png",
-    "photoSource": "https://www.harbour-plaza.com/resortcity/en/weddings/"
+    "photoSource": "https://www.harbour-plaza.com/resortcity/en/weddings/",
+    "photoColors": ["brown", "white"]
   },
   {
     "id": "gold-coast",
@@ -7966,6 +8179,12 @@
       },
       {
         "name": "The Lawn"
+      },
+      {
+        "name": "Grand Ballroom"
+      },
+      {
+        "name": "The Chapel"
       }
     ],
     "sources": [
@@ -8025,7 +8244,9 @@
     ],
     "rates": [],
     "notes": "Confirm wedding service for the smaller meeting rooms.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsc-ballroom-foyer-entra31196-36121"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsc-ballroom-foyer-entra31196-36121",
+    "photoColors": ["white", "green"],
+    "photoCaption": "Foyer"
   },
   {
     "id": "skycity",
@@ -8076,7 +8297,8 @@
     ],
     "rates": [],
     "notes": "Confirm wedding service for the smaller meeting rooms.",
-    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgap-details-0109%3AWide-Hor?fit=constrain&wid=1920"
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgap-details-0109%3AWide-Hor?fit=constrain&wid=1920",
+    "photoColors": ["pink", "white"]
   },
   {
     "id": "regal-airport",
@@ -8091,6 +8313,9 @@
     "rooms": [
       {
         "name": "Chinese banquet"
+      },
+      {
+        "name": "Grand Ballroom"
       }
     ],
     "sources": [
@@ -8122,7 +8347,8 @@
     "rates": [],
     "notes": "Confirm the minimum spend by room and date.",
     "photo": "https://cdn.regalhotel.com/regala-skycity-hotel/-/media/Regala-Skycity/Wedding-and-Celebration/Regala-Grand-Ballroom_Panorama_resized.jpg?h=1419&hash=C5DB01A38212A0A7E0EC95EC3E72F681&rev=d1c6c1ebac2345978e726d0c38fcdc78&w=2308",
-    "photoSource": "https://www.regala-hotels.com/zh-HK/regala-skycity-hotel/Weddings-and-Celebrations"
+    "photoSource": "https://www.regala-hotels.com/zh-HK/regala-skycity-hotel/Weddings-and-Celebrations",
+    "photoRoom": "Regala Grand Ballroom"
   },
   {
     "id": "auberge",
@@ -8149,7 +8375,9 @@
     "rates": [],
     "notes": "Three possible partitions. Ask about the smallest private setup.",
     "photo": "https://cdn-assets.aubergediscoverybay.com/assets/03392acb-4f8b-4381-b167-8d83f1abc97c?key=full",
-    "photoSource": "https://www.aubergediscoverybay.com/zh-tw/weddings/grand-azure"
+    "photoSource": "https://www.aubergediscoverybay.com/zh-tw/weddings/grand-azure",
+    "photoColors": ["pink", "blue", "white"],
+    "photoRoom": "Grand Azure"
   },
   {
     "id": "novotel",
@@ -8186,7 +8414,8 @@
     ],
     "notes": "Panoramic windows with pool access. Room and date minimums apply.",
     "offers": ["Extra benefits required a deposit by 30 June 2026."],
-    "photo": "https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/33/2026/11/19025546/1793327947489-1-724x357.jpeg"
+    "photo": "https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/33/2026/11/19025546/1793327947489-1-724x357.jpeg",
+    "photoColors": ["red", "brown"]
   },
   {
     "id": "silveri",
@@ -8275,6 +8504,12 @@
     "rates": [],
     "notes": "Check whether a themed backdrop is an upgrade.",
     "photo": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/900/75/vision-dam/digital/hkdl-platform/hkdl-global-assets/wedding/banquet/BC2_5450-16x9.jpg?2024-03-04T03%3A51%3A22+00%3A00=",
-    "photoSource": "https://www.hongkongdisneyland.com/zh-hk/events/weddings/banquet-packages/"
+    "photoSource": "https://www.hongkongdisneyland.com/zh-hk/events/weddings/banquet-packages/",
+    "decor": {
+      "colors": ["blue", "green", "lavender", "pink"],
+      "text": "The optional Crown of Enchantment upgrade offers blue, sea green, lilac or rose. The ballroom configuration and availability matter.",
+      "source": "https://www.hongkongdisneyland.com/zh-hk/events/weddings/banquet-packages/"
+    },
+    "photoColors": ["red", "champagne", "white"]
   }
 ]

@@ -1,3 +1,11 @@
+import social from "./data/social.json";
+import {
+  colours,
+  photoColours,
+  matchesPalette,
+  orderPhotos,
+  publisher,
+} from "./decor.js";
 import { mountListings } from "./listings.js";
 import { photosFor, mountGallery, photoPath } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
@@ -106,6 +114,10 @@ const order = {
   name: "Name",
 };
 const galleryItems = new Map(catalogue.map((v) => [v.id, photosFor(v)]));
+const observed = new Map(
+  catalogue.map((v) => [v.id, photoColours(galleryItems.get(v.id))]),
+);
+let paletteOpen = false;
 const places = new Map(catalogue.map((v) => [v.id, v]));
 const districts = [...new Set(catalogue.map((v) => v.district))].sort();
 const dataStrings = (v) =>
@@ -129,6 +141,8 @@ const index = new Map(
   ]),
 );
 const defaults = {
+  themes: [],
+  listedOnly: false,
   guests: "",
   budget: "",
   year: "",
@@ -322,6 +336,8 @@ function getMatches(bookmarks = false) {
   const rows = [];
   for (const v of catalogue) {
     if (bookmarks && !saved.has(v.id)) continue;
+    if (!matchesPalette(v, observed.get(v.id), s.themes, s.listedOnly))
+      continue;
     if (
       (q && !index.get(v.id).includes(q)) ||
       (s.type && s.type !== v.type) ||
@@ -409,6 +425,230 @@ const extraFilters = {
   promotion: "Has published offers",
   image: "Has a photo",
 };
+function dot(key) {
+  return `<i class="swatch swatch-${key}" aria-hidden="true"></i>`;
+}
+function colourLabel(key) {
+  return dot(key) + t(colours[key]);
+}
+function coverSet(v, room) {
+  const photos = galleryItems.get(v.id);
+  return !room && !settings.themes.length
+    ? photos
+    : orderPhotos(photos, room, settings.themes);
+}
+function paletteControl() {
+  const selected = settings.themes;
+  const summary = selected.length
+    ? selected.map((key) => t(colours[key])).join(" · ")
+    : t("All colours");
+  const swatches = (selected.length ? selected : Object.keys(colours))
+    .map(dot)
+    .join("");
+  return (
+    '<details class="palette"' +
+    (paletteOpen ? " open" : "") +
+    "><summary><strong>" +
+    t("Colour themes") +
+    '</strong><span class="samples">' +
+    swatches +
+    '</span><span class="selection">' +
+    (settings.listedOnly ? `${t("Venue-listed")} · ` : "") +
+    summary +
+    "</span></summary>" +
+    '<div class="colour-options" role="group" aria-label="' +
+    t("Colour themes") +
+    '">' +
+    action(
+      "tone",
+      "All colours",
+      null,
+      "colour-option",
+      `aria-pressed="${!selected.length}"`,
+    ) +
+    Object.keys(colours)
+      .map(
+        (key) =>
+          '<button type="button" class="colour-option" data-click="tone:' +
+          key +
+          '" aria-pressed="' +
+          selected.includes(key) +
+          '">' +
+          colourLabel(key) +
+          "</button>",
+      )
+      .join("") +
+    '</div><div class="palette-note"><small>' +
+    t("Showing any selected colour") +
+    '</small><label class="check"><input type="checkbox" id="listed" ' +
+    (settings.listedOnly ? "checked" : "") +
+    ">" +
+    t("Venue-listed themes only") +
+    "</label></div></details>"
+  );
+}
+function refreshColours(focus) {
+  const control = $(".palette");
+  paletteOpen = control.open;
+  control.outerHTML = paletteControl();
+  $(focus)?.focus({ preventScroll: true });
+  visibleCards = 0;
+  chartPage = 0;
+  overviewCamera = undefined;
+  results();
+}
+function colourRow(v) {
+  const published = v.decor?.colors ?? [];
+  const seen = observed.get(v.id);
+  const all = settings.listedOnly
+    ? published
+    : [...new Set([...published, ...seen])];
+  if (!all.length) return "";
+  const shown = all.filter((c) => settings.themes.includes(c));
+  const samples = shown.length ? shown : all;
+  const label = samples.map((c) => translate(colours[c])).join(" · ");
+  const listed = samples.filter((c) => published.includes(c));
+  const evidence = !listed.length
+    ? "Seen in photos"
+    : listed.length === samples.length
+      ? "Venue-listed décor"
+      : "Colour themes";
+  return (
+    '<div class="card-palette" title="' +
+    html(label) +
+    '"><span class="samples" role="img" aria-label="' +
+    html(label) +
+    '">' +
+    samples.map(dot).join("") +
+    "</span><small>" +
+    t(evidence) +
+    "</small></div>"
+  );
+}
+// Static symbols keep profile links usable without a social script or a font download.
+function profileIcon(platform) {
+  if (platform === "REDnote")
+    return '<span class="rednote" aria-hidden="true">小红书</span>';
+  const mark =
+    platform === "Instagram"
+      ? '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r="1.2" fill="currentColor" stroke="none"/>'
+      : '<path fill="currentColor" stroke="none" d="M21.9 12a9.9 9.9 0 1 0-11.5 9.77v-6.92H8V12h2.4V9.82c0-2.78 1.63-4.3 4.16-4.3 1.2 0 2.45.21 2.45.21v2.73h-1.38c-1.37 0-1.8.85-1.8 1.72V12h3.06l-.49 2.85h-2.57v6.88A9.9 9.9 0 0 0 21.9 12Z"/>';
+  return (
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' +
+    mark +
+    "</svg>"
+  );
+}
+function profileLinks(v) {
+  const accounts = (social[v.id] ?? []).filter((item) => !item.post);
+  if (!accounts.length) return "";
+  const context = t(
+    accounts.every((item) => item.brand) ? "Brand account" : "Official pages",
+  );
+  const links = accounts.map((item) => {
+    const label = [
+      t(item.platform),
+      t(item.label || (item.brand ? "Brand account" : "Official pages")),
+      html(name(v)),
+    ].join(" · ");
+    return (
+      '<a class="profile" href="' +
+      html(item.source) +
+      '" aria-label="' +
+      label +
+      '" title="' +
+      label +
+      '" target="_blank" rel="noopener noreferrer">' +
+      profileIcon(item.platform) +
+      "</a>"
+    );
+  });
+  return (
+    '<div class="profiles" role="group" aria-label="' +
+    context +
+    '"><small>' +
+    context +
+    "</small>" +
+    links.join("") +
+    "</div>"
+  );
+}
+function inspiration(v) {
+  const listed = v.decor;
+  const seen = observed.get(v.id);
+  const chips = seen
+    .map(
+      (c) =>
+        '<button type="button" class="colour-option" data-click="example:' +
+        c +
+        '">' +
+        colourLabel(c) +
+        "</button>",
+    )
+    .join("");
+  const posts = (social[v.id] ?? []).filter((item) => item.post);
+  const advertised = listed
+    ? '<div class="advertised"><h3>' +
+      t("Venue-listed décor") +
+      '</h3><div class="colour-options">' +
+      listed.colors
+        .map((c) => `<span class="colour-option">${colourLabel(c)}</span>`)
+        .join("") +
+      "</div><p>" +
+      t(listed.text) +
+      "</p>" +
+      link(listed.source, t("Theme details")) +
+      "</div>"
+    : "";
+  const socialLinks = posts
+    .map(
+      (item) =>
+        '<div class="wedding-post">' +
+        link(item.source, `${t(item.platform)} · ${t(item.post)}`) +
+        link(item.via, t("Source article")) +
+        "</div>",
+    )
+    .join("");
+  const redSearch =
+    "https://www.xiaohongshu.com/search_result?keyword=" +
+    encodeURIComponent(translate(v.zh, "zh-Hans") + " 婚宴布置");
+  return (
+    '<section class="block inspiration">' +
+    (advertised || chips
+      ? '<div class="hues">' +
+        advertised +
+        (chips
+          ? "<h3>" +
+            t("Seen in photos") +
+            '</h3><div class="colour-options">' +
+            chips +
+            "</div><small>" +
+            t(
+              "Choose any colour to see a matching setup. Past decorations may cost extra.",
+            ) +
+            "</small>"
+          : "") +
+        "</div>"
+      : "") +
+    '<div class="social"><h3>' +
+    t("More photos") +
+    "</h3>" +
+    socialLinks +
+    "<div>" +
+    (v.morePhotos ? link(v.morePhotos, t(publisher(v.morePhotos))) : "") +
+    link(redSearch, t("Search REDnote")) +
+    "</div><small>" +
+    t("Social platforms may require sign-in.") +
+    "</small></div></section>"
+  );
+}
+function creditText(item) {
+  return [item.room || item.caption, publisher(item.source)]
+    .filter(Boolean)
+    .map((translateKey) => translate(translateKey))
+    .join(" · ");
+}
+
 function controls() {
   const districtOpts = Object.fromEntries(districts.map((d) => [d, d]));
   const count = [...Object.keys(extraFilters), "walk", "style"].filter(
@@ -490,9 +730,8 @@ function pickRoom(v, first) {
   );
 }
 function photo(v, room, illustrated = false) {
-  const url = illustrated
-    ? null
-    : room?.photo || galleryItems.get(v.id)[0]?.url;
+  const item = illustrated ? null : coverSet(v, room)[0];
+  const url = item?.url;
   return (
     '<div class="picture art-' +
     (v.id.length % 3) +
@@ -510,13 +749,15 @@ function photo(v, room, illustrated = false) {
         html(name(v)) +
         '" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' +
         html(photoPath(url)) +
-        '">'
+        '"><span class="image-label">' +
+        html(creditText(item)) +
+        "</span>"
       : "") +
     "</div>"
   );
 }
 function renderGallery(host, v, room, at) {
-  const items = photosFor(v, room);
+  const items = coverSet(v, room);
   const full = host === sheet;
   const gallery = mountGallery(host, items, {
     full,
@@ -642,7 +883,9 @@ function card({ v, first }, compact) {
       : room
         ? `${t(room.name)} · ${capacity(room)}`
         : t("Check seating plan")) +
-    "</div></div>" +
+    "</div>" +
+    colourRow(v) +
+    "</div>" +
     costBlock(first) +
     '<div class="actions">' +
     compareButton(venueOption) +
@@ -750,7 +993,7 @@ function results() {
     onCoverError: retryCover,
     render: (row) => card(row, list),
     cover: ({ v }) => {
-      const photo = galleryItems.get(v.id)[0];
+      const photo = coverSet(v)[0];
       return photo && photoPath(photo.url);
     },
     onCount: (count) => {
@@ -786,6 +1029,7 @@ function listings(page) {
         ) +
         "</span></div>") +
     controls() +
+    paletteControl() +
     (eventId
       ? '<small class="share-notice">' +
         icon("heart") +
@@ -1231,9 +1475,11 @@ function details(v) {
     bookmark(v) +
     "</div>" +
     '<section class="overview"><div class="showcase"></div>' +
-    '<div class="intro"><span class="tag">' +
+    '<div class="intro"><div class="venue-heading"><span class="tag">' +
     t(types[v.type]) +
-    "</span><h1>" +
+    "</span>" +
+    profileLinks(v) +
+    "</div><h1>" +
     names(v) +
     '</h1><div class="eyeline">' +
     icon("pin") +
@@ -1244,6 +1490,7 @@ function details(v) {
     action("jump:packages", "See packages", "rows", "primary") +
     action("jump:location", "Show on map", "map", "outline") +
     "</div></div></section>" +
+    inspiration(v) +
     '<section class="block" id="rooms"><div class="section-title"><h2>' +
     t("Room options") +
     " <small>" +
@@ -1464,6 +1711,18 @@ function compareView() {
           "</small>",
         true,
       ) +
+      row(
+        "Venue-listed décor",
+        ({ v }) => v.decor?.colors.map((c) => t(colours[c])).join(" · ") || "—",
+      ) +
+      row(
+        "Seen in photos",
+        ({ v }) =>
+          observed
+            .get(v.id)
+            .map((c) => t(colours[c]))
+            .join(" · ") || "—",
+      ) +
       row("Location", ({ v }) => locationLine(v)) +
       row("Selected room", ({ room }) =>
         room ? t(room.name) : t("Any room"),
@@ -1665,6 +1924,23 @@ document.addEventListener("click", (event) => {
   if (!button) return;
   const [method, id] = button.dataset.click.split(":");
   switch (method) {
+    case "tone": {
+      const current = settings.themes;
+      settings.themes = !id
+        ? []
+        : current.includes(id)
+          ? current.filter((c) => c !== id)
+          : [...current, id];
+      if (!id) settings.listedOnly = false;
+      refreshColours('[data-click="' + button.dataset.click + '"]');
+      break;
+    }
+    case "example": {
+      const v = currentVenue();
+      const sample = coverSet(v).find((pic) => pic.colors?.includes(id));
+      if (sample) openPhotos(v, undefined, sample.url);
+      break;
+    }
     case "close":
       sheet.close();
       break;
@@ -1736,6 +2012,14 @@ sheet.addEventListener("submit", (e) => {
   sheet.close();
   updateFilters();
 });
+document.addEventListener(
+  "toggle",
+  (e) => {
+    if (e.target.matches(".palette") && e.target.isConnected)
+      paletteOpen = e.target.open;
+  },
+  true,
+);
 document.addEventListener("input", (e) => {
   if (e.target.id !== "search") return;
   settings.query = e.target.value;
@@ -1747,6 +2031,11 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   const el = e.target;
   if (sheet.contains(el)) return;
+  if (el.id === "listed") {
+    settings.listedOnly = el.checked;
+    refreshColours("#listed");
+    return;
+  }
   if (el.id === "language") {
     locale = el.value;
     writePreference("language", locale);
@@ -1806,7 +2095,7 @@ document.addEventListener("change", (e) => {
 function retryCover(image) {
   if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
   // A publisher can block a cover while other sources still work.
-  const urls = galleryItems.get(image.dataset.venue);
+  const urls = coverSet(places.get(image.dataset.venue));
   const src = image.getAttribute("src");
   const index = urls.findIndex(
     (item) => item.url === src || photoPath(item.url) === src,
@@ -1832,8 +2121,17 @@ document.addEventListener("error", (e) => retryCover(e.target), true);
 document.addEventListener(
   "load",
   (e) => {
-    if (e.target instanceof HTMLImageElement)
-      e.target.closest(".picture")?.classList.add("loaded");
+    const image = e.target;
+    if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
+    const picture = image.closest(".picture");
+    if (!picture) return;
+    picture.classList.add("loaded");
+    const src = image.getAttribute("src");
+    const entry = galleryItems
+      .get(image.dataset.venue)
+      .find((item) => item.url === src || photoPath(item.url) === src);
+    if (entry)
+      picture.querySelector(".image-label").textContent = creditText(entry);
   },
   true,
 );
