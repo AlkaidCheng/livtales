@@ -352,7 +352,7 @@ async function move(eventId: string) {
 /** Every ledger row that names one of the objects, whole. */
 function ledgerRows(ids: readonly string[]) {
   const sql = harness.database.connection.sql;
-  const named = sql.array([...ids]);
+  const named = [...ids];
   return sql<{ ledger: string; workspace_id: string; row: unknown }[]>`
     SELECT ledger, workspace_id, row FROM (
       SELECT 'audit_events' AS ledger, a.workspace_id, to_jsonb(a) AS row
