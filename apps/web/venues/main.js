@@ -7,18 +7,19 @@ import {
   orderPhotos,
   publisher,
 } from "./decor.js";
+import { listingRates, priceMeals, sortRows } from "./sorting.js";
+import {
+  compatibleSort,
+  openSort,
+  sortButton,
+  sortHint,
+  sortLabel,
+} from "./sort-controls.js";
 import { mountListings } from "./listings.js";
 import { photosFor, mountGallery, photoPath } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
 import lexicon from "./data/words.json";
-import {
-  bestRate,
-  coversYear,
-  price,
-  roomFit,
-  sessionRates,
-  within,
-} from "./pricing.js";
+import { coversYear, price, roomFit, sessionRates } from "./pricing.js";
 import {
   loadSaved,
   saveVenue,
@@ -42,6 +43,10 @@ const html = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 const tokens = {
+  sort: "M8 20V4L4 8m4-4 4 4m4-4v16l-4-4m4 4 4-4",
+  asc: "M12 20V4M5 11l7-7 7 7",
+  desc: "M12 4v16M5 13l7 7 7-7",
+  down: "m6 9 6 6 6-6",
   photos: "M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5M15 9h1",
   heart: "M6 3h12v18l-6-4-6 4z",
   map: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
@@ -108,14 +113,6 @@ const meals = {
   ceremony: "Ceremony",
 };
 const units = { person: "per guest", table: "per table", event: "per event" };
-const order = {
-  fit: "Best match",
-  low: "Lowest estimate",
-  high: "Highest estimate",
-  walk: "Shortest walk",
-  size: "Smallest rooms first",
-  name: "Name",
-};
 const galleryItems = new Map(catalogue.map((v) => [v.id, photosFor(v)]));
 const observed = new Map(
   catalogue.map((v) => [v.id, photoColours(galleryItems.get(v.id))]),
@@ -153,6 +150,7 @@ const defaults = {
   type: "",
   district: "",
   sort: "fit",
+  direction: "asc",
   walk: "",
   query: "",
   style: "",
@@ -349,9 +347,8 @@ function header() {
     options(languageNames, locale) +
     "</select></label></div></div>";
 }
-function getMatches(bookmarks = false) {
-  const s = settings,
-    q = normalise(s.query);
+function getMatches(bookmarks = false, s = settings) {
+  const q = normalise(s.query);
   const rows = [];
   for (const v of catalogue) {
     if (bookmarks && !saved.has(v.id)) continue;
@@ -384,19 +381,11 @@ function getMatches(bookmarks = false) {
       )
     )
       continue;
-    const rates = sessionRates(v, s.meal)
-      .filter((r) => !s.estimate || price(r, s.guests)?.low <= s.budget)
-      .filter((r) => !s.hasYear || coversYear(r, s.year))
-      .filter(
-        (r) =>
-          !s.style ||
-          `${r.name} ${r.includes ?? ""}`.toLowerCase().includes(s.style),
-      );
+    const { rates, first } = listingRates(v, s);
     if (!rates.length && (s.style || s.hasCost || s.meal !== "any")) continue;
     if (s.hasYear && !rates.length) continue;
-    const first = bestRate({ ...v, rates }, s);
     if (s.estimate && !(first?.cost?.low <= s.budget)) continue;
-    if (s.affordable && !within(first, s.budget)) continue;
+    if (s.affordable && !first) continue;
     const size = rooms.length
       ? Math.min(...rooms.map((room) => room.max))
       : Infinity;
@@ -411,29 +400,16 @@ function getMatches(bookmarks = false) {
       (v.walk != null && v.walk <= 10 ? 1 : 0) -
       (first?.fit === false ? 6 : 0) -
       (s.budget && first?.cost?.low > s.budget ? 4 : 0);
-    rows.push({ v, first, rank, size });
+    rows.push({
+      v,
+      first,
+      rank,
+      size,
+      photos: galleryItems.get(v.id).length,
+      rates,
+    });
   }
-  return rows.sort((a, b) => {
-    if (s.sort === "walk")
-      return (a.v.walk ?? Infinity) - (b.v.walk ?? Infinity);
-    if (s.sort === "size") return a.size - b.size;
-    if (s.sort === "name") return name(a.v).localeCompare(name(b.v), locale);
-    if (s.sort === "low")
-      return (
-        (a.first?.cost?.low ?? Infinity) - (b.first?.cost?.low ?? Infinity)
-      );
-    if (s.sort === "high")
-      return (b.first?.cost?.high ?? -1) - (a.first?.cost?.high ?? -1);
-    return (
-      b.rank - a.rank ||
-      (s.guests
-        ? a.size - b.size
-        : (b.first?.rate.until ?? "").localeCompare(
-            a.first?.rate.until ?? "",
-          )) ||
-      a.v.en.localeCompare(b.v.en)
-    );
-  });
+  return sortRows(rows, s, name, locale);
 }
 const extraFilters = {
   estimate: "Estimates starting within budget",
@@ -833,7 +809,7 @@ function galleryBadge(v) {
     'aria-label="' + t("Gallery") + " · " + count + " · " + html(name(v)) + '"',
   );
 }
-function costBlock(first) {
+function costBlock(first, metric) {
   if (!first)
     return (
       '<div class="amount"><b>' +
@@ -843,6 +819,21 @@ function costBlock(first) {
       "</small></div>"
     );
   const { rate, cost, fit } = first;
+  if (metric && priceMeals[settings.sort] && !settings.guests) {
+    const notes = [
+      rate.service == null
+        ? t("Service unknown")
+        : (rate.service ? rate.service + "% " : "") + t("Service included"),
+    ];
+    if (rate.unit === "table")
+      notes.push(
+        rate.seats
+          ? t("per table of") + " " + rate.seats
+          : t("Seats not stated"),
+      );
+    if (metric.minimum) notes.push(t("Minimum applies"));
+    return `<div class="amount ranked"><small>${t(meals[rate.meal])} · ${ratePeriod(rate)}</small><b>${metricText(metric)}</b><small>${notes.join(" · ")}</small></div>`;
+  }
   return (
     '<div class="amount"><small>' +
     t(meals[rate.meal]) +
@@ -887,7 +878,45 @@ function roomSummary(v) {
       : "")
   );
 }
-function card({ v, first }, compact) {
+function metricText(metric) {
+  const key = settings.sort;
+  if (key === "fit" || key === "name") return "";
+  if (!metric)
+    return t(
+      priceMeals[key] || key === "estimate"
+        ? "No comparable rate"
+        : "Not listed",
+    );
+  const { value } = metric;
+  if (priceMeals[key]) {
+    const amount =
+      "HK$" + value.toLocaleString("en-HK", { maximumFractionDigits: 2 });
+    const unit =
+      key === "ceremony"
+        ? "per event"
+        : key.endsWith("Table")
+          ? "per table"
+          : "per guest";
+    return `${t("From")} ${amount} ${t(unit)}`;
+  }
+  if (key === "estimate") return cash(value);
+  if (key === "expiry") return t("Rates through") + " " + html(value);
+  if (key === "walk") return value + " " + t("min walk");
+  if (key === "offers" || key === "photos")
+    return t(sortLabel(key)) + " · " + value;
+  return t(sortLabel(key, settings.guests)) + " · " + value + " " + t("seats");
+}
+
+function metricLine(metric) {
+  const key = settings.sort;
+  if (metric && (key === "estimate" || (priceMeals[key] && !settings.guests)))
+    return "";
+  const text = metricText(metric);
+  if (!text) return "";
+  return `<div class="sort-value${metric ? "" : " missing"}">${text}</div>`;
+}
+
+function card({ v, first, metric }, compact) {
   const room = pickRoom(v, first);
   const href = `#venue/${v.id}`;
   const venueOption = { id: v.id };
@@ -926,8 +955,9 @@ function card({ v, first }, compact) {
         : t("Check seating plan")) +
     "</div>" +
     colourRow(v) +
+    metricLine(metric) +
     "</div>" +
-    costBlock(first) +
+    costBlock(first, metric) +
     '<div class="actions">' +
     compareButton(venueOption) +
     '<a class="round" href="' +
@@ -939,6 +969,13 @@ function card({ v, first }, compact) {
     "</a></div></article>"
   );
 }
+function sortCoverage(matches) {
+  const known = matches.filter((row) => row.metric).length;
+  return known < matches.length
+    ? `<strong>${t("Comparable venues")} · ${known} / ${matches.length}</strong> `
+    : "";
+}
+
 function results() {
   disposeListings?.();
   disposeListings = undefined;
@@ -975,15 +1012,7 @@ function results() {
     " " +
     t("venues") +
     '</h2><div class="arrange">' +
-    selector(
-      "sort",
-      "Sort",
-      settings.guests
-        ? order
-        : Object.fromEntries(
-            Object.entries(order).filter(([k]) => !["low", "high"].includes(k)),
-          ),
-    ) +
+    sortButton(settings, t, icon) +
     (page === "saved"
       ? action("compare-saved", "Compare saved", "compare", "outline")
       : '<div class="modes">' +
@@ -1011,22 +1040,25 @@ function results() {
     );
     return;
   }
-  if (isMap) {
-    mapView(
-      target,
-      matches.map((r) => r.v),
+  const ordered = !["fit", "name"].includes(settings.sort);
+  const coverage = ordered ? sortCoverage(matches) : "";
+  const hint = ordered
+    ? sortHint(settings.sort, settings.guests)
+    : settings.guests
+      ? "Rates may come from earlier years. Check each menu’s dates."
+      : "Enter a guest count to estimate the total.";
+  if (ordered || !isMap)
+    target.insertAdjacentHTML(
+      "beforeend",
+      `<small class="rate-notice" role="status">${coverage}${t(hint)}</small>`,
     );
+  if (isMap) {
+    mapView(target, matches);
     return;
   }
   target.insertAdjacentHTML(
     "beforeend",
-    '<small class="rate-notice">' +
-      t(
-        settings.guests
-          ? "Rates may come from earlier years. Check each menu’s dates."
-          : "Enter a guest count to estimate the total.",
-      ) +
-      '</small><div class="' +
+    '<div class="' +
       (list ? "compact-list" : "card-grid") +
       '"></div><small class="list-count" role="status"></small>',
   );
@@ -1123,7 +1155,8 @@ function startMap(venues, opts = {}) {
     ...opts,
   });
 }
-function mapView(target, venues) {
+function mapView(target, rows) {
+  const venues = rows.map((row) => row.v);
   chartPage = Math.min(chartPage, Math.floor((venues.length - 1) / 8));
   const offset = numbered ? chartPage * 8 : 0;
   const page = numbered ? venues.slice(offset, offset + 8) : venues;
@@ -1179,8 +1212,9 @@ function mapView(target, venues) {
       t(numbered ? "Venues on this page" : "Venue list") +
       '</h3><div class="map-list">' +
       page
-        .map(
-          (v, i) =>
+        .map((v, i) => {
+          const value = metricText(rows[offset + i].metric);
+          return (
             '<a href="#venue/' +
             v.id +
             '"><b>' +
@@ -1189,8 +1223,10 @@ function mapView(target, venues) {
             names(v) +
             "</span><small>" +
             t(v.area) +
-            "</small></a>",
-        )
+            (value ? "<br>" + value : "") +
+            "</small></a>"
+          );
+        })
         .join("") +
       "</div></section>",
   );
@@ -1981,6 +2017,15 @@ document.addEventListener("click", (event) => {
     case "about":
       about();
       break;
+    case "sort":
+      openSort(sheet, modal, settings, t, icon, (sort) =>
+        sortCoverage(getMatches(route()[0] === "saved", { ...settings, sort })),
+      );
+      break;
+    case "reverse":
+      settings.direction = settings.direction === "asc" ? "desc" : "asc";
+      applyOrder("reverse");
+      break;
     case "filters":
       filterPanel();
       break;
@@ -2037,8 +2082,27 @@ document.addEventListener("click", (event) => {
       break;
   }
 });
+function applyOrder(button) {
+  visibleCards = 0;
+  chartPage = 0;
+  if (numbered) overviewCamera = undefined;
+  results();
+  $('[data-click="' + button + '"]')?.focus({ preventScroll: true });
+}
 sheet.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (e.target.id === "sort-form") {
+    const data = new FormData(e.target);
+    settings.sort = data.get("sort");
+    settings.direction = data.get("direction") ?? "asc";
+    if (data.has("count")) {
+      settings.guests = Number(data.get("count"));
+      $('[data-field="guests"]').value = String(settings.guests);
+    }
+    sheet.close();
+    applyOrder("sort");
+    return;
+  }
   for (const el of sheet.querySelectorAll("select"))
     settings[el.dataset.field] = el.value;
   for (const el of sheet.querySelectorAll("input"))
@@ -2105,11 +2169,11 @@ document.addEventListener("change", (e) => {
     return;
   }
   settings[k] = numeric && el.value ? Number(el.value) : el.value;
+  settings.sort = compatibleSort(settings.sort, settings.meal, settings.guests);
   if (numeric) {
     for (const key of Object.keys(extraFilters))
       if (!applies(key)) settings[key] = false;
-    if (!settings.guests && ["low", "high"].includes(settings.sort))
-      settings.sort = "fit";
+
     if ($("#results")) {
       const badge = $(".control-end i");
       const count = [...Object.keys(extraFilters), "walk", "style"].filter(
