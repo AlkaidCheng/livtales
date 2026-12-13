@@ -149,6 +149,7 @@ test("shares the mobile reminder preference between a direct venue link and the 
   await expect(suggestion).toContainText("Open as Web App");
   await suggestion.getByRole("button", { name: "Done" }).click();
   await expect(suggestion).toHaveCount(0);
+  await page.getByRole("button", { name: "Map options" }).click();
   await expect(
     page.getByRole("button", { name: "Explore", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");

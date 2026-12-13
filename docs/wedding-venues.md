@@ -20,10 +20,14 @@ The guide opens with published unit prices. Enter a guest count to see estimated
 
 ## Using the map
 
+On phones in portrait orientation, tap the layers button beside **Filters** for **Map options**. This menu includes the three views, numbered pins, MTR lines, zoom buttons, language and the link back to LivTales. The skyline opens the venue catalogue.
+
+Tap the venue count to give the map more space. Tap the up arrow to expand the list. Drag the handle up or down to move between the map, split view and full list.
+
 - **Explore** groups nearby venues into pins with counts. The list follows the visible area. **Jump to area** or a count selects a group. Select a target beside a venue to isolate its pin. The back arrow returns to the previous view. Each venue page has a map of that property alone.
-- **Photos** uses thumbnail pins and a horizontal strip of venues. Swipe the strip to browse. On phones, drag the handle or use the arrow to resize the list.
+- **Photos** uses thumbnail pins and a horizontal strip of venues. Swipe the strip to browse.
 - **Prices** starts with the lowest comparable rate unless you have selected another order. Group pins show the lowest matching table price, or the starting fee for a ceremony search. Known service charges are included. An asterisk flags an unknown charge. **Quote** means there is no comparable rate. Check table sizes and minimums before comparing. Use **Filters** to set an upper limit on the starting price per table.
-- Drag or use arrow keys to pan. Pinch, scroll or use the zoom buttons to change scale. **Fit all** or Home frames the current results. The **All** button with the catalogue count also clears filters. **Numbered** pairs eight pins at a time with the list in any view. The train button toggles schematic MTR lines. Check the venue address before travelling.
+- Drag or use arrow keys to pan. Pinch, scroll or use the zoom buttons to change scale. **Fit all** or Home frames the current results. To clear filters and see the whole catalogue, choose **Jump to area** then **All venues**. **Numbered** pairs eight pins at a time with the list in any view. The train button toggles schematic MTR lines. Check the venue address before travelling.
 
 ## Prices and sources
 

@@ -71,7 +71,7 @@ export function mapShell(t, icon, total) {
     solo
       ? ""
       : `<aside class="map-panel" aria-label="${t("Venue list")}">
-   <button type="button" class="map-grip" data-map="collapse" aria-label="${t("Resize venue list")}"></button>
+   <button type="button" class="map-grip" data-map="collapse" aria-label="${t("Show full map")}"></button>
    <div class="map-summary"></div>
    <div class="map-cards"></div></aside>`
   }
@@ -125,6 +125,8 @@ export function mountMap(root, rows, state, options) {
   const members = (el) =>
     el.dataset.ids.split(" ").map((id) => indexed.get(id));
   const small = () => matchMedia("(max-width: 820px)").matches;
+  const canZoom = (direction) =>
+    direction === "in" ? state.cam.k < maxZoom : state.cam.k > minZoom;
   const listButton = (act, symbol, label, disabled = false) =>
     `<button type="button" data-map="${act}" aria-label="${t(label)}" ${disabled ? "disabled" : ""}>${icon(symbol)}</button>`;
   let width,
@@ -232,6 +234,7 @@ export function mountMap(root, rows, state, options) {
   }
   function select(list) {
     if (!list.length) return;
+    if (small()) drawer(1);
     const ids = list.map((v) => v.id);
     if (
       state.scope?.length === ids.length &&
@@ -246,7 +249,6 @@ export function mountMap(root, rows, state, options) {
     });
     state.scope = ids;
     state.scroll = undefined;
-    if (small()) drawer(1);
     fit(list, list.length === 1 ? 0.29 : maxZoom);
     box.focus({ preventScroll: true });
   }
@@ -331,15 +333,17 @@ export function mountMap(root, rows, state, options) {
         .at(-1) ?? 25;
     find(".map-scale").innerHTML =
       `<i style="width:${scale * cam.k}px"></i>${scale >= 1000 ? scale / 1000 + " km" : scale + " m"}`;
-    find('[data-map="in"]').disabled = cam.k >= maxZoom;
-    find('[data-map="out"]').disabled = cam.k <= minZoom;
+    find('[data-map="in"]').disabled = !canZoom("in");
+    find('[data-map="out"]').disabled = !canZoom("out");
     if (!solo) find('[data-map="back"]').hidden = !state.history.length;
     const bounds = box.getBoundingClientRect();
     const controls = Array.from(
       root.querySelectorAll(
         ".map-jump button:not([hidden]),.map-tools,.map-scale,.map-credit",
       ),
-      (el) => {
+    )
+      .filter((el) => el.offsetWidth)
+      .map((el) => {
         const r = el.getBoundingClientRect();
         return {
           x: r.left - bounds.left + r.width / 2,
@@ -347,8 +351,7 @@ export function mountMap(root, rows, state, options) {
           w: r.width + 8,
           h: r.height + 8,
         };
-      },
-    );
+      });
     const list = pool(),
       visible = list.filter(inView);
     const layout = placePins(
@@ -457,15 +460,16 @@ export function mountMap(root, rows, state, options) {
             ? "Ceremony fee"
             : "Table prices"
           : "Venues in view";
-    const count = scope
-      ? list.length
-      : numbered
-        ? (list.length ? offset + 1 : 0) +
-          "–" +
-          (offset + list.length) +
-          " / " +
-          rows.length
-        : list.length + " / " + rows.length;
+    const count =
+      scope || (small() && !numbered)
+        ? list.length
+        : numbered
+          ? (list.length ? offset + 1 : 0) +
+            "–" +
+            (offset + list.length) +
+            " / " +
+            rows.length
+          : list.length + " / " + rows.length;
     const headingKey = [title, count, state.drawer, small()].join();
     if (headingKey !== lastHeading) {
       lastHeading = headingKey;
@@ -477,9 +481,15 @@ export function mountMap(root, rows, state, options) {
           ? listButton("before", "back", "Previous") +
             listButton("after", "next", "Next")
           : "";
-      heading.innerHTML = `<div class="map-caption" aria-live="polite"><h2>${t(title)}</h2><small>${count} ${t("venues")}</small></div>
+      const grip = find(".map-grip");
+      grip.setAttribute(
+        "aria-label",
+        t(state.drawer === 0 ? "Show map and list" : "Show full map"),
+      );
+      grip.innerHTML = icon(state.drawer === 0 ? "rows" : "map");
+      heading.innerHTML = `<div class="map-caption" aria-live="polite"><h2>${t(title)}</h2><small>${count} ${t(list.length === 1 && !numbered ? "venue" : "venues")}</small></div>
     ${scope ? listButton("back", "cross", "Clear selection") : numbered ? paging : sortControl + photoNav}
-    ${listButton("resize", state.drawer === 2 ? "down" : "up", "Resize venue list")}
+    ${listButton("resize", state.drawer === 2 ? "down" : "up", state.drawer === 2 ? "Show map and list" : "Show full list")}
     ${mode === "prices" ? `<small class="map-basis">${t(eventPrice ? "From HK$ per ceremony" : "From HK$ per table")} · ${t("*Service charge unknown")}</small>` : ""}`;
     }
     const key = [style(), scope, state.page, ...list.map((r) => r.id)].join();
@@ -570,8 +580,8 @@ export function mountMap(root, rows, state, options) {
     places: () => showAreas(rows, select),
     next: () => turn(1),
     prev: () => turn(-1),
-    resize: () => drawer(state.drawer === 1 ? 2 : 1),
-    collapse: () => drawer(state.drawer === 1 ? 0 : 1),
+    resize: () => drawer(state.drawer === 2 ? 1 : 2),
+    collapse: () => drawer(state.drawer === 0 ? 1 : 0),
     before: () => shift(-1),
     after: () => shift(1),
   };
@@ -660,6 +670,17 @@ export function mountMap(root, rows, state, options) {
   resize();
   return {
     refresh: schedule,
+    canZoom,
+    zoom(direction) {
+      if (state.drawer === 2) drawer(1);
+      if (direction === "in") actions.in();
+      else actions.out();
+    },
+    hasRail: () => !!geo.rail,
+    toggleRail() {
+      if (state.drawer === 2) drawer(1);
+      actions.rail();
+    },
     destroy() {
       observer.disconnect();
       cancelAnimationFrame(frame);
