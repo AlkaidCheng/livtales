@@ -154,6 +154,17 @@ it("carries the account's dot on the menu while friend requests wait", () => {
   expect(menu.querySelector(".profile-dot")).not.toBeNull();
 });
 
+it("opens the workspace venue guide from the drawer without an event", async () => {
+  const { user } = renderChrome({ pathname: "/people" });
+  await user.click(within(bar()).getByRole("button", { name: "Menu" }));
+  const venues = screen.getByRole("link", { name: "Wedding venues" });
+  expect(venues).toHaveAttribute("href", `/venues?space=${personalId}`);
+  // Keep jsdom on this page so the drawer's response can be observed.
+  venues.addEventListener("click", (event) => event.preventDefault());
+  await user.click(venues);
+  expect(drawer()).not.toHaveAttribute("open");
+});
+
 it("ends the drawer with the account block and More, whose sheets rise over it and lead back to it", async () => {
   const { user } = renderChrome();
   const menu = within(bar()).getByRole("button", { name: "Menu" });

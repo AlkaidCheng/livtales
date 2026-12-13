@@ -143,6 +143,7 @@ describe("runtime database privileges", () => {
           "person_contacts",
           "person_labels",
           "workspace_members",
+          "workspace_venue_bookmarks",
           "sections",
           "object_relations",
           "user_event_views",

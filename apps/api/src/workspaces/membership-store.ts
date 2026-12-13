@@ -1,4 +1,4 @@
-import { AuthorizationDeniedError } from "@livtales/authorization";
+import { AuthorizationDeniedError, roleAllows } from "@livtales/authorization";
 import {
   auditEvents,
   createId,
@@ -13,10 +13,12 @@ import {
   users,
   workspaceMembers,
   workspaces,
+  workspaceVenueBookmarks,
 } from "@livtales/db";
 import type {
   WorkspaceDeletionRefusal,
   WorkspaceDeletionResponse,
+  WorkspaceVenueBookmarksResponse,
 } from "@livtales/schemas";
 import {
   and,
@@ -142,6 +144,16 @@ export interface MembershipStore {
     requestId: string,
   ): Promise<WorkspaceView>;
   list(actor: MembershipActor): Promise<readonly WorkspaceMemberView[]>;
+  /** All members can read the shortlist. Owners and Editors can change it. */
+  venueBookmarks(
+    actor: MembershipActor,
+  ): Promise<WorkspaceVenueBookmarksResponse>;
+  setVenueBookmark(
+    actor: MembershipActor,
+    venueId: string,
+    saved: boolean,
+    requestId: string,
+  ): Promise<WorkspaceVenueBookmarksResponse>;
   add(
     actor: MembershipActor,
     friendId: string,
@@ -240,6 +252,60 @@ export class PostgresMembershipStore implements MembershipStore {
         metadata: { displayName: name, previousName: workspace.displayName },
       });
       return workspaceView(transaction, actor.workspaceId, actor.userId);
+    });
+  }
+
+  async venueBookmarks(
+    actor: MembershipActor,
+  ): Promise<WorkspaceVenueBookmarksResponse> {
+    return this.#database.transaction(
+      async (transaction) => {
+        await requireMembership(transaction, actor);
+        return readVenueBookmarks(transaction, actor.workspaceId);
+      },
+      { isolationLevel: "repeatable read", accessMode: "read only" },
+    );
+  }
+
+  async setVenueBookmark(
+    actor: MembershipActor,
+    venueId: string,
+    saved: boolean,
+    requestId: string,
+  ): Promise<WorkspaceVenueBookmarksResponse> {
+    return this.#database.transaction(async (transaction) => {
+      const role = await lockedRole(transaction, actor);
+      if (!role || !roleAllows(role, "edit"))
+        throw new AuthorizationDeniedError();
+      const { workspaceId, userId } = actor;
+      const changed = saved
+        ? await transaction
+            .insert(workspaceVenueBookmarks)
+            .values({ workspaceId, venueId })
+            .onConflictDoNothing()
+            .returning()
+        : await transaction
+            .delete(workspaceVenueBookmarks)
+            .where(
+              and(
+                eq(workspaceVenueBookmarks.workspaceId, workspaceId),
+                eq(workspaceVenueBookmarks.venueId, venueId),
+              ),
+            )
+            .returning();
+      if (changed.length) {
+        await transaction.insert(auditEvents).values({
+          id: createId(),
+          workspaceId,
+          actorType: "user",
+          actorId: userId,
+          action: saved ? "workspace.venue_saved" : "workspace.venue_removed",
+          resourceId: null,
+          requestId,
+          metadata: { venueId },
+        });
+      }
+      return readVenueBookmarks(transaction, workspaceId);
     });
   }
 
@@ -786,6 +852,18 @@ async function workspaceView(
     ownerDisplayName: row.ownerDisplayName,
     role: row.role,
   };
+}
+
+async function readVenueBookmarks(
+  transaction: DatabaseTransaction,
+  workspaceId: string,
+): Promise<WorkspaceVenueBookmarksResponse> {
+  const rows = await transaction
+    .select({ venueId: workspaceVenueBookmarks.venueId })
+    .from(workspaceVenueBookmarks)
+    .where(eq(workspaceVenueBookmarks.workspaceId, workspaceId))
+    .orderBy(asc(workspaceVenueBookmarks.venueId));
+  return { ids: rows.map((row) => row.venueId) };
 }
 
 /** The caller's role in the workspace; a caller who is not a member is refused. */

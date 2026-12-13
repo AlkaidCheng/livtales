@@ -387,6 +387,12 @@ refused because its object changed since leaves the stack with the other
 entries of that object. Run `pnpm db:migrate` and restart the API; it changes
 no tables and the runtime role script needs no rerun.
 
+Migration `0084_add_workspace_venue_bookmarks.sql` adds the shared
+`workspace_venue_bookmarks` table and the two functions for reading and
+changing a space's shortlist. Run `pnpm db:migrate` and reapply
+`infrastructure/database/runtime-role.sql` before restarting the API.
+Each space starts with an empty list.
+
 Migration `0021_add_object_search_function.sql` adds `chronelle_object_search`,
 the read-only function the CloudBase search adapter calls. It changes no
 tables and needs no baseline.

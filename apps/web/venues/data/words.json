@@ -515,6 +515,10 @@
     "此活動的參與者可看到收藏的變更。",
     "此活动的参与者可看到收藏的变更。"
   ],
+  "Bookmarks are shared with members of this space.": [
+    "此空間的成員可查看收藏。",
+    "此空间的成员可查看收藏。"
+  ],
   "Bookmark removed": ["已取消收藏", "已取消收藏"],
   "Bookmarks unavailable. Check access or try again.": [
     "無法載入收藏，請確認權限或再試。",
@@ -1457,6 +1461,10 @@
     "所選年份暫無已確認報價。",
     "所选年份暂无已确认报价。"
   ],
+  "No edit access or space unavailable.": [
+    "沒有編輯權限或空間無法使用。",
+    "没有编辑权限或空间无法使用。"
+  ],
   "No edit access or event unavailable.": [
     "沒有編輯權限或活動暫時無法使用。",
     "没有编辑权限或活动暂时无法使用。"
@@ -1498,6 +1506,14 @@
   "Older Cruise brochures disagree on menu rates. Confirm current prices, service and how drinks count toward the minimum.": [
     "Cruise 不同版本的舊餐單價目有出入。須確認最新價格、服務費及酒水可否計入最低消費。",
     "Cruise 不同版本的旧餐单价目有出入。须确认最新价格、服务费及酒水可否计入最低消费。"
+  ],
+  "Only space members can access shared bookmarks.": [
+    "只有空間成員可查看共用收藏。",
+    "只有空间成员可查看共用收藏。"
+  ],
+  "You can view this space’s bookmarks. Owners and editors can change them.": [
+    "你可以查看此空間的收藏。擁有者和編輯者可更改收藏。",
+    "你可以查看此空间的收藏。所有者和编辑者可更改收藏。"
   ],
   "Only event editors can change shared bookmarks.": [
     "只有活動編輯者可以更改共用收藏。",
@@ -1883,6 +1899,7 @@
     "菜式供同席賓客分享，酒水及小食另計。",
     "菜式供同席宾客分享，酒水及小食另计。"
   ],
+  "Shared with this space": ["空間共用收藏", "空间共用收藏"],
   "Shared with this event": ["活動共用收藏", "活动共用收藏"],
   "Sharing menu": ["分享餐單", "分享餐单"],
   "Shek Mun": ["石門", "石门"],

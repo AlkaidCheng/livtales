@@ -12,6 +12,16 @@ describe("photo selection", () => {
       "photos/test.webp",
     );
     expect(photoPath(link, files, hosted)).toBe("?space=cd34&photo=test.webp");
+    expect(
+      photoPath(
+        link,
+        files,
+        new URL("https://example.test/venues?space=cd34#map"),
+      ),
+    ).toBe("?space=cd34&photo=test.webp");
+    expect(photoPath(link, files, new URL("https://example.test/venues"))).toBe(
+      "?photo=test.webp",
+    );
     expect(photoPath(link, {}, hosted)).toBe(link);
     expect(hosted.search).toBe("?space=cd34");
   });

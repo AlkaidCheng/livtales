@@ -544,6 +544,14 @@ function needs the same execute grant as the other rpc functions. On
 CloudBase, apply it through the console SQL editor, then redeploy the API
 and the web.
 
+Apply `0084_add_workspace_venue_bookmarks.sql` after 0083, before deploying
+the API and web. On PostgreSQL, rerun the runtime role script to grant
+`SELECT`, `INSERT` and `DELETE` on `workspace_venue_bookmarks`. On
+CloudBase, run the migration through the console SQL editor. The API
+checks for `chronelle_workspace_venue_bookmarks` and
+`chronelle_workspace_venue_bookmark_set` at startup. The migration grants
+the service role access and leaves each workspace's shortlist empty.
+
 Enable the WeChat routes only after CloudBase authentication is configured:
 
 ```dotenv

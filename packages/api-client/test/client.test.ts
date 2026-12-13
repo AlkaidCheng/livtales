@@ -696,6 +696,63 @@ describe("LivTalesApiClient", () => {
       ["/api/workspaces/current/leave", "POST", undefined],
     ]);
   });
+  it("reads and changes one venue bookmark in the selected workspace", async () => {
+    const fetch = vi
+      .fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(Response.json({ ids: ["panda"] }))
+      .mockResolvedValueOnce(Response.json({ ids: ["panda", "park-lane"] }))
+      .mockResolvedValueOnce(Response.json({ ids: ["park-lane"] }));
+    const client = new LivTalesApiClient({
+      fetch,
+      getCredential: () => ({ workspaceId: event.workspaceId }),
+    }).inWorkspace(relationId);
+
+    expect(await client.getWorkspaceVenueBookmarks()).toEqual({
+      ids: ["panda"],
+    });
+    expect(await client.setWorkspaceVenueBookmark("park-lane", true)).toEqual({
+      ids: ["panda", "park-lane"],
+    });
+    expect(await client.setWorkspaceVenueBookmark("panda", false)).toEqual({
+      ids: ["park-lane"],
+    });
+
+    const path = "/api/workspaces/current/venue-bookmarks";
+    expect(fetch.mock.calls.map(([url, init]) => [url, init?.method])).toEqual([
+      [path, "GET"],
+      [`${path}/park-lane`, "PUT"],
+      [`${path}/panda`, "DELETE"],
+    ]);
+    for (const [, init] of fetch.mock.calls) {
+      const headers = new Headers(init?.headers);
+      expect(headers.get("x-workspace-id")).toBe(relationId);
+      expect(headers.has("content-type")).toBe(false);
+      expect(init?.body).toBeUndefined();
+    }
+  });
+
+  it("rejects invalid venue IDs before sending requests and in returned bookmarks", async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () =>
+      Response.json({ ids: ["bad id"] }),
+    );
+    const client = new LivTalesApiClient({
+      fetch,
+      getCredential: () => ({ workspaceId: event.workspaceId }),
+    });
+    for (const id of ["../members", "bad--slug", "x".repeat(65)]) {
+      await expect(
+        client.setWorkspaceVenueBookmark(id, false),
+      ).rejects.toMatchObject({
+        status: 400,
+        code: "invalid_request",
+      });
+    }
+    expect(fetch).not.toHaveBeenCalled();
+    await expect(client.getWorkspaceVenueBookmarks()).rejects.toMatchObject({
+      code: "invalid_response",
+    });
+  });
+
   it("previews and deletes the current space", async () => {
     const deletion = {
       deletable: true,

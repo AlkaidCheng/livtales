@@ -426,6 +426,15 @@ export const workspaceMembers = pgTable(
   (table) => [primaryKey({ columns: [table.workspaceId, table.userId] })],
 );
 
+export const workspaceVenueBookmarks = pgTable(
+  "workspace_venue_bookmarks",
+  {
+    workspaceId: uuid("workspace_id").notNull(),
+    venueId: text("venue_id").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.workspaceId, table.venueId] })],
+);
+
 export const objects = pgTable("objects", {
   id: uuid("id").primaryKey(),
   workspaceId: uuid("workspace_id").notNull(),

@@ -227,7 +227,7 @@ async function trash(session: Session, workspaceId: string, id: string) {
   expect(response.statusCode).toBe(200);
 }
 
-/** The workspace's own audit trail: its membership and naming events, oldest first. */
+/** The workspace's own audit trail, oldest first. */
 async function spaceActionsIn(workspaceId: string) {
   const rows = await testDatabase.connection.db
     .select({ action: auditEvents.action })
@@ -242,6 +242,110 @@ async function spaceActionsIn(workspaceId: string) {
 describe.each(Object.entries(backends))("Spaces (%s)", (_backend, compose) => {
   beforeEach(() => {
     app = buildApp(compose(testDatabase));
+  });
+
+  it("keeps simultaneous venue bookmarks and audits only changes in the selected space", async () => {
+    const ana = await signIn("ana@example.test", "Ana");
+    const ben = await signIn("ben@example.test", "Ben");
+    const space = await createSpace(ana, "Shared");
+    const friendId = await befriend(ana, ben, "ben@example.test");
+    await create(
+      ana,
+      space.id,
+      "/api/workspaces/current/members",
+      { friendId, role: "editor" },
+      workspaceMemberSchema,
+    );
+
+    const url = "/api/workspaces/current/venue-bookmarks";
+    const put = (member: Session, id: string) =>
+      request(member, { method: "PUT", url: `${url}/${id}` }, space.id);
+    const remove = () =>
+      request(ben, { method: "DELETE", url: `${url}/hotel-icon` }, space.id);
+    const both = { ids: ["eaton", "hotel-icon"] };
+    const writes = await Promise.all([
+      put(ana, "hotel-icon"),
+      put(ben, "eaton"),
+    ]);
+    expect(writes.map((r) => r.statusCode)).toEqual([200, 200]);
+    expect(writes.map((r) => r.json())).toContainEqual(both);
+    expect(
+      (await request(ben, { method: "GET", url }, space.id)).json(),
+    ).toEqual(both);
+    expect((await request(ana, { method: "GET", url })).json()).toEqual({
+      ids: [],
+    });
+    expect((await put(ana, "hotel-icon")).json()).toEqual(both);
+    expect((await remove()).json()).toEqual({ ids: ["eaton"] });
+    expect((await remove()).json()).toEqual({ ids: ["eaton"] });
+    expect(await spaceActionsIn(space.id)).toEqual([
+      "workspace.created",
+      "workspace.member_added",
+      "workspace.venue_saved",
+      "workspace.venue_saved",
+      "workspace.venue_removed",
+    ]);
+  });
+
+  it("allows members to read venue bookmarks and rejects viewer writes and grant-only access", async () => {
+    const ana = await signIn("ana@example.test", "Ana");
+    const ben = await signIn("ben@example.test", "Ben");
+    const friendId = await befriend(ana, ben, "ben@example.test");
+    const space = ana.workspace.id;
+    const event = await create(
+      ana,
+      space,
+      "/api/events",
+      {
+        displayName: "Banquet",
+        customProperties: { hkWeddingVenueIds: ["mira"] },
+      },
+      eventResponseSchema,
+    );
+    const shared = await request(ana, {
+      method: "POST",
+      url: "/api/shares",
+      payload: { resourceId: event.id, friendId, role: "editor" },
+    });
+    expect(shared.statusCode).toBe(201);
+    const url = "/api/workspaces/current/venue-bookmarks";
+    const save = { method: "PUT", url: `${url}/hotel-icon` } as const;
+    expect((await app.inject({ method: "GET", url })).statusCode).toBe(401);
+    expect((await request(ana, { method: "GET", url })).json()).toEqual({
+      ids: [],
+    });
+    expect((await request(ana, save)).json()).toEqual({ ids: ["hotel-icon"] });
+    expect((await request(ben, { method: "GET", url }, space)).statusCode).toBe(
+      404,
+    );
+    expect((await request(ben, save, space)).statusCode).toBe(404);
+    await create(
+      ana,
+      space,
+      "/api/workspaces/current/members",
+      { friendId, role: "viewer" },
+      workspaceMemberSchema,
+    );
+    expect((await request(ben, { method: "GET", url }, space)).json()).toEqual({
+      ids: ["hotel-icon"],
+    });
+    expect((await request(ben, save, space)).statusCode).toBe(404);
+    expect(
+      (await request(ben, { method: "DELETE", url: save.url }, space))
+        .statusCode,
+    ).toBe(404);
+    for (const slug of ["Hotel", "a--b", "invalid_id", "a".repeat(65)]) {
+      expect(
+        (await request(ana, { method: "PUT", url: `${url}/${slug}` }))
+          .statusCode,
+      ).toBe(400);
+    }
+    expect(
+      (await request(ana, { ...save, payload: { ids: [] } })).statusCode,
+    ).toBe(400);
+    expect((await request(ana, { method: "GET", url })).json()).toEqual({
+      ids: ["hotel-icon"],
+    });
   });
 
   it("creates a space with its creator as Owner and lets an Owner rename it", async () => {

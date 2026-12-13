@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "../app/venues/[eventId]/route";
+import { GET as getWorkspaceGuide } from "../app/venues/route";
 import { sessionCookieName } from "../lib/session-cookie";
 
 const readGuide = vi.hoisted(() => vi.fn<() => Promise<string | Buffer>>());
@@ -46,6 +47,56 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.resetAllMocks();
+});
+
+describe("workspace venue guide", () => {
+  const open = (query = "") =>
+    getWorkspaceGuide(
+      new Request(`https://web.example.test/venues${query}`, {
+        headers: { cookie: `${sessionCookieName}=token`, "x-nonce": nonce },
+      }),
+    );
+  function session(role: "editor" | "viewer" | null) {
+    const workspace = { id: space, displayName: "Space" };
+    return Response.json({
+      workspace,
+      availableWorkspaces: [
+        { ...workspace, personal: false, ownerDisplayName: "Planner", role },
+      ],
+    });
+  }
+  it.each(["editor", "viewer", null] as const)(
+    "serves only the workspace ID and role for %s",
+    async (role) => {
+      api.mockResolvedValue(session(role));
+      readGuide.mockResolvedValue("<body><script>start()</script></body>");
+      const res = await open("?space=" + space);
+      expectPrivate(res, 200);
+      expect(await res.text()).toBe(
+        `<body data-venue-space="${space}" data-venue-role="${role ?? "guest"}"><script nonce="${nonce}">start()</script></body>`,
+      );
+      expect(api).toHaveBeenCalledExactlyOnceWith(
+        new URL("/api/auth/session", origin),
+        expect.objectContaining({
+          headers: { authorization: "Bearer token", "x-workspace-id": space },
+        }),
+      );
+    },
+  );
+  it("denies a different space and a signed-out photo request before reading files", async () => {
+    api
+      .mockResolvedValueOnce(session("editor"))
+      .mockResolvedValueOnce(new Response(null, { status: 401 }));
+    expectPrivate(await open("?space=" + eventId), 404);
+    expectPrivate(await open("?photo=" + "e".repeat(64) + ".webp"), 303);
+    expect(readGuide).not.toHaveBeenCalled();
+  });
+  it("chooses the signed-in account's own space when opened directly", async () => {
+    api.mockResolvedValue(session("editor"));
+    readGuide.mockResolvedValue("<body></body>");
+    const res = await open();
+    expect(await res.text()).toContain(`data-venue-space="${space}"`);
+  });
 });
 
 describe("event venue guide", () => {

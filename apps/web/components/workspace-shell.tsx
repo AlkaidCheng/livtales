@@ -33,6 +33,7 @@ import {
   SidebarExpandControl,
   useSidebar,
 } from "./sidebar-toggle";
+import { VenueExplorerLink } from "./venue-explorer-link";
 
 /** The workspace this tab has open, across the shell's remounts; null before sign-in and after sign-out. */
 let openedWorkspace: string | null = null;
@@ -190,6 +191,9 @@ export function WorkspaceShell({ children }: { readonly children: ReactNode }) {
                     pathname={pathname}
                     customizing={customizing}
                     onCustomize={setCustomizing}
+                  />
+                  <VenueExplorerLink
+                    workspaceId={currentSession.workspace.id}
                   />
                 </nav>
                 <div className="sidebar-footer">

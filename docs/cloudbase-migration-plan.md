@@ -455,6 +455,12 @@ unsupported snapshot schema), the restore through the read adapters, and the
 reference classification for one provider with its refusals (non-Owners, an
 oversized set, an unreadable document revision).
 
+The wedding venue shortlist belongs to the space. Migration 0084 adds
+`chronelle_workspace_venue_bookmarks` and `chronelle_workspace_venue_bookmark_set`.
+Both adapters require membership. A write rechecks the role under the workspace
+lock, changes one venue and audits only changes. Old event-specific lists stay
+with those events and keep their existing permissions.
+
 ### Phase 4 — Cross-object mutations and recovery
 
 Do not emulate transactions with optimistic hope. For relations, shares,

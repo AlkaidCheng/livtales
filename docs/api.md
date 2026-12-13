@@ -1451,13 +1451,36 @@ the same rules (`chronelle_workspace_create`, `_update`, `_member_add`,
 `_member_role`, `_member_remove`, and `chronelle_workspace_leave`, migration
 0072, on the rpc path; the readiness check requires them).
 
+### Venue bookmarks
+
+The [Hong Kong wedding guide](wedding-venues.md) keeps one shortlist for
+each space. Select it with `x-workspace-id`. The list starts empty, and
+event properties remain separate.
+
+- `GET /workspaces/current/venue-bookmarks` returns the current shortlist.
+- `PUT /workspaces/current/venue-bookmarks/:venueId` adds a venue.
+- `DELETE /workspaces/current/venue-bookmarks/:venueId` removes a venue.
+
+Each request takes no body and returns HTTP 200 with `{ "ids": ["eaton",
+"hotel-icon"] }` or the corresponding list in ascending ID order. A venue
+ID contains 1 to 64 lowercase ASCII letters, digits and single hyphens
+between groups. A malformed ID returns HTTP 400.
+
+All members can read the shortlist. Owners and Editors can change it.
+A Viewer attempting a change or a caller with access only through a
+record share receives `resource_unavailable` (HTTP 404). Each change takes
+the workspace lock and records `workspace.venue_saved` or
+`workspace.venue_removed` with the venue ID. Repeating the same request
+returns the current list without another audit entry. Concurrent changes
+to different venues preserve both choices.
+
 ### Deleting a space
 
 An Owner deletes a shared workspace that holds nothing but Trash; its Trash
 goes with it. A record is live when neither it nor its permission scope is
 in Trash: an Event moved to Trash marks only itself, so the records in its
-scope are in Trash with it. People cards are records; labels and sections
-are the workspace's configuration and go with it.
+scope are in Trash with it. People cards are records. Labels, sections and
+venue bookmarks belong to the workspace's configuration and go with it.
 
 `GET /workspaces/current/deletion` answers any member with `{ deletable,
 reason, liveRecords, trashRecords, memberCount }`. `reason` is null when

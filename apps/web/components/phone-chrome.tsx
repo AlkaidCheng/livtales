@@ -26,6 +26,7 @@ import { RailCollections } from "./rail-collections";
 import { SearchEntry } from "./search-entry";
 import { useSpaceDialogs } from "./space-dialogs";
 import { ThemeControls } from "./theme-controls";
+import { VenueExplorerLink } from "./venue-explorer-link";
 import { WorkspaceMark } from "./workspace-mark";
 import {
   WorkspaceSwitcherList,
@@ -40,8 +41,8 @@ type Sheet = "drawer" | "workspace" | "account" | "more" | "theme";
 
 /**
  * The phone's app bar and what opens from it. At the left the menu
- * control opens the sidebar as a drawer: the brand, then the collections
- * (Search, Events, Tasks, People) in the account's order, and at its foot
+ * control opens the sidebar as a drawer with the brand, Search,
+ * the account's collections, tools, and at its foot
  * the account block and the More control as the rail's foot shows them.
  * A long press on a collection enters customization, and the Collections
  * header offers Done until it is left. Over the drawer's foot, as wide as
@@ -181,9 +182,12 @@ export function PhoneChrome({
           aria-label={nav("menu")}
           aria-haspopup="dialog"
           aria-expanded={drawerOpen}
-          onClick={() =>
-            setSheet((open) => (open === "drawer" ? null : "drawer"))
-          }
+          onClick={(event) => {
+            // WebKit may leave a tapped button unfocused. Give the dialog
+            // a return target before opening the drawer.
+            event.currentTarget.focus({ preventScroll: true });
+            setSheet((open) => (open === "drawer" ? null : "drawer"));
+          }}
         >
           <MenuIcon />
           {/* The account's dot, while its block is out of sight in the drawer. */}
@@ -349,6 +353,7 @@ export function PhoneChrome({
             onLongPress={() => onCustomize(true)}
             headingDone
           />
+          <VenueExplorerLink workspaceId={session.workspace.id} />
         </nav>
         <div className="sidebar-footer">
           <AccountBlock
@@ -364,7 +369,10 @@ export function PhoneChrome({
             aria-label={nav("more")}
             aria-haspopup="dialog"
             aria-expanded={sheet === "more"}
-            onClick={() => setSheet("more")}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setSheet("more");
+            }}
           >
             <MoreGridIcon />
           </button>

@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "./fixtures";
 import { addMember } from "./helpers/membership";
+import { openCollection } from "./helpers/quiet-chrome";
 
-test("shares a wedding shortlist through the event and explores the offline map @webkit-desktop @webkit-mobile", async ({
+test("opens the guide from an empty space and shares a shortlist without an event @webkit-desktop @webkit-mobile", async ({
   page,
   request,
 }) => {
@@ -18,12 +19,6 @@ test("shares a wedding shortlist through the event and explores the offline map 
   const otherEmail = `partner-${randomUUID()}@example.test`;
   const partner = await createAccount(otherEmail);
   await addMember(request, owner, { ...partner, email: otherEmail }, "editor");
-  const created = await request.post("/api/events", {
-    headers: { authorization: `Bearer ${owner.accessToken}` },
-    data: { displayName: "Our wedding", timezone: "Asia/Hong_Kong" },
-  });
-  expect(created.status()).toBe(201);
-  const event = await created.json();
   // The CI journey must never depend on gallery hosts.
   await page.route("https://**/*", (route) => {
     const url = new URL(route.request().url());
@@ -41,24 +36,14 @@ test("shares a wedding shortlist through the event and explores the offline map 
   await page.getByLabel("Name", { exact: true }).fill("Planner");
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByRole("link", { name: /Our wedding/ }).click();
-  await expect(page).toHaveURL(
-    new RegExp(`/events/${event.id}\\?view=overview$`, "u"),
-  );
-  await expect(
-    page.getByRole("tab", { name: "Overview", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
-  await page
-    .getByRole("button", { name: "Actions for Our wedding", exact: true })
-    .click();
-  await page
-    .getByRole("menuitem", { name: "Hong Kong wedding venues" })
-    .click();
+  await expect(page).toHaveURL(/\/events$/u);
+  await openCollection(page, "Wedding venues");
   await expect(
     page.getByRole("heading", { name: "Wedding venues" }),
   ).toBeVisible();
   const space = new URL(page.url()).searchParams.get("space");
-  expect(space).toBeTruthy();
+  expect(space).toBe(owner.workspace.id);
+  expect(new URL(page.url()).pathname).toBe("/venues");
   for (const label of ["Guests", "Budget", "Year"]) {
     await expect(
       page.getByRole("spinbutton", { name: new RegExp(label, "u") }),
@@ -102,16 +87,14 @@ test("shares a wedding shortlist through the event and explores the offline map 
   await expect(
     page.getByRole("button", { name: /Remove bookmark/ }),
   ).toBeVisible();
-  const read = await request.get(`/api/events/${event.id}`, {
+  const read = await request.get("/api/workspaces/current/venue-bookmarks", {
     headers: {
       authorization: `Bearer ${partner.accessToken}`,
       "x-workspace-id": space ?? "",
     },
   });
   expect(read.status()).toBe(200);
-  expect((await read.json()).customProperties.hkWeddingVenueIds).toEqual([
-    "dorsett",
-  ]);
+  expect(await read.json()).toEqual({ ids: ["dorsett"] });
   await page.reload();
   await page.locator("nav").getByRole("link", { name: /Saved/ }).click();
   await page
@@ -163,4 +146,6 @@ test("shares a wedding shortlist through the event and explores the offline map 
   await expect(
     page.getByRole("heading", { name: "地圖", exact: true }),
   ).toBeVisible();
+  await page.getByRole("link", { name: "LivTales", exact: true }).click();
+  await expect(page).toHaveURL(/\/events$/u);
 });

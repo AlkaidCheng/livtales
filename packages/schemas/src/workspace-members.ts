@@ -37,6 +37,23 @@ export const workspaceMemberRoleRequestSchema = z.object({
 
 export const workspaceMemberParamsSchema = z.object({ userId: idSchema });
 
+export const workspaceVenueIdSchema = z
+  .string()
+  .max(64)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+export const workspaceVenueBookmarkParamsSchema = z.object({
+  venueId: workspaceVenueIdSchema,
+});
+
+export const workspaceVenueBookmarksResponseSchema = z.object({
+  ids: z.array(workspaceVenueIdSchema),
+});
+
+export type WorkspaceVenueBookmarksResponse = z.infer<
+  typeof workspaceVenueBookmarksResponseSchema
+>;
+
 export const workspaceMemberRemovalResponseSchema = z.object({
   userId: idSchema,
   removed: z.literal(true),

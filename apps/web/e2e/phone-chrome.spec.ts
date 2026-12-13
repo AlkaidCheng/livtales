@@ -207,7 +207,17 @@ test("gives the phone an app bar whose menu opens the sidebar as a drawer ending
   await longPress(people);
   const done = drawer(page).getByRole("button", { name: "Done", exact: true });
   await expect(done).toBeVisible();
-  await expect(page.locator(".rail-heading")).toContainText("Collections");
+  await expect(
+    navigation
+      .locator(".rail-heading")
+      .filter({ has: page.getByRole("button", { name: "Done", exact: true }) }),
+  ).toContainText("Collections");
+  await expect(
+    navigation.getByRole("link", { name: "Wedding venues", exact: true }),
+  ).toBeVisible();
+  await expect(
+    collections.getByRole("link", { name: "Wedding venues", exact: true }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Move People", exact: true }),
   ).toBeVisible();

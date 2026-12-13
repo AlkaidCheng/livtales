@@ -121,6 +121,8 @@ export const cloudBaseRequiredFunctions: readonly string[] = [
   "chronelle_workspace_leave",
   "chronelle_workspace_deletion",
   "chronelle_workspace_delete",
+  "chronelle_workspace_venue_bookmarks",
+  "chronelle_workspace_venue_bookmark_set",
 ];
 
 /** The log level for one gateway request: conflicts and denials are routine, failures are not. */
