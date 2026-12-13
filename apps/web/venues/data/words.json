@@ -369,6 +369,7 @@
     "另設酒會，每位 HK$488 起，另加服務費，包兩小時飲品及每位四件小食。",
     "另设酒会，每位 HK$488 起，另加服务费，包两小时饮品及每位四件小食。"
   ],
+  "A to Z": ["正序", "正序"],
   "A · Pond view": ["A 區 · 池景", "A 区 · 池景"],
   "A · 銀海": ["A 廳 · 銀海", "A 厅 · 银海"],
   "Aberdeen": ["香港仔", "香港仔"],
@@ -416,6 +417,7 @@
   "Any meal": ["午宴及晚宴", "午宴及晚宴"],
   "Any room": ["不限廳房", "不限厅房"],
   "Apply": ["套用", "套用"],
+  "Apply sort": ["套用排序", "套用排序"],
   "Art Deco interiors and shared show kitchen.": [
     "裝飾藝術風格，設共用開放式廚房。",
     "装饰艺术风格，设共用开放式厨房。"
@@ -601,6 +603,7 @@
   "Ceremony and cocktails": ["證婚及雞尾酒會", "证婚及鸡尾酒会"],
   "Ceremony and light reception": ["證婚連輕食酒會", "证婚连轻食酒会"],
   "Ceremony and set menu": ["證婚及套餐", "证婚及套餐"],
+  "Ceremony fee": ["證婚場租及套餐", "证婚场租及套餐"],
   "Ceremony for 60.": ["可舉行 60 人證婚儀式。", "可举行 60 人证婚仪式。"],
   "Ceremony offer for 50 or more.": [
     "證婚優惠適用於 50 人或以上。",
@@ -822,6 +825,7 @@
   "Choose up to four options.": ["最多可選四個方案。", "最多可选四个方案。"],
   "Clear": ["清除", "清除"],
   "Close": ["關閉", "关闭"],
+  "Closest fit": ["最合人數", "最合人数"],
   "Club": ["會所", "会所"],
   "Cocktail menu for 100": ["100 人酒會餐單", "100 人酒会餐单"],
   "Cocktail package. Ask for a seated lunch quote.": [
@@ -844,6 +848,7 @@
     "两厅打通，楼底高 6.5 米。"
   ],
   "Combined rooms 1–3.": ["合併 1 至 3 號廳。", "合并 1 至 3 号厅。"],
+  "Comparable venues": ["可比較的場地", "可比较的场地"],
   "Compare": ["比較", "比较"],
   "Compare options": ["方案比較", "方案比较"],
   "Compare saved": ["比較收藏", "比较收藏"],
@@ -942,6 +947,8 @@
     "晚宴酒水每席 12 人收費 HK$1,280，連餐酒 HK$1,880，另加一服務費。五席起可享蛋糕、雜果賓治、茶、影音設備及絲花佈置。",
     "晚宴酒水每席 12 人收费 HK$1,280，连餐酒 HK$1,880，另加一服务费。五席起可享蛋糕、杂果宾治、茶、影音设备及丝花布置。"
   ],
+  "Dinner per guest": ["晚宴每位", "晚宴每位"],
+  "Dinner per table": ["晚宴每席", "晚宴每桌"],
   "Direct MTR access": ["港鐵直達", "港铁直达"],
   "Directory capacity for the full restaurant. Verify the wedding layout and exclusive hire.": [
     "平台所列為全間餐廳的容納人數，請核實婚宴佈局及包場條件。",
@@ -985,6 +992,7 @@
     "往年菜單只供參考，價目不代表可供預訂。",
     "往年菜单只供参考，价目不代表可供预订。"
   ],
+  "Earliest first": ["最早到期", "最早到期"],
   "East Tsim Sha Tsui": ["尖東", "尖东"],
   "Eastern": ["東區", "东区"],
   "Eight rooms for smaller celebrations.": [
@@ -1007,6 +1015,7 @@
   ],
   "Estimate": ["估算", "估算"],
   "Estimated cost": ["預算估價", "预算估价"],
+  "Estimated total": ["估算總額", "估算总额"],
   "Estimates starting within budget": ["估算起價在預算內", "估算起价在预算内"],
   "Evening hire and catering · directory": [
     "晚間包場連餐飲 · 平台參考價",
@@ -1063,6 +1072,7 @@
     "德福广场一期 F20 号。请查询包场条款及入座婚宴的平面图。"
   ],
   "Featured": ["精選", "精选"],
+  "Fewest first": ["由少至多", "由少至多"],
   "Filters": ["篩選", "筛选"],
   "Find recent posts": ["搜尋近期帖文", "搜寻近期帖文"],
   "First-floor ballroom divisible into six rooms.": [
@@ -1217,6 +1227,7 @@
   ],
   "Greenery": ["綠意", "绿意"],
   "Group": ["組合", "组合"],
+  "Guest count": ["賓客人數", "宾客人数"],
   "Guests": ["賓客", "宾客"],
   "Guests included": ["已包括人數", "已包括人数"],
   "HK Island": ["港島", "港岛"],
@@ -1244,7 +1255,7 @@
   "Has a photo": ["有場地相片", "有场地相片"],
   "Has a published rate": ["有公開價目", "有公开价目"],
   "Has published offers": ["有優惠資料", "有优惠资料"],
-  "Highest estimate": ["最高估算", "最高估算"],
+  "Highest first": ["由高至低", "由高至低"],
   "Historical layout, 13 tables for exclusive hire.": [
     "過往佈局，滿 13 席可包廳。",
     "过往布局，满 13 席可包厅。"
@@ -1331,7 +1342,14 @@
   "Landscaped garden": ["園林景觀", "园林景观"],
   "Language": ["語言", "语言"],
   "Lantau": ["大嶼山", "大屿山"],
+  "Largest first": ["由大至小", "由大至小"],
+  "Largest room": ["最大宴會廳", "最大宴会厅"],
   "Last reviewed": ["最後核對", "最后核对"],
+  "Latest end date among matching menus, including reference menus.": [
+    "按符合條件的餐單中最遲到期的日期排序，包括參考餐單。",
+    "按符合条件的餐单中最迟到期的日期排序，包括参考餐单。"
+  ],
+  "Latest first": ["最遲到期", "最迟到期"],
   "Lavender & purple": ["薰衣草紫", "薰衣草紫"],
   "Lawn": ["草坪", "草坪"],
   "Le Vow": ["Le Vow", "Le Vow"],
@@ -1359,13 +1377,14 @@
     "地图显示大概位置。出发前请确认地址。"
   ],
   "Lockhart Room": ["Lockhart Room", "Lockhart Room"],
+  "Longest first": ["由遠至近", "由远至近"],
   "Loong Yat Heen": ["龍逸軒", "龙逸轩"],
   "Loong Yat Heen + Dragon I": ["龍逸軒及聚龍廳", "龙逸轩及聚龙厅"],
   "Loong Yat Heen + Dragon I + II": [
     "龍逸軒、聚龍廳及匯龍廳",
     "龙逸轩、聚龙厅及汇龙厅"
   ],
-  "Lowest estimate": ["最低估算", "最低估算"],
+  "Lowest first": ["由低至高", "由低至高"],
   "Lunch": ["午宴", "午宴"],
   "Lunch access from noon. Minimum spend varies by room and date. Confirm seats per table.": [
     "午宴可於中午 12 時起進場。最低消費視乎場地及日期而定，請確認每席人數。",
@@ -1376,7 +1395,10 @@
     "自助午宴网页列明消费满 HK$30,000 可获赠律师证婚服务。请核实适用日子及消费计算方法。"
   ],
   "Lunch or dinner": ["時段待確認", "时段待确认"],
+  "Lunch per guest": ["午宴每位", "午宴每位"],
+  "Lunch per table": ["午宴每席", "午宴每桌"],
   "MTR": ["港鐵", "港铁"],
+  "MTR walk": ["港鐵步程", "港铁步程"],
   "Maggie features lilac and pink flowers against a curved white backdrop. Michelle shows peach blooms and foliage on page 5 of the November 2026 gallery.": [
     "Maggie 展示淡紫及粉紅花藝與弧形白色背板。2026 年 11 月圖冊另展示 Michelle 的蜜桃色花藝及綠葉。",
     "Maggie 展示淡紫及粉红花艺与弧形白色背板。2026 年 11 月图册另展示 Michelle 的蜜桃色花艺及绿叶。"
@@ -1391,12 +1413,15 @@
   "Marquee and lawn": ["宴會帳篷及草坪", "宴会帐篷及草坪"],
   "Maximum walk from MTR": ["港鐵步行上限", "港铁步行上限"],
   "Meal": ["時段", "时段"],
+  "Meal per guest": ["宴席每位", "宴席每位"],
+  "Meal per table": ["宴席每席", "宴席每桌"],
   "Mei Foo": ["美孚", "美孚"],
   "Menu": ["餐單", "餐单"],
   "Menu & pricing": ["餐單與價錢", "餐单与价钱"],
   "Menu data": ["餐單資料", "餐单资料"],
   "Menu estimate": ["餐單估算", "餐单估算"],
   "Menu examples": ["菜單參考", "菜单参考"],
+  "Menu expiry": ["餐單有效期", "餐单有效期"],
   "Menu for this room": ["此宴會廳的菜單", "此宴会厅的菜单"],
   "Menu only": ["只計餐單", "只计餐单"],
   "Menu planning": ["菜單設計", "菜单设计"],
@@ -1450,6 +1475,7 @@
     "最少 80 人。包兩小時汽水、果汁及啤酒。",
     "最少 80 人。包两小时汽水、果汁及啤酒。"
   ],
+  "Minimum applies": ["設有最低消費或預訂量", "设有最低消费或预订量"],
   "Minimum booking": ["最低預訂量", "最低预订量"],
   "Minimum spend": ["最低消費", "最低消费"],
   "Minimum spend applies. At six tables, benefits include a room, centrepieces, cake and corkage for one bottle per table. The two-table package requires an expo deposit.": [
@@ -1472,6 +1498,7 @@
   "More offers and conditions": ["更多優惠及條款", "更多优惠及条款"],
   "More photos": ["更多相片", "更多相片"],
   "More venues": ["更多場地", "更多场地"],
+  "Most first": ["由多至少", "由多至少"],
   "My Day": ["My Day", "My Day"],
   "My Day pairs a pale blue and white hall with a pink and white floral arch on the terrace.": [
     "My Day 宴會廳以淺藍及純白為主，露台設粉白花拱門。",
@@ -1482,7 +1509,10 @@
     "Nam Fong 1 及 2 打通。",
     "Nam Fong 1 及 2 打通。"
   ],
-  "Name": ["名稱", "名称"],
+  "Names follow the selected language.": [
+    "依照所選語言的場地名稱排序。",
+    "依照所选语言的场地名称排序。"
+  ],
   "Natural light": ["天然採光", "天然采光"],
   "Natural light in Sung": ["Sung 廳有天然採光", "Sung 厅有天然采光"],
   "New Territories": ["新界", "新界"],
@@ -1497,6 +1527,7 @@
     "入住 Club Suite 65 一晚連早餐",
     "入住 Club Suite 65 一晚连早餐"
   ],
+  "No comparable rate": ["未有可比較的價格", "未有可比较的价格"],
   "No confirmed rate for the selected year.": [
     "所選年份暫無已確認報價。",
     "所选年份暂无已确认报价。"
@@ -1536,12 +1567,22 @@
   ],
   "North": ["北區", "北区"],
   "North Point": ["北角", "北角"],
+  "Not listed": ["未有資料", "未有资料"],
+  "Number of photos in the venue gallery.": [
+    "按場地相簿內的相片數量排序。",
+    "按场地相簿内的照片数量排序。"
+  ],
+  "Number of published offer listings. Check dates and conditions.": [
+    "按已刊登的優惠數量排序。請確認日期及細則。",
+    "按已刊登的优惠数量排序。请确认日期及细则。"
+  ],
   "Numbered": ["編號", "编号"],
   "Ocean Park": ["海洋公園", "海洋公园"],
   "Ocean-facing restaurant. Confirm banquet layout.": [
     "海景餐廳，婚宴佈局有待確認。",
     "海景餐厅，婚宴布局有待确认。"
   ],
+  "Offers": ["優惠", "优惠"],
   "Official pages": ["官方專頁", "官方主页"],
   "Official terms and venue pages take priority over directory estimates. Check the room, date, service charge and drinks before booking.": [
     "場地網站及正式條款優先於平台估價。預訂前請確認廳房、日期、服務費及飲品。",
@@ -1571,6 +1612,7 @@
     "汽水、果汁及啤酒任饮，可另选两、三或四小时。"
   ],
   "Optional wine upgrade": ["可加購餐酒", "可加购餐酒"],
+  "Order": ["次序", "次序"],
   "Origami-style ceiling and velvet booths.": [
     "摺紙造型天花及絲絨卡位。",
     "折纸造型天花及丝绒卡位。"
@@ -1608,6 +1650,7 @@
     "鴨巴甸街 35 號 PMQ 元創方。歷史建築內的法式餐廳，包場酒會可容納 150 位。請確認婚宴安排及各層入座人數。",
     "鸭巴甸街 35 号 PMQ 元创方。历史建筑内的法式餐厅，包场酒会可容纳 150 位。请确认婚宴安排及各层入座人数。"
   ],
+  "Package price": ["套餐價格", "套餐价格"],
   "Packages": ["套餐", "套餐"],
   "Page": ["頁", "页"],
   "Panoramic windows with pool access. Room and date minimums apply.": [
@@ -1634,6 +1677,7 @@
   ],
   "Photo credit": ["相片來源", "相片来源"],
   "Photo source": ["相片來源", "相片来源"],
+  "Photos": ["相片", "照片"],
   "Pick up to four options from the listings or a room page.": [
     "從場地列表或宴會廳頁面選擇最多四個方案。",
     "从场地列表或宴会厅页面选择最多四个方案。"
@@ -1710,7 +1754,13 @@
   "Previous": ["上一頁", "上一页"],
   "Previous photo": ["上一張相片", "上一张照片"],
   "Price basis": ["計價方式", "计价方式"],
+  "Price per guest": ["每位起價", "每位起价"],
+  "Price per table": ["每席起價", "每桌起价"],
   "Print": ["列印", "列印"],
+  "Prioritises menu dates, room fit, prices, photos and access.": [
+    "綜合考慮餐單日期、座位數目、價格、相片及交通。",
+    "综合考虑餐单日期、座位数目、价格、照片及交通。"
+  ],
   "Private Chinese dining or a garden ceremony.": [
     "中式私人宴會或花園證婚。",
     "中式私人宴会或花园证婚。"
@@ -1842,8 +1892,10 @@
   "Repulse Bay": ["淺水灣", "浅水湾"],
   "Reset": ["重設", "重设"],
   "Reset filters": ["重設篩選", "重设筛选"],
+  "Reset sort": ["重設排序", "重设排序"],
   "Restaurant": ["餐廳", "餐厅"],
   "Restaurant entrance": ["餐廳入口", "餐厅入口"],
+  "Reverse order": ["反向排序", "反向排序"],
   "Rooftop": ["天台", "天台"],
   "Rooftop Garden": ["天台花園", "天台花园"],
   "Rooftop ceremony cocktail": ["天台證婚雞尾酒會", "天台证婚鸡尾酒会"],
@@ -1864,6 +1916,7 @@
     "座位數足夠的宴會廳",
     "座位数足够的宴会厅"
   ],
+  "Rooms & travel": ["宴會廳及交通", "宴会厅及交通"],
   "Round tables for 10–12 with an LED arch and garden.": [
     "圓桌每席 10 至 12 人，設 LED 拱門及花園。",
     "圆桌每席 10 至 12 人，设 LED 拱门及花园。"
@@ -1912,6 +1965,11 @@
   ],
   "Search within results": ["搜尋結果", "搜寻结果"],
   "Seated capacity": ["入席人數", "入席人数"],
+  "Seats in the largest room with published capacity.": [
+    "按已公佈容量的最大宴會廳座位數目排序。",
+    "按已公布容量的最大宴会厅座位数目排序。"
+  ],
+  "Seats not stated": ["未有列明每席人數", "未有列明每桌人数"],
   "Sedgwick & Minnitt Rooms": [
     "Sedgwick 及 Minnitt 廳",
     "Sedgwick 及 Minnitt 厅"
@@ -1998,7 +2056,7 @@
     "都會道 6 號 774–782 號舖，港鐵 C 出口。設海景廳、活動式舞台背幕及特大新娘房。菜單未有註明日期，請核實適用餐段及每席人數。",
     "都会道 6 号 774–782 号舖，港铁 C 出口。设海景厅、活动式舞台背幕及特大新娘房。菜单未有注明日期，请核实适用餐段及每席人数。"
   ],
-  "Shortest walk": ["步行時間", "步行时间"],
+  "Shortest first": ["由近至遠", "由近至远"],
   "Show differences": ["只顯示差異", "只显示差异"],
   "Show on map": ["查看地圖", "查看地图"],
   "Show the next set of venues": ["顯示下一組場地", "显示下一组场地"],
@@ -2038,7 +2096,16 @@
     "Sky88 宴会厅以绿意为主，另设粉色系户外证婚及迎宾酒会区。"
   ],
   "Skyline reception": ["城市景觀酒會", "城市景观酒会"],
-  "Smallest rooms first": ["宴會廳由小至大", "宴会厅由小至大"],
+  "Smallest first": ["由小至大", "由小至大"],
+  "Smallest published room capacity. Add guests to find the closest fit.": [
+    "以最小宴會廳的公佈座位數目排序。輸入人數即可找出最合適的宴會廳。",
+    "以最小宴会厅的公布座位数目排序。输入人数即可找出最合适的宴会厅。"
+  ],
+  "Smallest room": ["最小宴會廳", "最小宴会厅"],
+  "Smallest room that seats your group. Check each menu’s booking minimum.": [
+    "按能容納所填人數的最小宴會廳排序。請另行確認餐單的最低預訂量。",
+    "按能容纳所填人数的最小宴会厅排序。请另行确认餐单的最低预订量。"
+  ],
   "Snapshots of published information. Rates, room layouts and benefits can change. A listing is a lead, not a booking.": [
     "資料取自公開來源，價目、場地佈局及禮遇可能變動。請向場地確認預訂。",
     "资料取自公开来源，价目、场地布局及礼遇可能变动。请向场地确认预订。"
@@ -2052,7 +2119,8 @@
     "部分照片需連線載入，更多圖片請參閱來源。",
     "部分照片需连线载入，更多图片请参阅来源。"
   ],
-  "Sort": ["排序", "排序"],
+  "Sort by": ["排序方式", "排序方式"],
+  "Sort venues": ["場地排序", "场地排序"],
   "Source": ["資料來源", "资料来源"],
   "Source article": ["原文", "原文"],
   "Source date": ["來源日期", "来源日期"],
@@ -2061,6 +2129,22 @@
   "Sparkling toast, AV, host valet parking and dressing room subject to availability.": [
     "包祝酒汽酒、影音設備及主家代客泊車。新娘房視乎供應。",
     "包祝酒汽酒、影音设备及主家代客泊车。新娘房视乎供应。"
+  ],
+  "Starting fee per ceremony, including known service charges. Extra guests may cost more.": [
+    "以每場證婚儀式的起價排序，已計入已知服務費。超出套餐人數或需另收費。",
+    "以每场证婚仪式的起价排序，已计入已知服务费。超出套餐人数或需另收费。"
+  ],
+  "Starting menu price with known service charges. Table rates use published seats at a full table, before minimums and extras.": [
+    "每位起價已計入已知服務費。每席收費按公佈的滿席人數折算，未計最低消費及附加項目。",
+    "每位起价已计入已知服务费。每桌收费按公布的满席人数折算，未计最低消费及附加项目。"
+  ],
+  "Starting price for one table with known service charges. Table sizes and minimums vary.": [
+    "以每席起價排序，已計入已知服務費。每席人數及最低消費因場地而異。",
+    "以每桌起价排序，已计入已知服务费。每桌人数及最低消费因场地而异。"
+  ],
+  "Starting total for the suggested menu, including minimums and known service charges.": [
+    "按建議餐單的最低總額排序，計入最低消費和已知服務費。",
+    "按建议餐单的最低总额排序，计入最低消费和已知服务费。"
   ],
   "Studio 3 seats 96 for dinner. Its reception limit of 180 uses a different layout.": [
     "Studio 3 晚宴可設 96 個座位。酒會採用另一種佈局，最多可容納 180 人。",
@@ -2526,6 +2610,7 @@
   "Venue directory": ["場地名錄", "场地名录"],
   "Venue example": ["場地展示範例", "场地展示范例"],
   "Venue list": ["場地名單", "场地名单"],
+  "Venue name": ["場地名稱", "场地名称"],
   "Venue names and menu titles may appear in the original language.": [
     "場地及餐單名稱可能沿用原文。",
     "场地及餐单名称可能沿用原文。"
@@ -2657,6 +2742,7 @@
   ],
   "Your group": ["賓客人數", "宾客人数"],
   "Yuen Long": ["元朗", "元朗"],
+  "Z to A": ["倒序", "倒序"],
   "Zoom in": ["放大", "放大"],
   "Zoom out": ["縮小", "缩小"],
   "hours": ["小時", "小时"],

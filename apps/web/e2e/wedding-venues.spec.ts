@@ -52,6 +52,25 @@ test("opens the guide from an empty space and shares a shortlist without an even
   const listing = page.locator(".venue-card");
   await expect(listing).toHaveCount(24);
   const headings = listing.getByRole("heading");
+  const sort = page.getByRole("button", { name: /^Sort by/u });
+  await sort.click();
+  const picker = page.getByRole("dialog", { name: "Sort venues" });
+  await picker.getByRole("radio", { name: "Lunch per guest" }).check();
+  await expect(picker).toContainText("Comparable venues");
+  await picker.getByRole("button", { name: "Apply sort" }).click();
+  const price = listing.first().locator(".amount b");
+  await expect(price).toContainText("per guest");
+  const startingPrice = async () =>
+    Number(((await price.textContent()) ?? "").replace(/[^0-9.]/gu, ""));
+  const lowest = await startingPrice();
+  await page.getByRole("button", { name: /Reverse order/u }).click();
+  await expect.poll(startingPrice).toBeGreaterThan(lowest);
+  await expect(page.getByRole("spinbutton", { name: "Guests" })).toHaveValue(
+    "",
+  );
+  await sort.click();
+  await picker.getByRole("button", { name: "Reset sort" }).click();
+  await expect(sort).toHaveAccessibleName(/Best match/u);
   const firstBatch = await headings.allTextContents();
   await listing.last().scrollIntoViewIfNeeded();
   const nextVenue = headings.nth(firstBatch.length).getByRole("link");
