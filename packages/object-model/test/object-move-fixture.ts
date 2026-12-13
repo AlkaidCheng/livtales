@@ -435,7 +435,7 @@ export async function movedRows(
   requestId: string,
 ) {
   const sql = database.connection.sql;
-  const ids = sql.array([...Object.values(fixture.records)]);
+  const ids = Object.values(fixture.records);
   const labelNames = await fixtureLabels(database, fixture);
   const rows = {
     objects: await sql`

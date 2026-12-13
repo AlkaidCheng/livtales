@@ -158,7 +158,7 @@ function move(ids: readonly string[], workspaceId: string) {
   const sql = database.connection.sql;
   return sql`
     UPDATE objects SET workspace_id = ${workspaceId}
-    WHERE id = ANY(${sql.array([...ids])}::uuid[])
+    WHERE id = ANY(${[...ids]}::uuid[])
   `;
 }
 
@@ -533,7 +533,7 @@ describe.sequential("keys that keep history where it was written", () => {
         confupdtype, confdeltype, convalidated, condeferrable
       FROM pg_constraint
       WHERE contype = 'f'
-        AND conrelid::regclass::text = ANY(${sql.array(ledgerTables)})
+        AND conrelid::regclass::text = ANY(${ledgerTables}::text[])
         AND confrelid IN ('objects'::regclass, 'object_revisions'::regclass)
     `;
     expect(

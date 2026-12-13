@@ -15,8 +15,14 @@ updates:
           - babel-preset-taro
       production-dependencies:
         dependency-type: production
+        exclude-patterns:
+          - "@tarojs/*"
+          - babel-preset-taro
       development-dependencies:
         dependency-type: development
+        exclude-patterns:
+          - "@tarojs/*"
+          - babel-preset-taro
     ignore:
       # Majors with a code migration of their own; upgraded deliberately,
       # outside the weekly groups.
