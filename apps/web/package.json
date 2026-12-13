@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm messages && pnpm --filter @livtales/api-client build && next build",
-    "dev": "pnpm messages && pnpm --filter @livtales/api-client build && next dev",
+    "venues:photos": "node scripts/cache-venue-photos.mjs",
+    "venues": "node scripts/build-venues.mjs",
+    "build": "pnpm venues && pnpm messages && pnpm --filter @livtales/api-client build && next build",
+    "dev": "pnpm venues && pnpm messages && pnpm --filter @livtales/api-client build && next dev",
     "messages": "node scripts/build-messages.mjs",
     "start": "node scripts/start-standalone.mjs",
     "sandbox": "pnpm messages && pnpm --filter @livtales/api-client build && node sandbox/build.mjs",

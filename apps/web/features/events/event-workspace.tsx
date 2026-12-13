@@ -440,6 +440,22 @@ export function EventWorkspace({ eventId }: { readonly eventId: string }) {
               >
                 {t("manageTabs")}
               </MenuItem>
+              {/(?:\bweddings?\b|婚|嫁娶)/iu.test(event.displayName) ? (
+                <MenuItem
+                  icon={<LinkIcon />}
+                  onSelect={() => {
+                    const url = new URL(
+                      "/venues/" + event.id,
+                      window.location.origin,
+                    );
+                    if (session)
+                      url.searchParams.set("space", session.workspace.id);
+                    window.location.assign(url.href);
+                  }}
+                >
+                  {t("weddingVenues")}
+                </MenuItem>
+              ) : null}
               <MenuItem icon={<LinkIcon />} onSelect={copyLink}>
                 {t("copyLink")}
               </MenuItem>

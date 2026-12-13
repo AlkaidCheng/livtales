@@ -1,0 +1,1838 @@
+import { photosFor, mountGallery, photoPath } from "./gallery.js";
+import catalogue from "./data/catalogue.json";
+import lexicon from "./data/words.json";
+import {
+  bestRate,
+  coversYear,
+  price,
+  roomFit,
+  sessionRates,
+  within,
+} from "./pricing.js";
+import {
+  loadSaved,
+  saveVenue,
+  writePreference,
+  readPreference,
+  eventId,
+} from "./bookmarks.js";
+import { mountMap } from "./map.js";
+import dining from "./banquet.svg";
+
+const $ = (selector) => document.querySelector(selector);
+const root = $("#guide"),
+  sheet = $("#sheet");
+const html = (value) =>
+  String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const tokens = {
+  photos: "M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5M15 9h1",
+  heart: "M6 3h12v18l-6-4-6 4z",
+  map: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  rows: "M4 6h16M4 12h16M4 18h16",
+  compare: "M3 5h7v14H3zM14 5h7v14h-7z",
+  back: "m10 5-7 7 7 7m-7-7h18",
+  next: "m14 5 7 7-7 7M3 12h18",
+  cross: "m6 6 12 12M18 6 6 18",
+  check: "m4 12 5 5L20 6",
+  search: "M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0Zm-2 5 6 6",
+  filters: "M3 7h5m4 0h9M3 17h9m4 0h5M8 4v6h4V4zM12 14v6h4v-6z",
+  pin: "M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+  external: "M13 4h7v7M20 4 9 15M9 5H4v15h15v-5",
+  plus: "M5 12h14m-7-7v14",
+  minus: "M5 12h14",
+  globe:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.1",
+  target: "M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 2v6m0 8v6M2 12h6m8 0h6",
+  share: "M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2",
+};
+const icon = (id) =>
+  '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+  tokens[id] +
+  '"/></svg>';
+const cash = (amount) =>
+  `HK$${Number(amount).toLocaleString("en-HK", { maximumFractionDigits: 0 })}`;
+const range = (a, b) => cash(a) + (a === b ? "" : ` – ${cash(b)}`);
+const normalise = (v) =>
+  v
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s\p{P}]/gu, "");
+const languageNames = {
+  "en-HK": "English",
+  "zh-Hant": "繁體中文",
+  "zh-Hans": "简体中文",
+};
+let locale = readPreference("language", "en-HK");
+if (!Object.hasOwn(languageNames, locale)) locale = "en-HK";
+const translate = (key, lang = locale) =>
+  lang === "en-HK" ? key : (lexicon[key]?.[lang === "zh-Hant" ? 0 : 1] ?? key);
+const t = (key) => html(translate(key));
+const name = (v) => (locale === "en-HK" ? v.en : translate(v.zh));
+const names = (v) =>
+  '<span class="title">' +
+  html(name(v)) +
+  "</span><small>" +
+  html(locale === "en-HK" ? v.zh : v.en) +
+  "</small>";
+const types = {
+  hotel: "Hotel",
+  banquet: "Banquet hall",
+  restaurant: "Restaurant",
+  club: "Club",
+  outdoor: "Garden & terrace",
+};
+const meals = {
+  any: "Any meal",
+  lunch: "Lunch",
+  dinner: "Dinner",
+  both: "Lunch or dinner",
+  ceremony: "Ceremony",
+};
+const units = { person: "per guest", table: "per table", event: "per event" };
+const order = {
+  fit: "Best match",
+  low: "Lowest estimate",
+  high: "Highest estimate",
+  walk: "Shortest walk",
+  size: "Smallest rooms first",
+  name: "Name",
+};
+const galleryItems = new Map(catalogue.map((v) => [v.id, photosFor(v)]));
+const places = new Map(catalogue.map((v) => [v.id, v]));
+const districts = [...new Set(catalogue.map((v) => v.district))].sort();
+const dataStrings = (v) =>
+  [
+    v.en,
+    v.zh,
+    v.area,
+    v.mtr,
+    v.district,
+    ...v.rooms.map((r) => r.name),
+    ...(v.rates ?? []).map((r) => r.name),
+  ].filter(Boolean);
+const index = new Map(
+  catalogue.map((v) => [
+    v.id,
+    normalise(
+      dataStrings(v)
+        .flatMap((value) => [value, ...(lexicon[value] ?? [])])
+        .join(" "),
+    ),
+  ]),
+);
+const defaults = {
+  guests: "",
+  budget: "",
+  year: "",
+  meal: "any",
+  type: "",
+  district: "",
+  sort: "fit",
+  walk: "",
+  query: "",
+  style: "",
+  estimate: false,
+  hasCost: false,
+  hasYear: false,
+  affordable: false,
+  capacity: false,
+  promotion: false,
+  image: false,
+};
+const settings = { ...defaults };
+// Planning inputs belong to this visit. Only explicit selections are shared.
+function criteria() {
+  const field = (key, label, min, max) =>
+    `<label class="field"><span>${t(label)}${key === "budget" ? " · HK$" : ""}</span><input data-field="${key}" placeholder="${t("Any")}" type="number" min="${min}" max="${max}" inputmode="numeric" autocomplete="off" value="${settings[key]}"></label>`;
+  return (
+    field("guests", "Guests", 1, 99999) +
+    field("budget", "Budget", 1, 999999999) +
+    field("year", "Year", 1000, 9999)
+  );
+}
+function applies(key) {
+  if (key === "hasYear") return !!settings.year;
+  if (key === "estimate") return !!settings.guests && !!settings.budget;
+  if (key === "affordable")
+    return !!settings.guests && !!settings.budget && !!settings.year;
+  return true;
+}
+let saved = new Set(),
+  saving = false,
+  bookmarkError = false,
+  compared = [],
+  numbered = false,
+  chartPage = 0,
+  disposeMap,
+  overviewCamera;
+let limit = 24,
+  scrolled = 0,
+  lastList = "browse",
+  roomIndex = -1,
+  lastVenue = "",
+  difference = false,
+  openTimer;
+const route = () => location.hash.slice(1).split("/");
+const link = (url, label) =>
+  '<a class="textlink" href="' +
+  html(url) +
+  '" rel="noopener noreferrer" target="_blank">' +
+  label +
+  icon("external") +
+  "</a>";
+const action = (command, label, symbol, cls = "", attrs = "") =>
+  '<button type="button" class="' +
+  cls +
+  '" data-click="' +
+  command +
+  '" ' +
+  attrs +
+  ">" +
+  (symbol ? icon(symbol) : "") +
+  t(label) +
+  "</button>";
+const options = (values, current) =>
+  Object.entries(values)
+    .map(
+      ([k, label]) =>
+        '<option value="' +
+        html(k) +
+        '" ' +
+        (String(current) === k ? "selected" : "") +
+        ">" +
+        t(label) +
+        "</option>",
+    )
+    .join("");
+const selector = (field, label, values) =>
+  '<label class="field"><span>' +
+  t(label) +
+  '</span><select data-field="' +
+  field +
+  '">' +
+  options(values, settings[field]) +
+  "</select></label>";
+const empty = (title, message) =>
+  '<div class="empty">' +
+  icon("heart") +
+  "<h2>" +
+  t(title) +
+  "</h2><p>" +
+  t(message) +
+  "</p>" +
+  action("reset", "Browse venues", "back", "primary") +
+  "</div>";
+const bookmark = (v) =>
+  action(
+    `save:${v.id}`,
+    "",
+    "heart",
+    `bookmark${saved.has(v.id) ? " on" : ""}`,
+    'aria-label="' +
+      t(saved.has(v.id) ? "Remove bookmark" : "Save") +
+      (eventId ? " · " + t("Shared with this event") : "") +
+      " · " +
+      html(name(v)) +
+      '" aria-pressed="' +
+      saved.has(v.id) +
+      '" ' +
+      (saving ? "disabled" : ""),
+  );
+const sameOption = (a, b) =>
+  ["id", "room", "rate", "tier", "drink"].every((k) => a[k] === b[k]);
+function compareButton(option) {
+  const inTray = compared.some((item) => sameOption(item, option));
+  return action(
+    "compare",
+    inTray ? "In comparison" : "Compare",
+    inTray ? "check" : "plus",
+    inTray ? "compare on" : "compare",
+    'data-pick="' +
+      html(JSON.stringify(option)) +
+      '" aria-pressed="' +
+      inTray +
+      '"',
+  );
+}
+function toast(text) {
+  clearTimeout(openTimer);
+  const el = $("#notice");
+  el.textContent = translate(text);
+  el.classList.add("active");
+  openTimer = setTimeout(() => el.classList.remove("active"), 3600);
+}
+function header() {
+  const current = route()[0];
+  const tab = (view, label, symbol, count) =>
+    '<a href="#' +
+    view +
+    '" ' +
+    (view === current ||
+    (view === "browse" && ["", "venue", "list"].includes(current))
+      ? 'aria-current="page"'
+      : "") +
+    ">" +
+    icon(symbol) +
+    "<span>" +
+    t(label) +
+    "</span>" +
+    (count !== undefined ? `<b>${count}</b>` : "") +
+    "</a>";
+  $("#head").innerHTML =
+    '<div class="shell"><a href="#browse" class="brand"><b>席間</b><span>Hong Kong<small>Wedding Guide</small></span></a><nav>' +
+    tab("browse", "Venues", "grid") +
+    tab("map", "Map", "map") +
+    tab("saved", "Saved", "heart", saved.size) +
+    tab("compare", "Compare", "compare", compared.length) +
+    '</nav><div class="utilities">' +
+    (eventId
+      ? '<a class="return" href="/events/' +
+        eventId +
+        '">' +
+        icon("back") +
+        "LivTales</a>"
+      : "") +
+    action(
+      "about",
+      "",
+      "info",
+      "icon-btn",
+      `aria-label="${t("About this guide")}"`,
+    ) +
+    '<label class="language">' +
+    icon("globe") +
+    '<select id="language" aria-label="' +
+    t("Language") +
+    '">' +
+    options(languageNames, locale) +
+    "</select></label></div></div>";
+}
+function getMatches(bookmarks = false) {
+  const s = settings,
+    q = normalise(s.query);
+  const rows = [];
+  for (const v of catalogue) {
+    if (bookmarks && !saved.has(v.id)) continue;
+    if (
+      (q && !index.get(v.id).includes(q)) ||
+      (s.type && s.type !== v.type) ||
+      (s.district && s.district !== v.district) ||
+      (s.walk && (v.walk == null || v.walk > Number(s.walk))) ||
+      (s.image && !galleryItems.get(v.id).length) ||
+      (s.promotion && !v.offers?.length)
+    )
+      continue;
+    const rooms = v.rooms.filter(
+      (r) => r.max && (!s.guests || r.max >= s.guests),
+    );
+    if (
+      s.capacity &&
+      !rooms.length &&
+      !(v.rates ?? []).some(
+        (r) =>
+          r.seats &&
+          v.rooms.some(
+            (h) =>
+              (!r.room || r.room === h.name) &&
+              h.tables &&
+              (!s.guests || h.tables * r.seats >= s.guests),
+          ),
+      )
+    )
+      continue;
+    const rates = sessionRates(v, s.meal)
+      .filter((r) => !s.estimate || price(r, s.guests)?.low <= s.budget)
+      .filter((r) => !s.hasYear || coversYear(r, s.year))
+      .filter(
+        (r) =>
+          !s.style ||
+          `${r.name} ${r.includes ?? ""}`.toLowerCase().includes(s.style),
+      );
+    if (!rates.length && (s.style || s.hasCost || s.meal !== "any")) continue;
+    if (s.hasYear && !rates.length) continue;
+    const first = bestRate({ ...v, rates }, s);
+    if (s.estimate && !(first?.cost?.low <= s.budget)) continue;
+    if (s.affordable && !within(first, s.budget)) continue;
+    const size = rooms.length
+      ? Math.min(...rooms.map((room) => room.max))
+      : Infinity;
+    const rank =
+      (first?.current ? 6 : 0) +
+      (!s.year && first?.rate.until ? 2 : 0) +
+      (rooms.length || (!s.guests && v.rooms.some((room) => room.tables))
+        ? 3
+        : 0) +
+      (first?.cost ? 2 : first ? 1 : 0) +
+      Math.min(2, galleryItems.get(v.id).length) +
+      (v.walk != null && v.walk <= 10 ? 1 : 0) -
+      (first?.fit === false ? 6 : 0) -
+      (s.budget && first?.cost?.low > s.budget ? 4 : 0);
+    rows.push({ v, first, rank, size });
+  }
+  return rows.sort((a, b) => {
+    if (s.sort === "walk")
+      return (a.v.walk ?? Infinity) - (b.v.walk ?? Infinity);
+    if (s.sort === "size") return a.size - b.size;
+    if (s.sort === "name") return name(a.v).localeCompare(name(b.v), locale);
+    if (s.sort === "low")
+      return (
+        (a.first?.cost?.low ?? Infinity) - (b.first?.cost?.low ?? Infinity)
+      );
+    if (s.sort === "high")
+      return (b.first?.cost?.high ?? -1) - (a.first?.cost?.high ?? -1);
+    return (
+      b.rank - a.rank ||
+      (s.guests
+        ? a.size - b.size
+        : (b.first?.rate.until ?? "").localeCompare(
+            a.first?.rate.until ?? "",
+          )) ||
+      a.v.en.localeCompare(b.v.en)
+    );
+  });
+}
+const extraFilters = {
+  estimate: "Estimates starting within budget",
+  hasCost: "Has a published rate",
+  hasYear: "Rates reaching chosen year",
+  affordable: "Confirmed year and capacity within budget",
+  capacity: "Room with confirmed seated capacity",
+  promotion: "Has published offers",
+  image: "Has a photo",
+};
+function controls() {
+  const districtOpts = Object.fromEntries(districts.map((d) => [d, d]));
+  const count = [...Object.keys(extraFilters), "walk", "style"].filter(
+    (k) => settings[k],
+  ).length;
+  return (
+    '<div class="filters"><label class="search">' +
+    icon("search") +
+    '<input id="search" type="search" autocomplete="off" value="' +
+    html(settings.query) +
+    '" placeholder="' +
+    t("Search venues, areas or MTR") +
+    '" aria-label="' +
+    t("Search") +
+    '"></label>' +
+    criteria() +
+    selector("meal", "Meal", {
+      any: "Any meal",
+      lunch: "Lunch",
+      dinner: "Dinner",
+      ceremony: "Ceremony",
+    }) +
+    selector("district", "District", { "": "All districts", ...districtOpts }) +
+    selector("type", "Type", { "": "All venues", ...types }) +
+    '<div class="control-end">' +
+    action("filters", "Filters", "filters", "outline") +
+    (count ? `<i>${count}</i>` : "") +
+    action("reset", "Reset", null, "reset") +
+    "</div></div>"
+  );
+}
+function presentRate(rate, cost, selection = {}) {
+  if (!rate) return t("Quote needed");
+  const amounts =
+    selection.tier === undefined ? rate.prices : [rate.prices[selection.tier]];
+  const basis = cost
+    ? range(cost.low, cost.high)
+    : range(Math.min(...amounts), Math.max(...amounts)) +
+      " " +
+      t(units[rate.unit]);
+  return (rate.from ? `${t("From")} ` : "") + basis;
+}
+function ratePeriod(rate) {
+  if (!rate) return t("Quote needed");
+  return rate.until
+    ? !settings.year || coversYear(rate, settings.year)
+      ? `${t("Rates through")} ${html(rate.until)}`
+      : `${html(rate.until.slice(0, 4))} · ${t("Reference")}`
+    : t("Check dates");
+}
+function capacity(room) {
+  if (!room) return t("Check seating plan");
+  return (
+    [
+      room.max ? `${room.max} ${t("seats")}` : "",
+      room.tables ? `${room.tables} ${t("tables")}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || t("Check seating plan")
+  );
+}
+function locationLine(v) {
+  return (
+    t(v.area) +
+    (v.mtr && v.mtr !== v.area ? ` · ${t(v.mtr)}` : "") +
+    (v.walk != null ? ` · ${v.walk} ${t("min walk")}` : "")
+  );
+}
+function pickRoom(v, first) {
+  if (first?.rate.room) return v.rooms.find((r) => r.name === first.rate.room);
+  if (!settings.guests)
+    return v.rooms
+      .slice()
+      .sort((a, b) => (b.max ?? b.tables ?? 0) - (a.max ?? a.tables ?? 0))[0];
+  return (
+    v.rooms
+      .filter((r) => r.max >= settings.guests)
+      .sort((a, b) => a.max - b.max)[0] ?? v.rooms[0]
+  );
+}
+function photo(v, room, illustrated = false) {
+  const url = illustrated
+    ? null
+    : room?.photo || galleryItems.get(v.id)[0]?.url;
+  return (
+    '<div class="picture art-' +
+    (v.id.length % 3) +
+    '">' +
+    dining +
+    '<span class="illustrated">' +
+    t("Illustration") +
+    "</span>" +
+    (url
+      ? '<img data-venue="' +
+        v.id +
+        '" alt="' +
+        t("Venue photo") +
+        " · " +
+        html(name(v)) +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' +
+        html(photoPath(url)) +
+        '">'
+      : "") +
+    "</div>"
+  );
+}
+function renderGallery(host, v, room, at) {
+  const items = photosFor(v, room);
+  const full = host === sheet;
+  const gallery = mountGallery(host, items, {
+    full,
+    t: translate,
+    title: name(v),
+    icon,
+    start: Math.max(
+      0,
+      items.findIndex((item) => item.url === at),
+    ),
+    source: v.photoSource ?? v.sources[0],
+    fallback: photo(v, undefined, true),
+    open: (url) => openPhotos(v, room, url),
+  });
+  if (full) {
+    gallery.tabIndex = -1;
+    gallery.focus({ preventScroll: true });
+  }
+}
+function openPhotos(v, room, url) {
+  modal("Gallery", "");
+  renderGallery(sheet, v, room, url);
+}
+function galleryBadge(v) {
+  const count = galleryItems.get(v.id).length;
+  if (count < 2) return "";
+  return action(
+    "photo:" + v.id,
+    String(count),
+    "photos",
+    "gallery-badge",
+    'aria-label="' + t("Gallery") + " · " + count + " · " + html(name(v)) + '"',
+  );
+}
+function costBlock(first) {
+  if (!first)
+    return (
+      '<div class="amount"><b>' +
+      t("Quote needed") +
+      "</b><small>" +
+      t("Check dates") +
+      "</small></div>"
+    );
+  const { rate, cost, fit } = first;
+  return (
+    '<div class="amount"><small>' +
+    t(meals[rate.meal]) +
+    " · " +
+    ratePeriod(rate) +
+    "</small><b>" +
+    presentRate(rate, cost) +
+    '</b><small class="' +
+    (fit === false || (settings.budget && cost?.low > settings.budget)
+      ? "warning"
+      : "") +
+    '">' +
+    (!settings.guests
+      ? service(rate)
+      : fit === false
+        ? t(cost?.minimum ? "Check minimum" : "Check capacity")
+        : settings.budget && cost?.low > settings.budget
+          ? t("Over budget")
+          : rate.service == null
+            ? t("Service unknown")
+            : cost
+              ? t("Before extras")
+              : t("Table size unknown")) +
+    "</small></div>"
+  );
+}
+function roomSummary(v) {
+  const seats = v.rooms.map((r) => r.max).filter(Boolean);
+  const tables = v.rooms.map((r) => r.tables).filter(Boolean);
+  const values = seats.length ? seats : tables;
+  const lo = Math.min(...values),
+    hi = Math.max(...values);
+  return (
+    v.rooms.length +
+    " " +
+    t("rooms") +
+    (values.length
+      ? " · " +
+        (lo === hi ? hi : lo + "–" + hi) +
+        " " +
+        t(seats.length ? "seats" : "tables")
+      : "")
+  );
+}
+function card({ v, first }, compact) {
+  const room = pickRoom(v, first);
+  const href = `#venue/${v.id}`;
+  const venueOption = { id: v.id };
+  if (first) venueOption.rate = v.rates.indexOf(first.rate);
+  if (room && (first?.rate.room || v.rooms.length === 1))
+    venueOption.room = v.rooms.indexOf(room);
+  return (
+    '<article class="venue-card ' +
+    (compact ? "compact" : "") +
+    '"><div class="media"><a href="' +
+    href +
+    '" aria-label="' +
+    t("Open venue") +
+    " · " +
+    html(name(v)) +
+    '">' +
+    photo(v) +
+    '</a><span class="chip">' +
+    t(types[v.type]) +
+    "</span>" +
+    bookmark(v) +
+    galleryBadge(v) +
+    "</div>" +
+    '<div class="identity"><div class="eyeline">' +
+    icon("pin") +
+    locationLine(v) +
+    '</div><h3><a href="' +
+    href +
+    '">' +
+    names(v) +
+    '</a></h3><div class="room-line">' +
+    (!settings.guests && !first?.rate.room && v.rooms.length > 1
+      ? roomSummary(v)
+      : room
+        ? `${t(room.name)} · ${capacity(room)}`
+        : t("Check seating plan")) +
+    "</div></div>" +
+    costBlock(first) +
+    '<div class="actions">' +
+    compareButton(venueOption) +
+    '<a class="round" href="' +
+    href +
+    '" aria-label="' +
+    t("Open venue") +
+    '">' +
+    icon("next") +
+    "</a></div></article>"
+  );
+}
+function results() {
+  const page = route()[0] || "browse",
+    list = page === "list",
+    isMap = page === "map";
+  const matches = getMatches(page === "saved");
+  const total = matches.length;
+  const target = $("#results");
+  const toggle = (view, label, symbol) =>
+    '<a href="#' +
+    view +
+    '" aria-label="' +
+    t(label) +
+    '" title="' +
+    t(label) +
+    '" class="icon-btn ' +
+    (view === page ? "current" : "") +
+    '">' +
+    icon(symbol) +
+    "</a>";
+  target.innerHTML =
+    '<div class="summary"><h2>' +
+    total +
+    " " +
+    t("venues") +
+    '</h2><div class="arrange">' +
+    selector(
+      "sort",
+      "Sort",
+      settings.guests
+        ? order
+        : Object.fromEntries(
+            Object.entries(order).filter(([k]) => !["low", "high"].includes(k)),
+          ),
+    ) +
+    (page === "saved"
+      ? action("compare-saved", "Compare saved", "compare", "outline")
+      : '<div class="modes">' +
+        toggle("browse", "Gallery", "grid") +
+        toggle("list", "Table", "rows") +
+        toggle("map", "Map", "map") +
+        "</div>") +
+    "</div></div>";
+  disposeMap?.();
+  disposeMap = undefined;
+  if (!total) {
+    target.insertAdjacentHTML(
+      "beforeend",
+      page === "saved" && !saved.size
+        ? empty(
+            "No saved venues yet",
+            "Tap the bookmark on a venue to keep it here.",
+          )
+        : empty(
+            "No venues match",
+            settings.hasYear || settings.affordable
+              ? "No rates found for this year. Remove the year filter to see reference menus."
+              : "Try a wider area or remove a filter.",
+          ),
+    );
+    return;
+  }
+  if (isMap) {
+    mapView(
+      target,
+      matches.map((r) => r.v),
+    );
+    return;
+  }
+  target.insertAdjacentHTML(
+    "beforeend",
+    '<small class="rate-notice">' +
+      t(
+        settings.guests
+          ? "Rates may come from earlier years. Check each menu’s dates."
+          : "Enter a guest count to estimate the total.",
+      ) +
+      '</small><div class="' +
+      (list ? "compact-list" : "card-grid") +
+      '">' +
+      matches
+        .slice(0, limit)
+        .map((row) => card(row, list))
+        .join("") +
+      "</div>" +
+      (total > limit
+        ? action("more", "Show more", "plus", "outline more")
+        : ""),
+  );
+}
+function listings(page) {
+  const first = page === "browse" || page === "list";
+  root.innerHTML =
+    (first
+      ? '<div class="banner"><div><p>HONG KONG &nbsp; / &nbsp; 香港</p><h1>' +
+        t("Wedding venues") +
+        "</h1><span>" +
+        catalogue.length +
+        " " +
+        t("venues") +
+        " · " +
+        districts.length +
+        " " +
+        t("Districts") +
+        '</span></div><div class="scene"></div></div>'
+      : '<div class="subhead"><h1>' +
+        t(page === "map" ? "Map" : "Saved") +
+        "</h1><span>" +
+        t(
+          page === "saved"
+            ? eventId
+              ? "Shared with this event"
+              : "Saved on this device"
+            : "Locations are approximate. Check the venue address before travelling.",
+        ) +
+        "</span></div>") +
+    controls() +
+    (eventId
+      ? '<small class="share-notice">' +
+        icon("heart") +
+        t("Bookmark changes are shared with this event.") +
+        "</small>"
+      : "") +
+    '<section id="results"></section>' +
+    foot();
+  if (first) $(".scene").append($("#drawing").content.cloneNode(true));
+  results();
+}
+function foot() {
+  return (
+    "<footer>" +
+    action("about", "About the prices", "info", "plain") +
+    "<span>" +
+    t("Last reviewed") +
+    " · 2026-12-12</span></footer>"
+  );
+}
+
+function mapShell() {
+  const control = (dir, symbol, label) =>
+    '<button class="icon-btn" data-zoom="' +
+    dir +
+    '" aria-label="' +
+    t(label) +
+    '" title="' +
+    t(label) +
+    '">' +
+    icon(symbol) +
+    "</button>";
+  return (
+    '<div class="map-wrap"><div class="viewport" role="group" aria-label="' +
+    t("Map") +
+    '" tabindex="0"><div class="regions"></div><div class="pins"></div></div><div class="map-tools">' +
+    control("in", "plus", "Zoom in") +
+    control("out", "minus", "Zoom out") +
+    control("fit", "target", "Fit all") +
+    '</div><div class="map-stats"><output></output><span class="count"></span></div><div class="members" hidden></div></div>'
+  );
+}
+function startMap(venues, opts = {}) {
+  disposeMap = mountMap($(".map-wrap"), venues, {
+    t: translate,
+    name,
+    open: (v) => {
+      location.hash = `venue/${v.id}`;
+    },
+    ...opts,
+  });
+}
+function mapView(target, venues) {
+  chartPage = Math.min(chartPage, Math.floor((venues.length - 1) / 8));
+  const offset = numbered ? chartPage * 8 : 0;
+  const page = numbered ? venues.slice(offset, offset + 8) : venues;
+  const choice = (mode, label, active) =>
+    action(
+      mode,
+      label,
+      null,
+      active ? "current" : "",
+      `aria-pressed="${active}"`,
+    );
+  const nav =
+    action(
+      "prev",
+      "",
+      "back",
+      "icon-btn",
+      `aria-label="${t("Previous")}" ${!offset ? "disabled" : ""}`,
+    ) +
+    "<span>" +
+    (offset + 1) +
+    " – " +
+    (offset + page.length) +
+    " / " +
+    venues.length +
+    "</span>" +
+    action(
+      "next",
+      "",
+      "next",
+      "icon-btn",
+      'aria-label="' +
+        t("Next") +
+        '" ' +
+        (offset + 8 >= venues.length ? "disabled" : ""),
+    );
+  target.insertAdjacentHTML(
+    "beforeend",
+    '<section class="atlas"><div class="map-top"><div class="modes">' +
+      choice("explore", "Explore", !numbered) +
+      choice("number", "Numbered", numbered) +
+      "</div>" +
+      (numbered ? `<div class="pager">${nav}</div>` : "") +
+      "</div><p>" +
+      t(
+        numbered
+          ? "Each number matches the list. Choose a pin to open a venue."
+          : "Drag to pan. Pinch or scroll to zoom. Choose a count to see the venues.",
+      ) +
+      "</p>" +
+      mapShell() +
+      "<h3>" +
+      t(numbered ? "Venues on this page" : "Venue list") +
+      '</h3><div class="map-list">' +
+      page
+        .map(
+          (v, i) =>
+            '<a href="#venue/' +
+            v.id +
+            '"><b>' +
+            (numbered ? i + 1 + offset : icon("pin")) +
+            "</b><span>" +
+            names(v) +
+            "</span><small>" +
+            t(v.area) +
+            "</small></a>",
+        )
+        .join("") +
+      "</div></section>",
+  );
+  startMap(page, {
+    numbered,
+    offset,
+    initial: overviewCamera,
+    onMove: (camera) => (overviewCamera = camera),
+  });
+}
+function modal(title, body) {
+  sheet.innerHTML =
+    '<div class="dialog-head"><h2 id="sheet-title">' +
+    t(title) +
+    "</h2>" +
+    action("close", "", "cross", "icon-btn", `aria-label="${t("Close")}"`) +
+    "</div>" +
+    body;
+  sheet.setAttribute("aria-labelledby", "sheet-title");
+  sheet.showModal();
+}
+function filterPanel() {
+  const checks = Object.entries(extraFilters)
+    .map(
+      ([key, label]) =>
+        '<label class="check"><input type="checkbox" name="' +
+        key +
+        '" ' +
+        (settings[key] ? "checked" : "") +
+        (applies(key) ? "" : " disabled") +
+        ">" +
+        t(label) +
+        "</label>",
+    )
+    .join("");
+  modal(
+    "More filters",
+    '<form id="filter-form">' +
+      selector("style", "Dining style", {
+        "": "All styles",
+        chinese: "Chinese",
+        western: "Western",
+        buffet: "Buffet",
+      }) +
+      selector("walk", "Maximum walk from MTR", {
+        "": "Any distance",
+        5: `5 ${translate("Minutes")}`,
+        10: `10 ${translate("Minutes")}`,
+        15: `15 ${translate("Minutes")}`,
+      }) +
+      "<small>" +
+      t("Walk times are available for a few venues only.") +
+      '</small><div class="checks">' +
+      checks +
+      "</div><small>" +
+      t(
+        "Enter guests and a budget for cost filters. Add a year to check dated menus.",
+      ) +
+      '</small><div class="dialog-end">' +
+      action("clear", "Clear", null, "outline") +
+      '<button class="primary">' +
+      t("Apply") +
+      icon("check") +
+      "</button></div></form>",
+  );
+}
+function about() {
+  modal(
+    "About this guide",
+    "<p>" +
+      t(
+        "Snapshots of published information. Rates, room layouts and benefits can change. A listing is a lead, not a booking.",
+      ) +
+      "</p><p>" +
+      t(
+        "Fit is based on published capacities, menu dates, the budget and MTR access.",
+      ) +
+      "</p><h3>" +
+      t("About the prices") +
+      "</h3><p>" +
+      t(
+        "Rates are in HKD. Table counts round up. Estimates include stated service and selected drinks, with any stated minimum spend as a floor. Unpriced extras, room hire and ceremony fees may apply. Confirm availability and the final total directly.",
+      ) +
+      "</p><p>" +
+      t("Earlier menus are reference prices. No rate guarantees a date.") +
+      "</p><h3>" +
+      t("Saved") +
+      "</h3><p>" +
+      t(
+        eventId
+          ? "Bookmark changes are shared with this event."
+          : "Saved on this device",
+      ) +
+      "</p><small>" +
+      t("Venue names and menu titles may appear in the original language.") +
+      " " +
+      t("Some photos require a connection. Open the source for more views.") +
+      "</small>",
+  );
+}
+const fields = () => '<div class="assumptions">' + criteria() + "</div>";
+const service = (r) =>
+  r.service == null
+    ? t("Service unknown")
+    : r.service
+      ? `+ ${r.service}% ${t("service")}`
+      : t("Service included");
+const minimum = (r) =>
+  [
+    r.minTables ? `${r.minTables} ${t("tables")}` : "",
+    r.minGuests ? `${r.minGuests} ${t("Guests")}` : "",
+    r.minSpend ? `${cash(r.minSpend)} ${t("Minimum spend")}` : "",
+    r.maxGuests ? `${t("Up to")} ${r.maxGuests} ${t("Guests")}` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+const basis = (r) =>
+  r.seats && r.unit === "table"
+    ? `${t("per table of")} ${r.seats}`
+    : t(units[r.unit]);
+const tiers = (r, tier) =>
+  (r.from ? `${t("From")} ` : "") +
+  (tier === undefined ? r.prices.map(cash).join(" / ") : cash(r.prices[tier])) +
+  " " +
+  basis(r);
+function budgetLine(rate, cost, room) {
+  if (!settings.guests) return "";
+  if (!cost) return t("Table size unknown");
+  const fit = roomFit(room, settings.guests, rate, cost);
+  const warnings = [];
+  if (cost.minimum)
+    warnings.push(
+      t(
+        "Below the published minimum. The estimate uses the minimum billed quantity.",
+      ),
+    );
+  if (cost.exceeds) warnings.push(t("Exceeds package limit"));
+  if (!cost.exceeds && !cost.minimum && fit === false)
+    warnings.push(t("This room is too small for the selected group."));
+  if (fit === undefined) warnings.push(t("Check seating plan"));
+  if (settings.budget && cost.high > settings.budget)
+    warnings.push(`${t("Over budget")} · ${cash(cost.high - settings.budget)}`);
+  return warnings.join(" · ");
+}
+let tierChoices = {},
+  detailMeal = "all";
+function choosePrice(key, label, values, selection) {
+  return (
+    '<label class="field"><span>' +
+    t(label) +
+    '</span><select data-choice="' +
+    key +
+    '"><option value="">' +
+    t(key === "tier" ? "All tiers" : "No extra drinks") +
+    "</option>" +
+    values
+      .map(
+        (price, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (i === selection ? "selected" : "") +
+          ">" +
+          cash(price) +
+          "</option>",
+      )
+      .join("") +
+    "</select></label>"
+  );
+}
+function rateCard(v, r) {
+  const idx = v.rates.indexOf(r);
+  const room = r.room
+    ? v.rooms.find((x) => x.name === r.room)
+    : v.rooms[roomIndex];
+  const choice = {
+    id: v.id,
+    rate: idx,
+    ...(room ? { room: v.rooms.indexOf(room) } : {}),
+    ...tierChoices[idx],
+  };
+  const cost = price(r, settings.guests, choice);
+  const count =
+    r.unit === "table" && cost ? `${cost.count} ${t("tables")} · ` : "";
+  const showPrice = r.prices.length > 1 || r.drinks;
+  const note = budgetLine(r, cost, room);
+  return (
+    '<article class="rate" data-rate="' +
+    idx +
+    '"><div class="terms"><span class="tag">' +
+    t(meals[r.meal]) +
+    "</span><span>" +
+    ratePeriod(r) +
+    "</span><h3>" +
+    t(r.name) +
+    "</h3>" +
+    (r.room
+      ? `<p>${t(r.room)}</p>`
+      : room
+        ? "<p>" +
+          t("Venue-wide menu. Confirm it applies to this room.") +
+          "</p>"
+        : "") +
+    '<p class="menu-price">' +
+    tiers(r) +
+    " · " +
+    service(r) +
+    "</p>" +
+    (minimum(r) ? `<p>${t("Minimum booking")} · ${minimum(r)}</p>` : "") +
+    (r.includes ? `<p>${t(r.includes)}</p>` : "") +
+    (r.until
+      ? `<small>${t("Rates valid until")} ${html(r.until)}</small>`
+      : "") +
+    link(v.sources[r.source], t("See menu")) +
+    "</div>" +
+    '<div class="quote">' +
+    (showPrice
+      ? '<div class="choices">' +
+        (r.prices.length > 1
+          ? choosePrice("tier", "Tier", r.prices, choice.tier)
+          : "") +
+        (r.drinks
+          ? choosePrice("drink", "Drinks", r.drinks, choice.drink)
+          : "") +
+        "</div>"
+      : "") +
+    "<small>" +
+    count +
+    t(cost ? "Menu estimate" : "Menu price") +
+    "</small><strong>" +
+    presentRate(r, cost, choice) +
+    "</strong>" +
+    (note ? `<small class="warning">${note}</small>` : "") +
+    compareButton(choice) +
+    "</div></article>"
+  );
+}
+function packages(v) {
+  const room = v.rooms[roomIndex];
+  const matches = (v.rates ?? []).filter(
+    (r) =>
+      (!room || !r.room || room.name === r.room) &&
+      (detailMeal === "all" || sessionRates(v, detailMeal).includes(r)),
+  );
+  const content = matches.length
+    ? matches.map((r) => rateCard(v, r)).join("")
+    : "<p>" +
+      t(
+        "No published rate for this selection. Ask about private use and minimum spend.",
+      ) +
+      "</p>" +
+      compareButton({ id: v.id, ...(room ? { room: roomIndex } : {}) });
+  return (
+    '<div class="section-title"><h2>' +
+    t("Menu & pricing") +
+    '</h2><select id="session" aria-label="' +
+    t("Meal") +
+    '">' +
+    options(
+      {
+        all: "All sessions",
+        lunch: "Lunch",
+        dinner: "Dinner",
+        ceremony: "Ceremony",
+      },
+      detailMeal,
+    ) +
+    "</select></div>" +
+    fields() +
+    "<p>" +
+    t(
+      settings.guests
+        ? "The estimate uses your guest count. Service applies where stated."
+        : "Enter a guest count to estimate the total.",
+    ) +
+    " " +
+    t("Drinks and other extras may cost more.") +
+    '</p><div class="rates">' +
+    content +
+    "</div>"
+  );
+}
+function offers(v) {
+  return v.offers?.length
+    ? "<ul>" + v.offers.map((text) => `<li>${t(text)}</li>`).join("") + "</ul>"
+    : t("No public offer verified. Ask about early booking or weekday rates.");
+}
+function details(v) {
+  if (lastVenue !== v.id) {
+    roomIndex = -1;
+    tierChoices = {};
+    lastVenue = v.id;
+    detailMeal = "all";
+  }
+  const room = v.rooms[roomIndex];
+  const photoLink = room?.photoSource || v.photoSource || v.sources[0];
+  const rooms = v.rooms
+    .map(
+      (r, i) =>
+        '<button class="room" aria-pressed="' +
+        (roomIndex === i) +
+        '" data-click="room:' +
+        i +
+        '"><strong>' +
+        t(r.name) +
+        "</strong><span>" +
+        capacity(r) +
+        "</span>" +
+        (r.notes ? `<small>${t(r.notes)}</small>` : "") +
+        (r.max < settings.guests
+          ? `<small class="warning">${t("Below guest count")}</small>`
+          : "") +
+        "</button>",
+    )
+    .join("");
+  root.innerHTML =
+    '<div class="toolbar"><a href="#' +
+    lastList +
+    '">' +
+    icon("back") +
+    t(lastList === "map" ? "Back to map" : "Back to results") +
+    "</a>" +
+    bookmark(v) +
+    "</div>" +
+    '<section class="overview"><div class="showcase"></div>' +
+    '<div class="intro"><span class="tag">' +
+    t(types[v.type]) +
+    "</span><h1>" +
+    names(v) +
+    '</h1><div class="eyeline">' +
+    icon("pin") +
+    locationLine(v) +
+    "</div>" +
+    (v.notes ? `<p>${t(v.notes)}</p>` : "") +
+    '<div class="shortcuts">' +
+    action("jump:packages", "See packages", "rows", "primary") +
+    action("jump:location", "Show on map", "map", "outline") +
+    "</div></div></section>" +
+    '<section class="block" id="rooms"><div class="section-title"><h2>' +
+    t("Room options") +
+    " <small>" +
+    v.rooms.length +
+    "</small></h2>" +
+    action(
+      "room:-1",
+      "All rooms",
+      null,
+      "outline",
+      `aria-pressed="${roomIndex === -1}"`,
+    ) +
+    '</div><div class="rooms">' +
+    rooms +
+    "</div></section>" +
+    '<section class="block" id="packages">' +
+    packages(v) +
+    "</section>" +
+    '<section class="block offers"><h2>' +
+    t("Discounts & offers") +
+    "</h2>" +
+    offers(v) +
+    "<p>" +
+    t(
+      "Check event dates and booking deadlines. Offers are excluded from the estimate.",
+    ) +
+    "</p>" +
+    link(v.sources[0], t("Venue details")) +
+    (v.offers?.length
+      ? v.sources
+          .slice(1)
+          .filter((s) => /offer|promo|benefit|privilege/i.test(s))
+          .map((url) =>
+            link(
+              url,
+              t("More offers and conditions") +
+                " · " +
+                html(new URL(url).hostname),
+            ),
+          )
+          .join("")
+      : "") +
+    "</section>" +
+    '<section class="block solo" id="location"><div class="section-title"><h2>' +
+    t("Access & location") +
+    '</h2><a href="#map">' +
+    icon("map") +
+    t("All locations") +
+    "</a></div><p>" +
+    t(v.district) +
+    " · " +
+    locationLine(v) +
+    "</p>" +
+    mapShell() +
+    "<small>" +
+    t("Locations are approximate. Check the venue address before travelling.") +
+    "</small></section>" +
+    '<section class="block sources"><h2>' +
+    t("Sources & galleries") +
+    "</h2><p>" +
+    t(
+      "Official terms and venue pages take priority over directory estimates. Check the room, date, service charge and drinks before booking.",
+    ) +
+    " " +
+    t("Floor plans and photos may show optional decorations.") +
+    "</p>" +
+    [
+      ...new Set([
+        ...v.sources,
+        photoLink,
+        ...photosFor(v).map((item) => item.source),
+      ]),
+    ]
+      .map((url, i) => {
+        const labels = [
+          ...new Set(
+            (v.rates ?? [])
+              .filter((r) => v.sources[r.source] === url)
+              .map((r) => t(meals[r.meal])),
+          ),
+        ].join(" / ");
+        return link(
+          url,
+          i +
+            1 +
+            " &nbsp; " +
+            (labels ||
+              t(url === v.photoSource ? "Photo source" : "More details")) +
+            " · " +
+            html(new URL(url).hostname.replace(/^www\./, "")) +
+            (/\.pdf/i.test(url) ? " · PDF" : ""),
+        );
+      })
+      .join("") +
+    "</section>" +
+    foot();
+  renderGallery($(".showcase"), v, room);
+  startMap([v]);
+}
+
+function validChoice(c) {
+  const v = places.get(c?.id);
+  if (!v) return false;
+  const r = v.rates?.[c.rate];
+  for (const [key, items] of Object.entries({
+    rate: v.rates,
+    room: v.rooms,
+    tier: r?.prices,
+    drink: r?.drinks,
+  })) {
+    if (
+      c[key] !== undefined &&
+      (!Number.isInteger(c[key]) || c[key] < 0 || items?.[c[key]] == null)
+    )
+      return false;
+  }
+  return !r?.room || c.room === undefined || v.rooms[c.room].name === r.room;
+}
+function restoreCompare(value) {
+  return Array.isArray(value) ? value.filter(validChoice).slice(0, 4) : [];
+}
+function changeCompare(values) {
+  compared = restoreCompare(values);
+  writePreference("compare", compared);
+  if (route()[0] === "compare" && route()[1])
+    history.replaceState(null, "", "#compare");
+  header();
+  for (const b of document.querySelectorAll("[data-pick]"))
+    b.outerHTML = compareButton(JSON.parse(b.dataset.pick));
+  if (route()[0] === "compare") compareView();
+}
+function toggleCompare(pick) {
+  const items = compared.filter((item) => !sameOption(item, pick));
+  if (items.length === compared.length) {
+    if (items.length === 4) {
+      toast("Choose up to four options.");
+      return;
+    }
+    items.push(pick);
+  }
+  changeCompare(items);
+}
+function compareView() {
+  root.innerHTML =
+    '<div class="subhead"><h1>' +
+    t("Compare options") +
+    '</h1><a href="#browse">' +
+    icon("plus") +
+    t("Add another option") +
+    "</a></div>";
+  if (!compared.length) {
+    root.innerHTML += empty(
+      "No options selected",
+      "Pick up to four options from the listings or a room page.",
+    );
+    return;
+  }
+  const entries = compared.map((opt, i) => {
+    const v = places.get(opt.id);
+    const r = v.rates?.[opt.rate];
+    const cost = r ? price(r, settings.guests, opt) : null;
+    const room =
+      v.rooms[opt.room] ??
+      (r?.room ? v.rooms.find((h) => h.name === r.room) : undefined);
+    return { v, r, room, cost, opt, i };
+  });
+  const cols = entries
+    .map(
+      ({ v, i, room }) =>
+        '<th scope="col"><a href="#venue/' +
+        v.id +
+        '">' +
+        photo(v, room) +
+        names(v) +
+        "</a>" +
+        action(`remove:${i}`, "Remove", "cross", "plain") +
+        "</th>",
+    )
+    .join("");
+  const row = (title, get, always = false) => {
+    const values = entries.map(get);
+    if (!always && difference && new Set(values).size === 1) return "";
+    return (
+      '<tr><th scope="row">' +
+      t(title) +
+      "</th>" +
+      values.map((value) => `<td>${value || "—"}</td>`).join("") +
+      "</tr>"
+    );
+  };
+  const pricing = (label, fn, always) =>
+    row(label, (e) => (e.r ? fn(e) : t("Quote needed")), always);
+  root.insertAdjacentHTML(
+    "beforeend",
+    '<div class="compare-tools">' +
+      fields() +
+      '<label class="check"><input id="diff" type="checkbox" ' +
+      (difference ? "checked" : "") +
+      ">" +
+      t("Show differences") +
+      "</label>" +
+      action("copy", "Copy link", "share", "outline") +
+      action("print", "Print", null, "outline") +
+      "</div><p>" +
+      t("Earlier menus are reference prices. No rate guarantees a date.") +
+      '</p><div class="comparison"><table><thead><tr><th scope="col">' +
+      t("Venues") +
+      "</th>" +
+      cols +
+      "</tr></thead><tbody>" +
+      pricing(
+        settings.guests ? "Estimate" : "Published price",
+        ({ r, cost, opt }) =>
+          "<strong>" +
+          presentRate(r, cost, opt) +
+          "</strong><small>" +
+          ratePeriod(r) +
+          "</small>",
+        true,
+      ) +
+      row("Location", ({ v }) => locationLine(v)) +
+      row("Selected room", ({ room }) =>
+        room ? t(room.name) : t("Any room"),
+      ) +
+      row("Seated capacity", ({ room }) => capacity(room)) +
+      pricing("Meal", ({ r }) => `${t(meals[r.meal])} · ${t(r.name)}`) +
+      pricing("Menu price", ({ r, opt }) => tiers(r, opt.tier)) +
+      pricing("Drinks", ({ r, opt }) =>
+        opt.drink !== undefined
+          ? `${cash(r.drinks[opt.drink])} ${basis(r)}`
+          : "",
+      ) +
+      pricing(
+        "Known charges",
+        ({ r, cost }) =>
+          (cost && r.unit === "table"
+            ? `${cost.count} ${t("tables")} · `
+            : "") + service(r),
+      ) +
+      pricing("Minimum booking", ({ r }) => minimum(r)) +
+      pricing(
+        "Check package",
+        ({ r, cost, room }) =>
+          `<span class="warning">${budgetLine(r, cost, room)}</span>`,
+      ) +
+      pricing("Service & inclusions", ({ r }) =>
+        r.includes ? t(r.includes) : "",
+      ) +
+      row("Discounts & offers", ({ v }) => offers(v)) +
+      row("More details", ({ v }) => (v.notes ? t(v.notes) : "")) +
+      row(
+        "Sources & galleries",
+        ({ v, r }) =>
+          link(v.sources[r?.source ?? 0], t(r ? "See menu" : "Venue website")),
+        true,
+      ) +
+      "</tbody></table></div>" +
+      foot(),
+  );
+}
+async function shareComparison() {
+  const hash =
+    "#compare/" +
+    encodeURIComponent(
+      JSON.stringify({
+        items: compared.map(({ id, room, rate, tier, drink }) => ({
+          id,
+          room,
+          rate,
+          tier,
+          drink,
+        })),
+      }),
+    );
+  const url = location.href.split("#")[0] + hash;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Link copied");
+  } catch {
+    modal(
+      "Comparison link",
+      '<input value="' +
+        html(url) +
+        '" readonly aria-label="' +
+        t("Comparison link") +
+        '">',
+    );
+    sheet.querySelector("input").select();
+  }
+}
+function setLocale() {
+  document.documentElement.lang = locale;
+  document.title = `席間 · ${translate("Hong Kong wedding venues")}`;
+}
+function paint() {
+  const [page, id] = route();
+  disposeMap?.();
+  disposeMap = undefined;
+  setLocale();
+  header();
+  if (page === "venue" && places.has(id)) details(places.get(id));
+  else if (page === "compare") compareView();
+  else {
+    lastList = ["list", "map", "saved"].includes(page) ? page : "browse";
+    listings(lastList);
+    if (lastList === "saved" && bookmarkError)
+      $("#results").innerHTML =
+        '<p class="warning">' +
+        t("Bookmarks unavailable. Check access or try again.") +
+        "</p>";
+  }
+}
+function updateFilters() {
+  limit = 24;
+  chartPage = 0;
+  overviewCamera = undefined;
+  paint();
+}
+function reset() {
+  Object.assign(settings, defaults);
+  if (!["list", "browse", "map", ""].includes(route()[0]))
+    location.hash = "browse";
+  updateFilters();
+}
+function navigate() {
+  if (sheet.open) sheet.close();
+  const [page, id] = route();
+  if (page === "venue") scrolled = window.scrollY;
+  if (page === "compare" && id) {
+    try {
+      const input = JSON.parse(decodeURIComponent(id));
+      const items = restoreCompare(input.items);
+      if (items.length) {
+        compared = items;
+      }
+    } catch {
+      toast("Check package");
+    }
+  }
+  const back = page === lastList || (!page && lastList === "browse");
+  paint();
+  root.focus({ preventScroll: true });
+  window.scrollTo(0, back ? scrolled : 0);
+  if (page !== "venue") scrolled = 0;
+}
+function updateBookmarks() {
+  header();
+  if (route()[0] === "saved") {
+    paint();
+    return;
+  }
+  for (const button of document.querySelectorAll(".bookmark")) {
+    const v = places.get(button.dataset.click.split(":")[1]);
+    button.outerHTML = bookmark(v);
+  }
+}
+let reads = 0;
+async function sync() {
+  if (saving) return;
+  const seq = ++reads;
+  try {
+    const ids = await loadSaved();
+    if (seq !== reads) return;
+    saved = ids;
+    bookmarkError = false;
+  } catch {
+    if (seq !== reads) return;
+    bookmarkError = true;
+    toast("Bookmarks unavailable. Check access or try again.");
+  }
+  updateBookmarks();
+}
+async function toggleSave(id) {
+  if (saving) return;
+  reads++;
+  saving = true;
+  const add = !saved.has(id);
+  for (const button of document.querySelectorAll(".bookmark"))
+    button.disabled = true;
+  try {
+    saved = await saveVenue(id, add);
+    bookmarkError = false;
+    toast(
+      eventId
+        ? "Shared with this event"
+        : add
+          ? "Saved on this device"
+          : "Bookmark removed",
+    );
+  } catch (e) {
+    toast(
+      e.message === "forbidden"
+        ? "No edit access or event unavailable."
+        : "Save failed. Please try again.",
+    );
+  } finally {
+    saving = false;
+    updateBookmarks();
+  }
+}
+function compareSaved() {
+  const rows = getMatches(true);
+  if (rows.length > 4) {
+    toast("Select up to four saved venues to compare.");
+    return;
+  }
+  changeCompare(
+    rows.map(({ v, first }) => ({
+      id: v.id,
+      ...(first ? { rate: v.rates.indexOf(first.rate) } : {}),
+    })),
+  );
+  location.hash = "compare";
+}
+function currentVenue() {
+  return places.get(route()[1]);
+}
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-click]");
+  if (!button) return;
+  const [method, id] = button.dataset.click.split(":");
+  switch (method) {
+    case "close":
+      sheet.close();
+      break;
+    case "about":
+      about();
+      break;
+    case "filters":
+      filterPanel();
+      break;
+    case "reset":
+      reset();
+      break;
+    case "clear": {
+      for (const box of sheet.querySelectorAll("input")) box.checked = false;
+      for (const input of sheet.querySelectorAll("select")) input.value = "";
+      break;
+    }
+    case "save":
+      toggleSave(id);
+      break;
+    case "more":
+      limit += 24;
+      results();
+      break;
+    case "compare":
+      toggleCompare(JSON.parse(button.dataset.pick));
+      break;
+    case "compare-saved":
+      compareSaved();
+      break;
+    case "remove":
+      changeCompare(compared.filter((_, i) => i !== Number(id)));
+      break;
+    case "copy":
+      shareComparison();
+      break;
+    case "print":
+      window.print();
+      break;
+    case "number":
+    case "explore":
+    case "next":
+    case "prev": {
+      if (method === "number" || method === "explore") {
+        numbered = method === "number";
+        chartPage = 0;
+      } else chartPage += method === "next" ? 1 : -1;
+      overviewCamera = undefined;
+      results();
+      break;
+    }
+    case "room": {
+      roomIndex = Number(id);
+      paint();
+      const focus = document.querySelector(".room[aria-pressed=true]");
+      focus?.focus({ preventScroll: true });
+      break;
+    }
+    case "jump":
+      document.getElementById(id).scrollIntoView();
+      break;
+    case "photo":
+      openPhotos(places.get(id));
+      break;
+  }
+});
+sheet.addEventListener("submit", (e) => {
+  e.preventDefault();
+  for (const el of sheet.querySelectorAll("select"))
+    settings[el.dataset.field] = el.value;
+  for (const el of sheet.querySelectorAll("input"))
+    settings[el.name] = el.checked;
+  sheet.close();
+  updateFilters();
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "search") return;
+  settings.query = e.target.value;
+  overviewCamera = undefined;
+  limit = 24;
+  chartPage = 0;
+  results();
+});
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (sheet.contains(el)) return;
+  if (el.id === "language") {
+    locale = el.value;
+    writePreference("language", locale);
+    paint();
+    return;
+  }
+  if (el.id === "diff") {
+    difference = el.checked;
+    compareView();
+    return;
+  }
+  if (el.id === "session") {
+    detailMeal = el.value;
+    $("#packages").innerHTML = packages(currentVenue());
+    return;
+  }
+  if (el.dataset.choice) {
+    const article = el.closest("[data-rate]");
+    const index = Number(article.dataset.rate);
+    tierChoices[index] ??= {};
+    const entry = tierChoices[index];
+    if (el.value === "") delete entry[el.dataset.choice];
+    else entry[el.dataset.choice] = Number(el.value);
+    const v = currentVenue();
+    article.outerHTML = rateCard(v, v.rates[index]);
+    return;
+  }
+  const k = el.dataset.field;
+  if (!k) return;
+  const numeric = ["guests", "budget", "year"].includes(k);
+  if (numeric && !el.checkValidity()) {
+    el.value = settings[k];
+    return;
+  }
+  settings[k] = numeric && el.value ? Number(el.value) : el.value;
+  if (numeric) {
+    for (const key of Object.keys(extraFilters))
+      if (!applies(key)) settings[key] = false;
+    if (!settings.guests && ["low", "high"].includes(settings.sort))
+      settings.sort = "fit";
+    if ($("#results")) {
+      const badge = $(".control-end i");
+      const count = [...Object.keys(extraFilters), "walk", "style"].filter(
+        (k) => settings[k],
+      ).length;
+      if (badge && !count) badge.remove();
+      else if (badge) badge.textContent = String(count);
+    }
+  }
+  if ($("#results")) {
+    limit = 24;
+    overviewCamera = undefined;
+    chartPage = 0;
+    results();
+  } else paint();
+});
+document.addEventListener(
+  "error",
+  (e) => {
+    const image = e.target;
+    if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
+    // A publisher can block a cover while other sources still work.
+    const urls = galleryItems.get(image.dataset.venue);
+    const src = image.getAttribute("src");
+    const index = urls.findIndex(
+      (item) => item.url === src || photoPath(item.url) === src,
+    );
+    if (index < 0) {
+      image.remove();
+      return;
+    }
+    if (src !== urls[index].url && navigator.onLine) {
+      image.src = urls[index].url;
+      return;
+    }
+    const next = urls[index + 1];
+    if (
+      next &&
+      index < 2 &&
+      (navigator.onLine || photoPath(next.url) !== next.url)
+    )
+      image.src = photoPath(next.url);
+    else image.remove();
+  },
+  true,
+);
+document.addEventListener(
+  "load",
+  (e) => {
+    if (e.target instanceof HTMLImageElement)
+      e.target.closest(".picture")?.classList.add("loaded");
+  },
+  true,
+);
+history.scrollRestoration = "manual";
+window.addEventListener("hashchange", navigate);
+window.addEventListener("focus", sync);
+window.addEventListener("storage", sync);
+compared = restoreCompare(readPreference("compare", []));
+navigate();
+sync();

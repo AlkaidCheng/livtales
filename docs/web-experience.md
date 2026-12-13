@@ -1163,6 +1163,12 @@ Display dates and date-entry controls use the browser's local timezone. Stored
 timezone and all-day attributes are retained; specialized all-day and
 event-timezone display are a follow-up.
 
+## Hong Kong wedding venues
+
+Events with “wedding”, “weddings”, “婚” or “嫁娶” in the title have a [Hong Kong wedding venues](wedding-venues.md) entry in the event actions menu. The web guide compares room capacities, meals, published prices, package terms and offers. The schematic map works offline and can show either clustered properties or a numbered list. A venue page shows its own location. Its gallery prefers local photo copies when the private build includes them.
+
+Bookmarks are visible to everyone with event read access. Editing a bookmark requires event edit access. Guest count, budget, language and the comparison stay in the browser. Sharing a comparison link includes only the selected venues, rooms and menu options.
+
 ## First use and return
 
 Start with an Event name; dates can wait. Add a named page such as Preparation,
