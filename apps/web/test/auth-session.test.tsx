@@ -12,6 +12,7 @@ import {
   useCreateEvent,
   useEventsQuery,
   useObjectSearch,
+  useSessionQuery,
 } from "../lib/queries";
 
 const workspaceId = "019d6e7d-0000-7000-8000-000000000001";
@@ -340,24 +341,33 @@ describe("client session isolation", () => {
     expect(result.current.credential).toBeNull();
   });
 
-  it("discovers the cookie session when the presence marker is set", async () => {
+  it("uses the cookie lookup for the first session query and discards it on switch", async () => {
     const cookie = vi
       .spyOn(document, "cookie", "get")
       .mockReturnValue("chronelle_session_present=1");
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(
       Response.json({
-        principal: { type: "user", userId: "u", workspaceId },
-        user: { id: "u", displayName: "Person", email: null },
+        principal: { type: "user", userId: event.id, workspaceId },
+        user: {
+          id: event.id,
+          username: "planner",
+          displayName: "Person",
+          email: null,
+        },
         workspace: { id: workspaceId, displayName: "Personal" },
         availableWorkspaces: [],
       }),
     );
     vi.stubGlobal("fetch", fetch);
     try {
-      const { result } = renderHook(useAuthSession, { wrapper: Providers });
-      expect(result.current.isHydrated).toBe(false);
-      await waitFor(() => expect(result.current.isHydrated).toBe(true));
-      expect(result.current.credential).toEqual({
+      const { result } = renderHook(
+        () => ({ auth: useAuthSession(), session: useSessionQuery() }),
+        { wrapper: Providers },
+      );
+      expect(result.current.auth.isHydrated).toBe(false);
+      await waitFor(() => expect(result.current.session.isSuccess).toBe(true));
+      expect(result.current.session.data?.user.username).toBe("planner");
+      expect(result.current.auth.credential).toEqual({
         workspaceId,
         homeWorkspaceId: workspaceId,
       });
@@ -365,9 +375,17 @@ describe("client session isolation", () => {
         "/api/auth/session",
         expect.objectContaining({ cache: "no-store" }),
       );
-      expect(window.sessionStorage.getItem("chronelle.session")).toContain(
-        workspaceId,
-      );
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(
+        JSON.parse(
+          window.sessionStorage.getItem("chronelle.session") ?? "null",
+        ),
+      ).toEqual({ workspaceId, homeWorkspaceId: workspaceId });
+      const pending = Promise.withResolvers<Response>();
+      fetch.mockReturnValueOnce(pending.promise);
+      act(() => result.current.auth.switchWorkspace(sharedWorkspaceId));
+      expect(result.current.session.data).toBeUndefined();
+      expect(fetch).toHaveBeenCalledTimes(2);
     } finally {
       cookie.mockRestore();
       vi.unstubAllGlobals();
