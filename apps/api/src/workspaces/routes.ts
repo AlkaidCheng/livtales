@@ -10,10 +10,12 @@ import {
   workspaceMemberRoleRequestSchema,
   workspaceMemberSchema,
   workspaceUpdateRequestSchema,
+  workspaceVenueBookmarkParamsSchema,
+  workspaceVenueBookmarksResponseSchema,
 } from "@livtales/schemas";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 
-import { UnauthenticatedError } from "../errors.js";
+import { InvalidRequestError, UnauthenticatedError } from "../errors.js";
 import { parseRequest } from "../request-validation.js";
 import type {
   MembershipActor,
@@ -77,6 +79,36 @@ export function registerWorkspaceRoutes(
       );
     },
   );
+
+  app.get(
+    "/api/workspaces/current/venue-bookmarks",
+    { preHandler: app.authenticate },
+    async (request) =>
+      workspaceVenueBookmarksResponseSchema.parse(
+        await dependencies.members.venueBookmarks(actorOf(request)),
+      ),
+  );
+
+  app.route({
+    method: ["PUT", "DELETE"],
+    url: "/api/workspaces/current/venue-bookmarks/:venueId",
+    preHandler: app.authenticate,
+    async handler(request) {
+      if (request.body !== undefined) throw new InvalidRequestError();
+      const { venueId } = parseRequest(
+        workspaceVenueBookmarkParamsSchema,
+        request.params,
+      );
+      return workspaceVenueBookmarksResponseSchema.parse(
+        await dependencies.members.setVenueBookmark(
+          actorOf(request),
+          venueId,
+          request.method === "PUT",
+          request.id,
+        ),
+      );
+    },
+  });
 
   app.get(
     "/api/workspaces/current/deletion",

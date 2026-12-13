@@ -199,12 +199,15 @@ import {
   type WorkspaceMemberRemovalResponse,
   type WorkspaceMemberRoleRequest,
   type WorkspaceUpdateRequest,
+  type WorkspaceVenueBookmarksResponse,
   weChatIdentityLinkResponseSchema,
   workspaceDeletionResponseSchema,
   workspaceLeaveResponseSchema,
   workspaceMemberListResponseSchema,
   workspaceMemberRemovalResponseSchema,
   workspaceMemberSchema,
+  workspaceVenueBookmarksResponseSchema,
+  workspaceVenueIdSchema,
   type ObjectMovePreview,
   type ObjectMoveRequestPayload,
   type ObjectMoveResponse,
@@ -1480,6 +1483,32 @@ export class LivTalesApiClient {
       `/api/objects/${id}/move`,
       objectMoveResponseSchema,
       jsonRequest(input, "POST"),
+    );
+  }
+
+  getWorkspaceVenueBookmarks(): Promise<WorkspaceVenueBookmarksResponse> {
+    return this.#request(
+      "/api/workspaces/current/venue-bookmarks",
+      workspaceVenueBookmarksResponseSchema,
+    );
+  }
+
+  /** Changes one venue and returns the workspace's updated shortlist. */
+  async setWorkspaceVenueBookmark(
+    venueId: string,
+    saved: boolean,
+  ): Promise<WorkspaceVenueBookmarksResponse> {
+    if (!workspaceVenueIdSchema.safeParse(venueId).success) {
+      throw new ApiClientError(
+        400,
+        "invalid_request",
+        "The venue ID is invalid.",
+      );
+    }
+    return this.#request(
+      `/api/workspaces/current/venue-bookmarks/${venueId}`,
+      workspaceVenueBookmarksResponseSchema,
+      { method: saved ? "PUT" : "DELETE" },
     );
   }
 

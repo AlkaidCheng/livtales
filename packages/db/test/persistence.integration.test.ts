@@ -172,6 +172,7 @@ describe.sequential("persistence kernel", () => {
       "user_sessions",
       "users",
       "workspace_members",
+      "workspace_venue_bookmarks",
       "workspaces",
     ]);
 

@@ -90,7 +90,8 @@ GRANT SELECT, INSERT ON
   public.users, public.documents, public.audit_events, public.object_revisions,
   public.event_context_commands, public.object_create_commands, public.reversible_commands,
   public.command_changes, public.command_receipts, public.event_page_revisions,
-  public.person_contacts, public.person_labels, public.identity_exchanges
+  public.person_contacts, public.person_labels, public.identity_exchanges,
+  public.workspace_venue_bookmarks
 TO :"runtime_role";
 GRANT SELECT, INSERT, UPDATE ON
   public.workspaces, public.workspace_members, public.objects,
@@ -107,7 +108,7 @@ TO :"runtime_role";
 GRANT DELETE ON public.resource_grants, public.labels, public.task_labels,
   public.person_contacts, public.person_labels, public.workspace_members, public.sections,
   public.object_relations, public.user_event_views, public.user_component_choices,
-  public.user_page_choices
+  public.user_page_choices, public.workspace_venue_bookmarks
 TO :"runtime_role";
 
 -- New tables and functions require an explicit runtime privilege review.

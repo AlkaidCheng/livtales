@@ -103,6 +103,8 @@ describe("resolveBackend", () => {
         "chronelle_friend_resend",
         "chronelle_friend_invitations_claim",
         "chronelle_person_shares_list",
+        "chronelle_workspace_venue_bookmarks",
+        "chronelle_workspace_venue_bookmark_set",
         "chronelle_username_available",
         "chronelle_account_update",
         "chronelle_users_search",

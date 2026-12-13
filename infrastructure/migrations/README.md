@@ -102,3 +102,8 @@ is no longer one of the task's Event's To-dos, and, when an object changed
 since, calls the new `chronelle_command_drop_object` to take every entry of
 that object off the stack and answers `{"refusedObjectId": ...}` in place of
 a receipt. It changes no tables.
+
+Migration 0084 stores one row per space and venue in
+`workspace_venue_bookmarks`. Members can read the shortlist. Owners and
+Editors can add and remove venues. Apply it after 0083, then rerun the
+runtime role script before deploying the API.

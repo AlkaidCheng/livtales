@@ -8,6 +8,8 @@ import {
 import {
   type WorkspaceDeletionResponse,
   workspaceDeletionResponseSchema,
+  type WorkspaceVenueBookmarksResponse,
+  workspaceVenueBookmarksResponseSchema,
 } from "@livtales/schemas";
 
 import {
@@ -94,8 +96,8 @@ function failure(error: unknown): Error {
  * Workspaces and membership through the gateway: chronelle_workspace_create
  * and _update, chronelle_workspace_member_list, _add, _role, and _remove,
  * chronelle_workspace_leave (migrations 0052 and 0072), and
- * chronelle_workspace_deletion and _delete (migration 0078), with the
- * PostgreSQL store's rules and messages.
+ * chronelle_workspace_deletion and _delete (migration 0078), plus
+ * chronelle_workspace_venue_bookmarks and _venue_bookmark_set (0084).
  */
 export class CloudBaseMembershipStore implements MembershipStore {
   readonly #client: Pick<CloudBaseRdbClient, "rpc">;
@@ -149,6 +151,34 @@ export class CloudBaseMembershipStore implements MembershipStore {
         }),
         "workspace",
       ),
+    );
+  }
+
+  async venueBookmarks(
+    actor: MembershipActor,
+  ): Promise<WorkspaceVenueBookmarksResponse> {
+    return workspaceVenueBookmarksResponseSchema.parse(
+      await this.#call("chronelle_workspace_venue_bookmarks", {
+        workspace_id: actor.workspaceId,
+        user_id: actor.userId,
+      }),
+    );
+  }
+
+  async setVenueBookmark(
+    actor: MembershipActor,
+    venueId: string,
+    saved: boolean,
+    requestId: string,
+  ): Promise<WorkspaceVenueBookmarksResponse> {
+    return workspaceVenueBookmarksResponseSchema.parse(
+      await this.#call("chronelle_workspace_venue_bookmark_set", {
+        workspace_id: actor.workspaceId,
+        user_id: actor.userId,
+        request_id: requestId,
+        venue_id: venueId,
+        saved,
+      }),
     );
   }
 
