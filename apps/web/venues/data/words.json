@@ -333,6 +333,18 @@
   ],
   "8度海逸酒店": ["8度海逸酒店", "8度海逸酒店"],
   "A + C": ["A 廳及 C 廳", "A 厅及 C 厅"],
+  "A 2018 Grand Ballroom tour documented red, purple, pink and yellow table settings. Ask for the current swatches.": [
+    "2018 年大宴會廳實地報道記錄了紅、紫、粉紅及黃色餐桌佈置。請查詢最新色板。",
+    "2018 年大宴会厅实地报道记录了红、紫、粉红及黄色餐桌布置。请查询最新色板。"
+  ],
+  "A 2019 Garden Suite ceremony paired pink flowers with the white terrace. The hotel describes bespoke themes separately.": [
+    "2019 年花園套房證婚佈置以粉紅花藝配白色露台。酒店另有介紹度身訂造的主題服務。",
+    "2019 年花园套房证婚布置以粉红花艺配白色露台。酒店另有介绍度身订造的主题服务。"
+  ],
+  "A banquet photo shows patterned purple linens with white chairs and flowers. The room is unspecified.": [
+    "宴會相片展示紫色花紋桌布、白色座椅和白色花藝，未註明廳房。",
+    "宴会相片展示紫色花纹桌布、白色座椅和白色花艺，未注明厅房。"
+  ],
   "A food and beverage minimum applies. Dinner drinks packages start at HK$1,688 per table for four hours.": [
     "設最低餐飲消費。晚宴四小時酒水套餐每席 HK$1,688 起。",
     "设最低餐饮消费。晚宴四小时酒水套餐每席 HK$1,688 起。"
@@ -344,6 +356,10 @@
   "A historical walkthrough lists 66 tables. Another directory lists 51. Recheck the floor plan.": [
     "過往睇場分享列出 66 席，另一平台則列 51 席，請核實最新平面圖。",
     "过往睇场分享列出 66 席，另一平台则列 51 席，请核实最新平面图。"
+  ],
+  "A lawn ceremony shows rows of white chairs with red flowers along the aisle.": [
+    "草地證婚範例展示白色座椅及走道兩旁的紅花。",
+    "草地证婚范例展示白色座椅及走道两旁的红花。"
   ],
   "A separate Forever & Always bundle links an outdoor ceremony to a Chinese banquet. Request the combined price.": [
     "另設 Forever & Always 套餐，結合戶外證婚及中式婚宴，請查詢套餐總價。",
@@ -367,6 +383,7 @@
   "Add another option": ["加入其他方案", "加入其他方案"],
   "Add to comparison": ["加入比較", "加入比较"],
   "Additional guest": ["額外賓客", "额外宾客"],
+  "Additional post": ["更多帖文", "更多帖文"],
   "Adjacent outdoor space.": ["相連戶外空間。", "相连户外空间。"],
   "Admiralty": ["金鐘", "金钟"],
   "Admiralty Exit F via Pacific Place. Confirm booking minimum separately from the eight-table benefits.": [
@@ -390,6 +407,10 @@
     "亦可用作私人证婚场地。"
   ],
   "Amber": ["琥珀", "琥珀"],
+  "An October 2026 visit describes the wood finishes at the YOHO Mall I branch. The entrance photo shows the same finish.": [
+    "2026 年 10 月探店報道介紹形點 I 分店的木系裝潢。入口相片亦可見木飾。",
+    "2026 年 10 月探店报道介绍形点 I 分店的木系装潢。入口相片亦可见木饰。"
+  ],
   "Any": ["不限", "不限"],
   "Any distance": ["不限", "不限"],
   "Any meal": ["午宴及晚宴", "午宴及晚宴"],
@@ -515,11 +536,11 @@
     "此活動的參與者可看到收藏的變更。",
     "此活动的参与者可看到收藏的变更。"
   ],
+  "Bookmark removed": ["已取消收藏", "已取消收藏"],
   "Bookmarks are shared with members of this space.": [
     "此空間的成員可查看收藏。",
     "此空间的成员可查看收藏。"
   ],
-  "Bookmark removed": ["已取消收藏", "已取消收藏"],
   "Bookmarks unavailable. Check access or try again.": [
     "無法載入收藏，請確認權限或再試。",
     "无法载入收藏，请确认权限或再试。"
@@ -809,6 +830,10 @@
   ],
   "Cocktails · 3h": ["雞尾酒會 · 3 小時", "鸡尾酒会 · 3 小时"],
   "Colour themes": ["色系", "色系"],
+  "Colours can reflect lighting, furnishings or past setups. Confirm choices and fees with the venue.": [
+    "色系可能來自燈光、裝潢或過往佈置。請向場地確認可選色系及費用。",
+    "色系可能来自灯光、装潢或过往布置。请向场地确认可选色系及费用。"
+  ],
   "Combined Atrium I & II. Peak views, 4.2 m ceiling.": [
     "天窗廳 I 及 II 可打通，飽覽山頂景色，樓底高 4.2 米。",
     "天窗厅 I 及 II 可打通，饱览山顶景色，楼底高 4.2 米。"
@@ -931,6 +956,7 @@
     "可分成三個廳，網站列明可設 10 至 45 席。",
     "可分成三个厅，网站列明可设 10 至 45 席。"
   ],
+  "Documented décor": ["有資料佐證的佈置", "有资料佐证的布置"],
   "Double-height ceiling and 4K LED wall. Confirm the full layout.": [
     "挑高樓底，設 4K LED 牆。請確認全廳佈局。",
     "挑高楼底，设 4K LED 墙。请确认全厅布局。"
@@ -1143,6 +1169,7 @@
     "德福廣場一期 G54 號。無柱式設計，設 LED 屏幕。請核實所選佈局。",
     "德福广场一期 G54 号。无柱式设计，设 LED 屏幕。请核实所选布局。"
   ],
+  "GREEN · dining area": ["GREEN 餐廳用餐區", "GREEN 餐厅用餐区"],
   "Gallery": ["相片", "相片"],
   "Garden & terrace": ["花園及露台", "花园及露台"],
   "Garden Room": ["花園廳", "花园厅"],
@@ -1179,6 +1206,10 @@
   "Grand Ballroom III": ["大宴會廳 III", "大宴会厅 III"],
   "Grand Ballroom I–III": ["大宴會廳 I–III", "大宴会厅 I–III"],
   "Grand Hall": ["Grand Hall", "Grand Hall"],
+  "Grand Hall uses green velvet and foliage with white décor. Chapel Hall has a white interior with soft florals.": [
+    "Grand Hall 以綠色絲絨及綠葉襯托白色佈置。Chapel Hall 採用白色室內設計，配柔和花藝。",
+    "Grand Hall 以绿色丝绒及绿叶衬托白色布置。Chapel Hall 采用白色室内设计，配柔和花艺。"
+  ],
   "Grand Wedding Ceremony": ["婚禮證婚套餐", "婚礼证婚套餐"],
   "Green canopy and velvet drapes. 25 Chinese tables or 216 Western diners.": [
     "綠植天幕配絲絨布幔。中式婚宴 25 席，西式婚宴 216 位。",
@@ -1241,6 +1272,7 @@
   "Hung Hom Room 7": ["紅磡廳 7", "红磡厅 7"],
   "Illustration": ["示意圖", "示意图"],
   "In comparison": ["已加入比較", "已加入比较"],
+  "Independent source": ["其他來源", "其他来源"],
   "Indoor dining room": ["室內餐廳", "室内餐厅"],
   "Indoor round-table banquet. Rooftop terrace overlooks the harbour.": [
     "室內設圓枱，天台露台可俯瞰維港。",
@@ -1272,6 +1304,10 @@
   "Kino has a 50-seat cinema. Confirm which banquet spaces accept the Chinese lunch menus.": [
     "Kino 放映廳設 50 個座位。請確認哪些宴會廳可選用中式午宴菜單。",
     "Kino 放映厅设 50 个座位。请确认哪些宴会厅可选用中式午宴菜单。"
+  ],
+  "Kitchen Savvy has wooden dining chairs and cabinetry with a dark buffet counter.": [
+    "Kitchen Savvy 餐廳配有木製餐椅及櫃飾，襯以深色自助餐櫃檯。",
+    "Kitchen Savvy 餐厅配有木制餐椅及柜饰，衬以深色自助餐柜台。"
   ],
   "Known charges": ["已知收費", "已知收费"],
   "Kowloon": ["九龍", "九龙"],
@@ -1341,6 +1377,10 @@
   ],
   "Lunch or dinner": ["時段待確認", "时段待确认"],
   "MTR": ["港鐵", "港铁"],
+  "Maggie features lilac and pink flowers against a curved white backdrop. Michelle shows peach blooms and foliage on page 5 of the November 2026 gallery.": [
+    "Maggie 展示淡紫及粉紅花藝與弧形白色背板。2026 年 11 月圖冊另展示 Michelle 的蜜桃色花藝及綠葉。",
+    "Maggie 展示淡紫及粉红花艺与弧形白色背板。2026 年 11 月图册另展示 Michelle 的蜜桃色花艺及绿叶。"
+  ],
   "Mahjong": ["麻雀耍樂", "麻雀耍乐"],
   "Mahjong arrangements": ["麻雀枱安排", "麻雀枱安排"],
   "Main Dining Room": ["主餐廳", "主餐厅"],
@@ -1461,13 +1501,13 @@
     "所選年份暫無已確認報價。",
     "所选年份暂无已确认报价。"
   ],
-  "No edit access or space unavailable.": [
-    "沒有編輯權限或空間無法使用。",
-    "没有编辑权限或空间无法使用。"
-  ],
   "No edit access or event unavailable.": [
     "沒有編輯權限或活動暫時無法使用。",
     "没有编辑权限或活动暂时无法使用。"
+  ],
+  "No edit access or space unavailable.": [
+    "沒有編輯權限或空間無法使用。",
+    "没有编辑权限或空间无法使用。"
   ],
   "No extra drinks": ["不另加飲品", "不另加饮品"],
   "No options selected": ["尚未選擇方案", "尚未选择方案"],
@@ -1486,6 +1526,10 @@
   ],
   "No saved venues yet": ["尚未收藏場地", "尚未收藏场地"],
   "No venues match": ["沒有符合條件的場地", "没有符合条件的场地"],
+  "No wedding colours verified for this space.": [
+    "尚未核實此場地的婚宴色系。",
+    "尚未核实此场地的婚宴色系。"
+  ],
   "Noon–3 pm, tables of 10–12. Three-hour drinks $2,300 per table, wine +$600.": [
     "中午 12 時至下午 3 時，每席 10 至 12 位。三小時酒水每席 $2,300，升級餐酒另加 $600。",
     "中午 12 时至下午 3 时，每席 10 至 12 位。三小时酒水每席 $2,300，升级餐酒另加 $600。"
@@ -1507,17 +1551,13 @@
     "Cruise 不同版本的舊餐單價目有出入。須確認最新價格、服務費及酒水可否計入最低消費。",
     "Cruise 不同版本的旧餐单价目有出入。须确认最新价格、服务费及酒水可否计入最低消费。"
   ],
-  "Only space members can access shared bookmarks.": [
-    "只有空間成員可查看共用收藏。",
-    "只有空间成员可查看共用收藏。"
-  ],
-  "You can view this space’s bookmarks. Owners and editors can change them.": [
-    "你可以查看此空間的收藏。擁有者和編輯者可更改收藏。",
-    "你可以查看此空间的收藏。所有者和编辑者可更改收藏。"
-  ],
   "Only event editors can change shared bookmarks.": [
     "只有活動編輯者可以更改共用收藏。",
     "只有活动编辑者可以更改共用收藏。"
+  ],
+  "Only space members can access shared bookmarks.": [
+    "只有空間成員可查看共用收藏。",
+    "只有空间成员可查看共用收藏。"
   ],
   "Open the original page for photos and floor plans.": [
     "請參閱原網站的照片及平面圖。",
@@ -1569,6 +1609,7 @@
     "鸭巴甸街 35 号 PMQ 元创方。历史建筑内的法式餐厅，包场酒会可容纳 150 位。请确认婚宴安排及各层入座人数。"
   ],
   "Packages": ["套餐", "套餐"],
+  "Page": ["頁", "页"],
   "Panoramic windows with pool access. Room and date minimums apply.": [
     "全景玻璃窗通往泳池，按廳房及日期設最低消費。",
     "全景玻璃窗通往泳池，按厅房及日期设最低消费。"
@@ -1719,6 +1760,7 @@
     "已公佈的優惠可能已完結，請向場地核實條款。",
     "已公布的优惠可能已完结，请向场地核实条款。"
   ],
+  "Published palette choices": ["已列明的色系選擇", "已列明的色系选择"],
   "Published price": ["公開價目", "公开价目"],
   "Quarry Bay": ["鰂魚涌", "鲗鱼涌"],
   "Quarry Bay Exit C. Capacities use round tables. Confirm the meal period, table size and dates for the entry prices.": [
@@ -1771,6 +1813,10 @@
     "建议筵开 8 至 12 席。"
   ],
   "Red & burgundy": ["紅色與酒紅", "红色与酒红"],
+  "Red silk lanterns frame the main dining area.": [
+    "主餐區以紅色絲綢燈籠點綴。",
+    "主餐区以红色丝绸灯笼点缀。"
+  ],
   "Reference": ["參考", "参考"],
   "Reference and current menus": ["參考及現行菜單", "参考及现行菜单"],
   "Reference menus also count. Check the year on each result.": [
@@ -1789,6 +1835,7 @@
     "Regency Ballroom 推广期为 2026 年 12 月 10 至 22 日。保证预订 10 席可豁免最低消费，请确认适用婚期及每席人数。"
   ],
   "Registration table": ["證婚枱", "证婚枱"],
+  "Related source": ["相關資料", "相关资料"],
   "Remove": ["移除", "移除"],
   "Remove bookmark": ["取消收藏", "取消收藏"],
   "Reported capacity": ["公開容量", "公开容量"],
@@ -1796,6 +1843,7 @@
   "Reset": ["重設", "重设"],
   "Reset filters": ["重設篩選", "重设筛选"],
   "Restaurant": ["餐廳", "餐厅"],
+  "Restaurant entrance": ["餐廳入口", "餐厅入口"],
   "Rooftop": ["天台", "天台"],
   "Rooftop Garden": ["天台花園", "天台花园"],
   "Rooftop ceremony cocktail": ["天台證婚雞尾酒會", "天台证婚鸡尾酒会"],
@@ -1808,6 +1856,7 @@
     "天台花園 · 2026年9月至2027年2月",
     "天台花园 · 2026年9月至2027年2月"
   ],
+  "Room interior": ["場地裝潢", "场地装潢"],
   "Room options": ["宴會廳選擇", "宴会厅选择"],
   "Room photos & information": ["場地相片及資料", "场地相片及资料"],
   "Room unconfirmed": ["未確認宴會廳", "未确认宴会厅"],
@@ -1899,8 +1948,8 @@
     "菜式供同席賓客分享，酒水及小食另計。",
     "菜式供同席宾客分享，酒水及小食另计。"
   ],
-  "Shared with this space": ["空間共用收藏", "空间共用收藏"],
   "Shared with this event": ["活動共用收藏", "活动共用收藏"],
+  "Shared with this space": ["空間共用收藏", "空间共用收藏"],
   "Sharing menu": ["分享餐單", "分享餐单"],
   "Shek Mun": ["石門", "石门"],
   "Sheung Shui": ["上水", "上水"],
@@ -1958,6 +2007,10 @@
     "顯示符合任何已選色系的場地",
     "显示符合任何已选色系的场地"
   ],
+  "Sichuan Verandah pairs wine red and blue with woven rattan. This describes the restaurant interior.": [
+    "Sichuan Verandah 以酒紅色及藍色配搭藤編裝飾，屬餐廳本身的設計。",
+    "Sichuan Verandah 以酒红色及蓝色配搭藤编装饰，属餐厅本身的设计。"
+  ],
   "Signature · Harbour or Kowloon Room": [
     "招牌婚宴 · Harbour Room 或 Kowloon Room",
     "招牌婚宴 · Harbour Room 或 Kowloon Room"
@@ -1974,8 +2027,16 @@
     "六道菜，请确认适用餐段及最低消费。"
   ],
   "Sky Garden": ["空中花園", "空中花园"],
+  "Sky Garden shows white rows of chairs, a leafy canopy and a gold circular arch.": [
+    "空中花園展示白色座椅、綠葉天幕及金色圓拱門。",
+    "空中花园展示白色座椅、绿叶天幕及金色圆拱门。"
+  ],
   "Sky garden": ["空中花園", "空中花园"],
   "Sky88": ["Sky88", "Sky88"],
+  "Sky88 has a leafy banquet hall and a separate pink outdoor area for ceremonies and pre-dinner drinks.": [
+    "Sky88 宴會廳以綠意為主，另設粉色系戶外證婚及迎賓酒會區。",
+    "Sky88 宴会厅以绿意为主，另设粉色系户外证婚及迎宾酒会区。"
+  ],
   "Skyline reception": ["城市景觀酒會", "城市景观酒会"],
   "Smallest rooms first": ["宴會廳由小至大", "宴会厅由小至大"],
   "Snapshots of published information. Rates, room layouts and benefits can change. A listing is a lead, not a booking.": [
@@ -1992,6 +2053,7 @@
     "部分照片需连线载入，更多图片请参阅来源。"
   ],
   "Sort": ["排序", "排序"],
+  "Source": ["資料來源", "资料来源"],
   "Source article": ["原文", "原文"],
   "Source date": ["來源日期", "来源日期"],
   "Sources & galleries": ["資料來源及相片", "资料来源及相片"],
@@ -2070,31 +2132,87 @@
     "露台面向深水灣，可供預訂的日子有限。",
     "露台面向深水湾，可供预订的日子有限。"
   ],
+  "The 2025 Le Méridien Ballroom brochure shows a circular arch with pink and white flowers and matching greenery.": [
+    "2025 年宴會廳場刊展示粉白花藝圓拱門及綠葉桌飾。",
+    "2025 年宴会厅场刊展示粉白花艺圆拱门及绿叶桌饰。"
+  ],
+  "The 2025 venue guide illustrates the two level 21 pavilions with pale blue linens and gold chairs.": [
+    "2025 年場地指南以淺藍桌布及金色座椅展示 21 樓兩個宴會廳的佈置。",
+    "2025 年场地指南以浅蓝桌布及金色座椅展示 21 楼两个宴会厅的布置。"
+  ],
   "The 2025–26 wedding lunch brochure lists 13 themes, including ruby, sapphire, emerald and rose gold. Confirm which themes still apply.": [
     "2025 至 2026 年婚宴午宴小冊子列出 13 款主題，包括紅寶石、藍寶石、祖母綠及玫瑰金。請查詢現時可選款式。",
     "2025 至 2026 年婚宴午宴小册子列出 13 款主题，包括红宝石、蓝宝石、祖母绿及玫瑰金。请查询现时可选款式。"
   ],
+  "The 2026 Chinese lunch brochure shows purple centrepieces and white seating. It offers a choice of linens without specifying the colours.": [
+    "2026 年中式午宴場刊展示紫色桌花及白色座椅。套餐提供多款桌布，未列明可選色系。",
+    "2026 年中式午宴场刊展示紫色桌花及白色座椅。套餐提供多款桌布，未列明可选色系。"
+  ],
+  "The 2026 fact sheet shows a canopy of pink and white blooms with greenery above a long table.": [
+    "2026 年酒店簡介展示長桌上方的粉白花藝及綠葉花棚。",
+    "2026 年酒店简介展示长桌上方的粉白花艺及绿叶花棚。"
+  ],
+  "The 2026–27 wedding fair brochure shows an aisle lined with purple, pink, red and white flowers. Confirm the room and floral quote.": [
+    "2026 至 2027 年婚展場刊展示紫、粉紅、紅及白色花藝走道。請確認適用廳房及花藝報價。",
+    "2026 至 2027 年婚展场刊展示紫、粉红、红及白色花艺走道。请确认适用厅房及花艺报价。"
+  ],
+  "The 2027 dinner brochure shows blush table settings and roses. A Western dinner example pairs pale pink flowers with white linen.": [
+    "2027 年晚宴場刊展示淡粉紅餐桌及玫瑰花。西式晚宴範例以淺粉紅花藝配白色桌布。",
+    "2027 年晚宴场刊展示淡粉红餐桌及玫瑰花。西式晚宴范例以浅粉红花艺配白色桌布。"
+  ],
   "The Ballroom": ["宴會廳", "宴会厅"],
   "The Chapel": ["婚禮禮堂", "婚礼礼堂"],
   "The Chinese Library": ["The Chinese Library", "The Chinese Library"],
+  "The Chinese wedding brochure shows dark chair covers facing a white stage framed in red.": [
+    "中式婚宴場刊展示深色椅套與紅框白色舞台。",
+    "中式婚宴场刊展示深色椅套与红框白色舞台。"
+  ],
   "The Ching Terrace gallery shows a wedding setup. Check the rain arrangements for a terrace ceremony.": [
     "相簿展示 Ching Terrace 的婚禮佈置。選露台證婚時，請確認雨天安排。",
     "相簿展示 Ching Terrace 的婚礼布置。选露台证婚时，请确认雨天安排。"
+  ],
+  "The December 2024 Eternal Love flyer shows a purple and white banquet with candles. The room is unspecified.": [
+    "2024 年 12 月 Eternal Love 宣傳單展示紫白色燭光婚宴，未註明廳房。",
+    "2024 年 12 月 Eternal Love 宣传单展示紫白色烛光婚宴，未注明厅房。"
+  ],
+  "The Fullerton Ballroom shows white linens and pink and red flowers. The Giardino lawn uses a peach floral arch. The Pavilion shows white and green tables.": [
+    "富麗敦宴會廳以白色桌布配粉紅及紅色花藝。Giardino 草坪展示蜜桃色花拱門，The Pavilion 則採用白綠桌飾。",
+    "富丽敦宴会厅以白色桌布配粉红及红色花艺。Giardino 草坪展示蜜桃色花拱门，The Pavilion 则采用白绿桌饰。"
+  ],
+  "The Function Room combines natural timber panelling with earth-toned furnishings.": [
+    "多功能宴會廳以天然木飾牆配搭大地色系家具。",
+    "多功能宴会厅以天然木饰墙配搭大地色系家具。"
   ],
   "The Garage Bar · Lower Terrace": [
     "The Garage Bar · 下層平台",
     "The Garage Bar · 下层平台"
   ],
+  "The Garden Terrace ceremony uses an orange and peach floral arch with pale seating.": [
+    "花園平台的證婚佈置以橙色及蜜桃色花拱門配淺色座椅。",
+    "花园平台的证婚布置以橙色及蜜桃色花拱门配浅色座椅。"
+  ],
   "The Grand": ["盛宴", "盛宴"],
+  "The Grand Ballroom wedding photo shows purple linens, gold bows and a red aisle.": [
+    "大宴會廳婚宴相片展示紫色桌布、金色蝴蝶結和紅色走道。",
+    "大宴会厅婚宴相片展示紫色桌布、金色蝴蝶结和红色走道。"
+  ],
   "The Grand Hall pairs green velvet curtains and overhead foliage with white décor.": [
     "Grand Hall 以綠色絲絨布幕及懸垂綠葉，配搭白色佈置。",
     "Grand Hall 以绿色丝绒布幕及悬垂绿叶，配搭白色布置。"
+  ],
+  "The Great Room example uses violet and blue lighting. Confirm linen colours separately.": [
+    "Great Room 範例採用紫藍色燈光。桌布色系須另行確認。",
+    "Great Room 范例采用紫蓝色灯光。桌布色系须另行确认。"
   ],
   "The Hari Ever After includes noon–4 pm private use, Japanese canapés, three hours of drinks, décor and a Corner Room stay.": [
     "The Hari Ever After 包括中午 12 時至下午 4 時包場、日式小食、三小時酒水、場地佈置及 Corner Room 住宿一晚。",
     "The Hari Ever After 包括中午 12 时至下午 4 时包场、日式小食、三小时酒水、场地布置及 Corner Room 住宿一晚。"
   ],
   "The Lawn": ["婚禮草坪", "婚礼草坪"],
+  "The Le Vow gallery shows a red tablecloth. Billow is a separate dining space.": [
+    "Le Vow 的場地相片展示紅色桌布。Billow 為另一用餐空間。",
+    "Le Vow 的场地相片展示红色桌布。Billow 为另一用餐空间。"
+  ],
   "The Marquee": ["花園宴會帳篷", "花园宴会帐篷"],
   "The Mira Hong Kong": ["The Mira Hong Kong", "The Mira Hong Kong"],
   "The Natura": ["然壹", "然壹"],
@@ -2102,10 +2220,18 @@
     "Pacific 系列宴會廳位於 Towers Wing 9 樓。請查看翻新後的平面圖。",
     "Pacific 系列宴会厅位于 Towers Wing 9 楼。请查看翻新后的平面图。"
   ],
+  "The Parc88 setup shows hanging foliage, white flowers and gold lattice chairs.": [
+    "Parc88 的佈置可見懸垂綠葉、白花和金色格紋椅。",
+    "Parc88 的布置可见悬垂绿叶、白花和金色格纹椅。"
+  ],
   "The Patio · ceremony": ["The Patio · 證婚", "The Patio · 证婚"],
   "The Patio · ceremony and cocktails": [
     "The Patio · 證婚及酒會",
     "The Patio · 证婚及酒会"
+  ],
+  "The Peninsula Ballroom setup pairs gold table linen with white chair covers.": [
+    "半島廳的宴會佈置以金色桌布配白色椅套。",
+    "半岛厅的宴会布置以金色桌布配白色椅套。"
   ],
   "The Perfect Match · Chinese": [
     "The Perfect Match · 中式",
@@ -2115,13 +2241,45 @@
     "The Perfect Match · 西式",
     "The Perfect Match · 西式"
   ],
+  "The Pondside brochure shows a curved peach and white floral arch with foliage at the signing table.": [
+    "Pondside 場刊展示證婚桌旁的蜜桃色及白色花藝拱門，配以綠葉。",
+    "Pondside 场刊展示证婚桌旁的蜜桃色及白色花艺拱门，配以绿叶。"
+  ],
   "The Reading Room": ["The Reading Room", "The Reading Room"],
+  "The September 2026 showcase describes the renovated Grand Ballroom in earth tones and champagne gold.": [
+    "2026 年 9 月婚展介紹翻新後的大宴會廳，以大地色系配香檳金。",
+    "2026 年 9 月婚展介绍翻新后的大宴会厅，以大地色系配香槟金。"
+  ],
+  "The Silverbox Ballroom’s crystal ceiling glows violet above lavender seating. See the banquet setups on pages 4, 6 and 7. Ask which lighting, linen and floral choices are included.": [
+    "Silverbox 宴會廳的水晶天花亮起紫光，配襯淡紫色椅套。場刊第 4、6 及 7 頁展示婚宴佈置。請確認燈光、桌布和花藝的收費。",
+    "Silverbox 宴会厅的水晶天花亮起紫光，配衬淡紫色椅套。场刊第 4、6 及 7 页展示婚宴布置。请确认灯光、桌布和花艺的收费。"
+  ],
+  "The Taikoo branch photo shows white and blue table linens. Ask for the banquet layout.": [
+    "太古分店相片展示白色及藍色桌布。請另行查詢婚宴佈置。",
+    "太古分店相片展示白色及蓝色桌布。请另行查询婚宴布置。"
+  ],
   "The Verandah": ["露台餐廳", "露台餐厅"],
+  "The Verandah gallery shows white linen and foliage down the table. The wing is unspecified.": [
+    "露台餐廳相片展示白色桌布及綠葉桌飾，未註明東翼或西翼。",
+    "露台餐厅相片展示白色桌布及绿叶桌饰，未注明东翼或西翼。"
+  ],
   "The Verandah · East Wing": ["露台餐廳 · 東翼", "露台餐厅 · 东翼"],
   "The Verandah · West Wing": ["露台餐廳 · 西翼", "露台餐厅 · 西翼"],
+  "The ballroom guide shows burgundy table settings, white seats and a violet wash of light. See the adjacent page for a lavender tablecloth.": [
+    "宴會場刊展示酒紅色餐桌、白色座椅及紫色燈光。相鄰一頁亦展示淡紫色桌布。",
+    "宴会场刊展示酒红色餐桌、白色座椅及紫色灯光。相邻一页亦展示淡紫色桌布。"
+  ],
+  "The blue entrance and interior belong to Bay One, Hall D. Ask about the other halls separately.": [
+    "蔚藍色入口及宴會廳屬於 D 廳 Bay One。其他廳房的色調須另行查詢。",
+    "蔚蓝色入口及宴会厅属于 D 厅 Bay One。其他厅房的色调须另行查询。"
+  ],
   "The complimentary Wedding Journey requires 15 lunch tables or 10 dinner tables. A ceremony pet costs HK$1,000 plus 10%.": [
     "午宴滿 15 席或晚宴滿 10 席可免費享用 Wedding Journey 服務。證婚儀式每隻寵物收費 HK$1,000，另加一服務費。",
     "午宴满 15 席或晚宴满 10 席可免费享用 Wedding Journey 服务。证婚仪式每只宠物收费 HK$1,000，另加一服务费。"
+  ],
+  "The dinner package shows red table linens and red chairs.": [
+    "晚宴套餐展示紅色桌布及紅色座椅。",
+    "晚宴套餐展示红色桌布及红色座椅。"
   ],
   "The estimate uses your guest count. Service applies where stated.": [
     "按所選人數估算。如有列明，已計入服務費。",
@@ -2139,6 +2297,10 @@
     "指南列出可容納 50 位，須確認入座人數。",
     "指南列出可容纳 50 位，须确认入座人数。"
   ],
+  "The harbour-facing ballroom example pairs white chairs and linens with crystal candelabras.": [
+    "海景宴會廳範例以白色座椅及桌布配水晶燭台。",
+    "海景宴会厅范例以白色座椅及桌布配水晶烛台。"
+  ],
   "The harbour-facing function rooms have natural light and can be combined. Signature suites offer terrace ceremonies and cocktails.": [
     "海景多功能廳有天然採光，可合併使用。特色套房可舉行露台證婚及酒會。",
     "海景多功能厅有天然采光，可合并使用。特色套房可举行露台证婚及酒会。"
@@ -2146,6 +2308,10 @@
   "The hotel advertises a tea ceremony suite separately. Confirm wedding catering and exclusive use of 220.": [
     "酒店另有敬茶套房推廣。請確認婚宴餐飲安排及能否包用 220 廳。",
     "酒店另有敬茶套房推广。请确认婚宴餐饮安排及能否包用 220 厅。"
+  ],
+  "The hotel describes Starry Night with purple, blue and white lights, and Taste of Hong Kong with red drapes and gold details. Check availability for your date.": [
+    "酒店展示兩款主題。Starry Night 以紫藍色配白燈，Taste of Hong Kong 以紅色布幔配金色細節。請確認所選日子可用的款式。",
+    "酒店展示两款主题。Starry Night 以紫蓝色配白灯，Taste of Hong Kong 以红色布幔配金色细节。请确认所选日子可用的款式。"
   ],
   "The hotel quotes a SAVVY wedding minimum from HK$65,000 plus 10%. Confirm the date, meal and private room minimum.": [
     "酒店列明 SAVVY 婚宴最低消費由 HK$65,000 起，另加一服務費。請按日期、時段及廂房確認實際最低消費。",
@@ -2155,6 +2321,10 @@
     "酒店展示了 The Langham Chalet 的粉紅色婚宴佈置。",
     "酒店展示了 The Langham Chalet 的粉红色婚宴布置。"
   ],
+  "The hotel’s round-table setup features white floral centrepieces and contemporary marble finishes.": [
+    "酒店圓桌佈置展示白色桌花及現代雲石裝飾。",
+    "酒店圆桌布置展示白色桌花及现代云石装饰。"
+  ],
   "The linked menu expired in 2025. Ask for the current five-table and twelve-table benefits.": [
     "所附餐單已於 2025 年到期。請查詢現時五席及十二席的優惠。",
     "所附餐单已于 2025 年到期。请查询现时五席及十二席的优惠。"
@@ -2162,6 +2332,14 @@
   "The optional Crown of Enchantment upgrade offers blue, sea green, lilac or rose. The ballroom configuration and availability matter.": [
     "「璀璨花冕」升級佈置可選藍色、海綠、粉紫或玫紅，視乎宴會廳組合及供應情況。",
     "「璀璨花冕」升级布置可选蓝色、海绿、粉紫或玫红，视乎宴会厅组合及供应情况。"
+  ],
+  "The outdoor example pairs pink flowers with pale chairs and a circular arch. The indoor banquet has white seating.": [
+    "戶外範例以粉紅花藝配淺色座椅及圓拱門，室內宴會則配白色座椅。",
+    "户外范例以粉红花艺配浅色座椅及圆拱门，室内宴会则配白色座椅。"
+  ],
+  "The poolside example shows a cream gazebo, white seating and pale flowers.": [
+    "池畔範例以米白色涼亭配白色座椅及淺色花飾。",
+    "池畔范例以米白色凉亭配白色座椅及浅色花饰。"
   ],
   "The previous 100-guest tier added cake, sparkling wine and a bridal room subject to availability.": [
     "舊套餐滿 100 位另送蛋糕、氣泡酒及新娘房，新娘房視乎供應情況而定。",
@@ -2195,9 +2373,21 @@
     "兩間宴會廳均位於 3 樓，可乘客用升降機直達。",
     "两间宴会厅均位于 3 楼，可乘客用升降机直达。"
   ],
+  "The upstairs Main Dining Room has an ivory interior.": [
+    "樓上的主餐室以象牙白為主調。",
+    "楼上的主餐室以象牙白为主调。"
+  ],
   "The venue directory lists general event limits. Request seated wedding plans for the salons and Botanical Kitchen.": [
     "場地目錄列出一般活動的人數上限。請向酒店索取 Salons 及 Botanical Kitchen 的婚宴座位圖。",
     "场地目录列出一般活动的人数上限。请向酒店索取 Salons 及 Botanical Kitchen 的婚宴座位图。"
+  ],
+  "The wedding package cover shows blue, pink, purple and white flowers framing the backdrop.": [
+    "婚宴套餐封面以藍、粉紅、紫及白色花藝點綴背板。",
+    "婚宴套餐封面以蓝、粉红、紫及白色花艺点缀背板。"
+  ],
+  "The 四季軒 room at Telford pairs a baby-blue interior with a white piano.": [
+    "德藝會四季軒以粉藍色為主調，配以白色鋼琴。",
+    "德艺会四季轩以粉蓝色为主调，配以白色钢琴。"
   ],
   "Theme details": ["佈置詳情", "布置详情"],
   "Themed décor is subject to availability.": [
@@ -2334,6 +2524,7 @@
   "Venue accounts": ["場地社交平台", "场地社交平台"],
   "Venue details": ["場地詳情", "场地详情"],
   "Venue directory": ["場地名錄", "场地名录"],
+  "Venue example": ["場地展示範例", "场地展示范例"],
   "Venue list": ["場地名單", "场地名单"],
   "Venue names and menu titles may appear in the original language.": [
     "場地及餐單名稱可能沿用原文。",
@@ -2345,11 +2536,10 @@
     "場地相片 · 未註明宴會廳",
     "场地相片 · 未注明宴会厅"
   ],
+  "Venue sources only": ["只限場地官方資料", "只限场地官方资料"],
   "Venue type": ["場地類型", "场地类型"],
   "Venue website": ["場地網站", "场地网站"],
   "Venue-listed": ["場地列明", "场地列明"],
-  "Venue-listed décor": ["場地列明的佈置", "场地列明的布置"],
-  "Venue-listed themes only": ["只顯示場地列明的色系", "只显示场地列明的色系"],
   "Venue-wide menu. Confirm it applies to this room.": [
     "場地方提供的餐單，須確認是否適用於此廳房。",
     "场地方提供的餐单，须确认是否适用于此厅房。"
@@ -2372,6 +2562,10 @@
   "Warm wood": ["暖木色", "暖木色"],
   "Waterfront ceremony space": ["海濱證婚場地", "海滨证婚场地"],
   "Waterfront vows": ["海濱證婚", "海滨证婚"],
+  "WeVow describes a purple and gold palette with purple tablecloths and cream seating. Confirm which room can reproduce it.": [
+    "WeVow 介紹紫金色調的宴會廳，紫色桌布配米色座椅。請確認哪個廳房可提供此佈置。",
+    "WeVow 介绍紫金色调的宴会厅，紫色桌布配米色座椅。请确认哪个厅房可提供此布置。"
+  ],
   "Wedding FAQ limit. The events chart lists 30 tables.": [
     "此為酒店婚宴常見問題列出的上限。一般宴會場地表則列出 30 席。",
     "此为酒店婚宴常见问题列出的上限。一般宴会场地表则列出 30 席。"
@@ -2457,6 +2651,10 @@
   "Yau Tsim Mong": ["油尖旺", "油尖旺"],
   "Year": ["年份", "年份"],
   "Year of event": ["婚宴年份", "婚宴年份"],
+  "You can view this space’s bookmarks. Owners and editors can change them.": [
+    "你可以查看此空間的收藏。擁有者和編輯者可更改收藏。",
+    "你可以查看此空间的收藏。所有者和编辑者可更改收藏。"
+  ],
   "Your group": ["賓客人數", "宾客人数"],
   "Yuen Long": ["元朗", "元朗"],
   "Zoom in": ["放大", "放大"],

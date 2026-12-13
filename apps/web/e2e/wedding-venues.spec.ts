@@ -66,10 +66,10 @@ test("opens the guide from an empty space and shares a shortlist without an even
   const palette = page.locator(".palette");
   await palette.locator("summary").click();
   await palette.getByRole("button", { name: "Blush pink" }).click();
-  await palette.getByLabel("Venue-listed themes only").check();
+  await palette.getByLabel("Venue sources only").check();
   await expect(listing.first()).toBeVisible();
   await expect(listing.first().locator(".card-palette")).toContainText(
-    "Venue-listed décor",
+    /Venue example|Published palette choices|Room interior/u,
   );
   await palette.getByRole("button", { name: "All colours" }).click();
   await palette.locator("summary").click();

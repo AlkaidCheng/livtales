@@ -36,7 +36,7 @@
       "url": "https://www.harbourgrand.com/hongkong/files/offer_files/841/b18c4651-a914-4276-b59c-dbe73540b6e9.jpg",
       "source": "https://www.harbourgrand.com/hongkong/en/weddings/",
       "room": "Grand Ballroom",
-      "colors": ["white", "red"]
+      "colors": ["white", "red", "lavender"]
     },
     {
       "url": "https://www.harbourgrand.com/hongkong/files/offer_files/1988/4eb3db67-fce9-4773-9d08-b6e5dc48cc72.jpg",
@@ -58,7 +58,7 @@
       "url": "https://www.harbourgrand.com/hongkong/files/menu/299/188fedd8-cbdd-49dd-9b2f-a8198a378c25.jpg",
       "source": "https://www.harbourgrand.com/hongkong/en/weddings/wedding-venue-287.html",
       "room": "Grand Ballroom",
-      "colors": ["white"]
+      "colors": ["white", "lavender"]
     },
     {
       "url": "https://www.harbourgrand.com/hongkong/files/menu/301/c2c64e61-f84e-47d4-911e-fadc794b9f21.jpg",
@@ -194,7 +194,7 @@
       "url": "https://wedding.esdlife.com/uploads/2022/11/1103_Ocean-Park-Marriott_1.jpg",
       "source": "https://wedding.esdlife.com/articles/wedding-banquet/%E6%B5%AA%E6%BC%AB%E6%B5%B7%E6%B4%8B%E5%A9%9A%E5%AE%B4-%E7%84%A1%E6%9F%B1%E5%BC%8F%E5%A4%A7%E5%AE%B4%E6%9C%83%E5%BB%B3-%E5%AF%B5%E7%89%A9%E5%8F%8B%E5%96%84-%E9%9B%9911%E7%A6%AE%E9%81%87",
       "date": "2022-11-03",
-      "colors": ["white", "blue"]
+      "colors": ["white", "blue", "lavender"]
     },
     {
       "url": "https://www.hkwvdb.com/venue-photo/Hong%20Kong%20Ocean%20Park%20Marriott%20Hotel/photo/hkgop-hong-kong-ocean-park-marriott-hotel-wedding-2.jpg",
@@ -257,7 +257,7 @@
       "url": "https://www.hilton.com/im/en/HKGHCCI/10464621/ballroom-wedding.jpg?ch=1786&cw=4256&gravity=NorthWest&impolicy=crop&rh=806&rw=1920&xposition=0&yposition=522",
       "source": "https://www.hilton.com/en/hotels/hkghcci-conrad-hong-kong/events/",
       "room": "Grand Ballroom",
-      "colors": ["champagne"]
+      "colors": ["champagne", "lavender"]
     }
   ],
   "jw-marriott": [
@@ -395,7 +395,7 @@
     {
       "url": "https://www.venuehub.hk/media/www.venuehub.hk/venue-img/cache/java-rooms-03-1600x750%2Cq%3D85.jpg",
       "source": "https://www.venuehub.hk/venues/java-rooms",
-      "colors": ["white", "champagne"]
+      "colors": ["white", "champagne", "pink"]
     },
     {
       "url": "https://www.worldclassweddingvenues.com/Images/worldclassweddingvenues/User_2092070/Venue_13215/1.jpg",
@@ -546,12 +546,14 @@
     {
       "url": "https://theharbourview.com.hk/en/assets/img/celebration/1680142273_df86deb4fbe6575493a5.jpg",
       "source": "https://theharbourview.com.hk/en/celebrations",
-      "room": "The Function Room"
+      "room": "The Function Room",
+      "colors": ["white"]
     },
     {
       "url": "https://theharbourview.com.hk/en/assets/img/celebration/1680142087_edf19fba117aa0c291fe.jpg",
       "source": "https://theharbourview.com.hk/en/celebrations",
-      "room": "The Function Room"
+      "room": "The Function Room",
+      "colors": ["white", "red"]
     },
     {
       "url": "https://theharbourview.com.hk/en/assets/img/offer/1727404538_b2740a05b3c79178b43f.jpg",
@@ -676,7 +678,8 @@
     {
       "url": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2021/11/07/2155/HKGCT-P0194-Upper-Farm-Wedding.jpg/HKGCT-P0194-Upper-Farm-Wedding.16x9.jpg?imwidth=2560",
       "source": "https://www.hyatt.com/hyatt-centric/en-US/hkgct-hyatt-centric-victoria-harbour-hong-kong/weddings",
-      "room": "Upper Farm"
+      "room": "Upper Farm",
+      "colors": ["white", "brown"]
     },
     {
       "url": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2025/12/30/0357/HKGCT-P0398-One-Duck-Lane-Private-Room-With-Nighttime-Harbour.jpg/HKGCT-P0398-One-Duck-Lane-Private-Room-With-Nighttime-Harbour.16x9.jpg?imwidth=2560",
@@ -744,13 +747,13 @@
       "url": "https://www.weddinghk.hk/wp-content/uploads/2025/05/4-5.jpg",
       "source": "https://www.weddinghk.hk/shops/cityview/",
       "room": "Crystal Ballroom",
-      "colors": ["white", "brown"]
+      "colors": ["white", "brown", "pink"]
     },
     {
       "url": "https://www.weddinghk.hk/wp-content/uploads/2025/05/3-7.jpg",
       "source": "https://www.weddinghk.hk/shops/cityview/",
       "room": "Crystal Ballroom",
-      "colors": ["white", "brown"]
+      "colors": ["white", "brown", "lavender"]
     },
     {
       "url": "https://www.weddinghk.hk/wp-content/uploads/2025/05/2-9.jpg",
@@ -812,6 +815,59 @@
   ],
   "hotel-icon": [
     {
+      "url": "https://cdn.hotel-icon.com/public/wedgallery/images/1/Gloria-n-Andrew-8.jpg",
+      "source": "https://www.hotel-icon.com/wedding-gallery",
+      "room": "Silverbox Ballroom",
+      "colors": ["lavender", "white"]
+    },
+    {
+      "url": "https://cdn.hotel-icon.com/public/wedgallery/images/1/HotelICON_Silverbox-Ballroom-2.jpg",
+      "source": "https://www.hotel-icon.com/wedding-gallery",
+      "room": "Silverbox Ballroom",
+      "colors": ["lavender", "white"]
+    },
+    {
+      "url": "https://cdn.hotel-icon.com/public/wedgallery/images/1/HotelICON_Silverbox-Ballroom_Stage-2.jpg",
+      "source": "https://www.hotel-icon.com/wedding-gallery",
+      "room": "Silverbox Ballroom",
+      "colors": ["lavender", "pink", "red"]
+    },
+    {
+      "url": "https://cdn.hotel-icon.com/public/wedgallery/images/1/HotelICON_Silverbox-Ballroom1-2.jpg",
+      "source": "https://www.hotel-icon.com/wedding-gallery",
+      "room": "Silverbox Ballroom",
+      "colors": ["lavender", "pink"]
+    },
+    {
+      "url": "https://cdn.hotel-icon.com/public/wedgallery/images/1/Hotel-ICON-Silberbox-Ballroom-2.jpg",
+      "source": "https://www.hotel-icon.com/wedding-gallery",
+      "room": "Silverbox Ballroom",
+      "colors": ["lavender", "white"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/elementor/thumbs/hotelicon_007-r7yifddy5a9hfm8qhyc7juh9tpfl1wglj5nvjpaum8.jpg",
+      "source": "https://www.weddinghk.hk/shops/hotel-icon/",
+      "room": "Silverbox Ballroom",
+      "colors": ["white", "pink", "champagne"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/elementor/thumbs/hotelicon_008-r7yifddy5a9hfm8qhyc7juh9tpfl1wglj5nvjpaum8.jpg",
+      "source": "https://www.weddinghk.hk/shops/hotel-icon/",
+      "caption": "Outdoor ceremony",
+      "colors": ["white", "green"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/elementor/thumbs/hotelicon_011-r7yifddy5a9hfm8qhyc7juh9tpfl1wglj5nvjpaum8.jpg",
+      "source": "https://www.weddinghk.hk/shops/hotel-icon/",
+      "colors": ["champagne", "white"]
+    },
+    {
+      "url": "https://www.weddinghk.hk/wp-content/uploads/elementor/thumbs/hotelicon_010-r7yifddy5a9hfm8qhyc7juh9tpfl1wglj5nvjpaum8.jpg",
+      "source": "https://www.weddinghk.hk/shops/hotel-icon/",
+      "caption": "GREEN · dining area",
+      "colors": ["green", "brown", "white"]
+    },
+    {
       "url": "https://cdn.hotel-icon.com/public/offer/images/392/20241001%20AllAboutWeddingEvent-00192.jpg",
       "source": "https://www.hotel-icon.com/offers/intimate-wedding-package",
       "colors": ["white", "green"]
@@ -834,13 +890,13 @@
       "url": "https://cdn.hotel-icon.com/public/event/images/6/Silverbox-Ballroom-Chinese-Set-up.jpg",
       "source": "https://www.hotel-icon.com/weddings",
       "room": "Silverbox Ballroom",
-      "colors": ["pink", "red"]
+      "colors": ["pink", "red", "lavender"]
     },
     {
       "url": "https://cdn.hotel-icon.com/public/event/images/6/Hotel-ICON-Silverbox-Ballroom-3.jpg",
       "source": "https://www.hotel-icon.com/weddings",
       "room": "Silverbox Ballroom",
-      "colors": ["pink"]
+      "colors": ["pink", "lavender"]
     },
     {
       "url": "https://www.hotel-icon.com/public/gallery/images/5/Silverbox_Western.jpg",
@@ -924,7 +980,8 @@
     {
       "url": "https://img.themirahotel.com/wp-content/uploads/2022/10/themira-ballroom-shimmering-silver-purple-d-169-2560x1440.jpg",
       "source": "https://www.themirahotel.com/hong-kong/en/weddings/",
-      "room": "The Ballroom"
+      "room": "The Ballroom",
+      "colors": ["lavender"]
     },
     {
       "url": "https://img.themirahotel.com/wp-content/uploads/2026/02/tmhk-wedding-cathy-enzo-ballroom-d-169.png",
@@ -1248,7 +1305,7 @@
     {
       "url": "https://i0.wp.com/plantoo.com.hk/wp-content/uploads/2020/10/intercontinental-picasso.webp?resize=520%2C397&ssl=1",
       "source": "https://plantoo.com.hk/listing/intercontinental-grand-stanford-hong-kong-picasso/",
-      "colors": ["white", "pink"]
+      "colors": ["white", "pink", "lavender", "champagne"]
     }
   ],
   "dorsett-kai-tak": [
@@ -1314,7 +1371,7 @@
       "url": "https://www.rghk.com.hk/uploads/images/gallery-05-170731034410.jpg",
       "source": "https://www.rghk.com.hk/en/meetings-weddings/weddings.php",
       "room": "Garden Rooms",
-      "colors": ["pink"]
+      "colors": ["pink", "lavender"]
     },
     {
       "url": "https://www.rghk.com.hk/uploads/images/1L0A7250--230213180327.jpg",
@@ -1491,7 +1548,8 @@
     {
       "url": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c46577aa4daf26eba83287_gwh%201906x667-05.png",
       "source": "https://www.bpih.com.hk/events-banquets/weddings-and-banquets",
-      "room": "Gordon Wu Hall"
+      "room": "Gordon Wu Hall",
+      "colors": ["lavender"]
     },
     {
       "url": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c46581cb975076be57f2ee_gwh%201906x667-04.png",
@@ -1503,7 +1561,7 @@
       "url": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c467ebf5b8eb37a38e3e31_gwh%201906x667-03.png",
       "source": "https://www.bpih.com.hk/events-banquets/weddings-and-banquets",
       "room": "Gordon Wu Hall",
-      "colors": ["pink"]
+      "colors": ["pink", "lavender"]
     },
     {
       "url": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c4659814dde64b56468189_gwh%201906x667-02.png",
@@ -1695,25 +1753,30 @@
   "trb": [
     {
       "url": "https://www.therepulsebay.com/-/media/trb/05_events/02_weddings/2025-updates/wed1v2.jpg",
-      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor"
+      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor",
+      "colors": ["green", "white"]
     },
     {
       "url": "https://www.therepulsebay.com/-/media/trb/05_events/05_venuedetails/theverandah4.jpg",
-      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor/events-detail/the-verandah"
+      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor/events-detail/the-verandah",
+      "colors": ["green", "white"]
     },
     {
       "url": "https://www.therepulsebay.com/en/-/media/trb/05_events/02_weddings/2025-updates/wed4.jpg",
-      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor"
+      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor",
+      "colors": ["green", "white"]
     },
     {
       "url": "https://www.therepulsebay.com/en/-/media/trb/05_events/02_weddings/themarquee.jpg",
       "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor",
-      "room": "The Marquee"
+      "room": "The Marquee",
+      "colors": ["white"]
     },
     {
       "url": "https://www.therepulsebay.com/en/-/media/trb/05_events/05_venuedetails/themarquee4.jpg",
       "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/celebration-venues",
-      "room": "The Marquee"
+      "room": "The Marquee",
+      "colors": ["white"]
     }
   ],
   "louise": [
@@ -1896,7 +1959,8 @@
     },
     {
       "url": "https://wevow.esdlife.com/f/extrathumbnail/668560ec159ebc2ef751b5ca819d520b7be7daebb5d9a70dc5d6b4998c16567a?h=300",
-      "source": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+      "source": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+      "colors": ["lavender", "white", "blue"]
     },
     {
       "source": "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335",
@@ -2016,7 +2080,8 @@
     {
       "url": "https://www.clubone.com.hk/clubone_event/openday/md-template/images/venue/tv/1100x616_TVPeninsula03.jpg",
       "source": "https://www.clubone.com.hk/clubone_event/venue/tv/index.php",
-      "room": "Peninsula Ballroom"
+      "room": "Peninsula Ballroom",
+      "colors": ["white", "champagne"]
     }
   ],
   "club-sky": [
@@ -2054,11 +2119,13 @@
   "club-bay": [
     {
       "url": "https://www.clubone.com.hk/assets/uploads/article/201904/12d2465704df202fa03aa89c3085db3d.jpg",
-      "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E6%B7%BA%E6%B0%B4%E7%81%A3/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html"
+      "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E6%B7%BA%E6%B0%B4%E7%81%A3/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html",
+      "colors": ["white", "black", "green"]
     },
     {
       "url": "https://www.clubone.com.hk/assets/uploads/article/202303/RB_left_bottom.jpg",
-      "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E6%B7%BA%E6%B0%B4%E7%81%A3/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html"
+      "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-%E6%B7%BA%E6%B0%B4%E7%81%A3/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html",
+      "colors": ["white", "champagne", "brown"]
     }
   ],
   "club-parc": [
@@ -2081,7 +2148,8 @@
     {
       "url": "https://www.clubone.com.hk/assets/uploads/attached/image/20240424/PARC88_3.jpg",
       "source": "https://www.clubone.com.hk/articles/%E5%A9%9A%E5%AE%B4-Parc88.html",
-      "room": "Parc88"
+      "room": "Parc88",
+      "colors": ["white", "green", "champagne"]
     }
   ],
   "club-grand": [
@@ -2267,17 +2335,20 @@
     {
       "url": "https://hk.ulifestyle.com.hk/cms/images/event/1024/202009/20200923224110_3_119737114-129388695561425-170082465091082137-o.jpg",
       "source": "https://hk.ulifestyle.com.hk/activity/detail/118476/%E5%A4%A7%E5%9F%94%E7%BE%8E%E9%A3%9F-%E5%A4%A7%E5%9F%94%E5%B0%8F%E7%99%BD%E9%B7%BA%E9%A4%90%E5%BB%B3billow-3000%E5%91%8E%E7%B4%94%E7%99%BD%E6%AD%90%E9%99%B8%E9%A2%A8%E6%B9%96%E9%82%8A%E5%B0%8F%E5%B1%8B%E9%A3%BD%E8%A6%BD%E7%99%BD%E9%B7%BA%E6%B9%96%E6%AD%8E%E7%89%B9%E8%89%B2%E5%A4%9A%E5%9C%8B%E8%8F%9C",
-      "room": "Billow"
+      "room": "Billow",
+      "colors": ["white", "brown"]
     },
     {
       "url": "https://hk.ulifestyle.com.hk/cms/images/event/1024/202009/20200923223810_1_119588842-126748885825406-3861895549137313415-o.jpg",
       "source": "https://hk.ulifestyle.com.hk/activity/detail/118476/%E5%A4%A7%E5%9F%94%E7%BE%8E%E9%A3%9F-%E5%A4%A7%E5%9F%94%E5%B0%8F%E7%99%BD%E9%B7%BA%E9%A4%90%E5%BB%B3billow-3000%E5%91%8E%E7%B4%94%E7%99%BD%E6%AD%90%E9%99%B8%E9%A2%A8%E6%B9%96%E9%82%8A%E5%B0%8F%E5%B1%8B%E9%A3%BD%E8%A6%BD%E7%99%BD%E9%B7%BA%E6%B9%96%E6%AD%8E%E7%89%B9%E8%89%B2%E5%A4%9A%E5%9C%8B%E8%8F%9C",
-      "room": "Billow"
+      "room": "Billow",
+      "colors": ["white", "brown"]
     },
     {
       "url": "https://hk.ulifestyle.com.hk/cms/images/event/w600/202009/20200923223807_0_119555026-127298095770485-3622839557765579037-o.jpg",
       "source": "https://hk.ulifestyle.com.hk/activity/detail/118476/%E5%A4%A7%E5%9F%94%E7%BE%8E%E9%A3%9F-%E5%A4%A7%E5%9F%94%E5%B0%8F%E7%99%BD%E9%B7%BA%E9%A4%90%E5%BB%B3billow-3000%E5%91%8E%E7%B4%94%E7%99%BD%E6%AD%90%E9%99%B8%E9%A2%A8%E6%B9%96%E9%82%8A%E5%B0%8F%E5%B1%8B%E9%A3%BD%E8%A6%BD%E7%99%BD%E9%B7%BA%E6%B9%96%E6%AD%8E%E7%89%B9%E8%89%B2%E5%A4%9A%E5%9C%8B%E8%8F%9C",
-      "room": "Billow"
+      "room": "Billow",
+      "colors": ["white", "brown"]
     }
   ],
   "white-barn": [
@@ -2452,7 +2523,8 @@
     },
     {
       "url": "https://palace-rest.com.hk/wp-content/uploads/2023/06/5-3.jpg",
-      "source": "https://palace-rest.com.hk/restaurant/%E4%B9%9D%E9%BE%8D%E7%81%A3megabox%E5%BA%97/"
+      "source": "https://palace-rest.com.hk/restaurant/%E4%B9%9D%E9%BE%8D%E7%81%A3megabox%E5%BA%97/",
+      "colors": ["white", "green"]
     },
     {
       "url": "https://palace-rest.com.hk/wp-content/uploads/2023/07/IMG-20240808-WA0034.jpg",
@@ -2880,7 +2952,7 @@
       "url": "https://wevow.esdlife.com/f/extrathumbnail/60dfd04289ecf518443e02289a0cd633da1248553e987cfa68093de05236e25e?h=300",
       "source": "https://wevow.esdlife.com/m/%E7%BF%A0%E7%8E%89%E8%BB%92-The-Square-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
       "room": "Banquet dining",
-      "colors": ["red"]
+      "colors": ["red", "lavender"]
     }
   ],
   "shanghai-garden-central": [
@@ -2897,7 +2969,7 @@
     {
       "url": "https://wevow.esdlife.com/f/extrathumbnail/05f7136bcb0b2ca2dff08f65bf468a55a83d8172404695f9093a123db2e4ea5c?h=300",
       "source": "https://wevow.esdlife.com/m/%E7%B4%AB%E7%8E%89%E8%98%AD-%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A0%B4-Shanghai-Garden-Exchange-Square-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
-      "colors": ["brown", "green", "blue"]
+      "colors": ["brown", "green", "blue", "pink"]
     },
     {
       "url": "https://wevow.esdlife.com/f/extrathumbnail/8a28610507776f5381a347c653ed7e5338f9b1a6e15f749b68f863a83f7fc988?h=300",
@@ -3012,7 +3084,8 @@
   "chiuchow-tai-wai": [
     {
       "url": "https://static5.orstatic.com/userphoto2/photo/2B/1TXO/0D0VJGEDD473F3A36A162Cpx.jpg",
-      "source": "https://www.openrice.com/zh/hongkong/r-%E6%BD%AE%E5%BA%AD-%E5%A4%A7%E5%9C%8D-%E6%BD%AE%E5%B7%9E%E8%8F%9C-r807376/photos"
+      "source": "https://www.openrice.com/zh/hongkong/r-%E6%BD%AE%E5%BA%AD-%E5%A4%A7%E5%9C%8D-%E6%BD%AE%E5%B7%9E%E8%8F%9C-r807376/photos",
+      "colors": ["white"]
     },
     {
       "url": "https://static5.orstatic.com/userphoto2/photo/2F/1XJ0/0DQF8O262F479F9B563B38px.webp",
@@ -3022,11 +3095,13 @@
   "chiuchow-taikoo": [
     {
       "url": "https://static6.orstatic.com/userphoto/doorphoto/2/1OC/00BX7L02D26022279D96C2lv.jpg",
-      "source": "https://www.openrice.com/en/hongkong/r-chiuchow-garden-tai-koo-chiu-chow-dim-sum-r419/photos/interior?PhotoType=Inside"
+      "source": "https://www.openrice.com/en/hongkong/r-chiuchow-garden-tai-koo-chiu-chow-dim-sum-r419/photos/interior?PhotoType=Inside",
+      "colors": ["white", "blue"]
     },
     {
       "url": "https://restaurant.eatsmart.gov.hk/rstimages/365.9taikoo.jpg",
-      "source": "https://restaurant.eatsmart.gov.hk/eng/res.aspx?rst_id=10306"
+      "source": "https://restaurant.eatsmart.gov.hk/eng/res.aspx?rst_id=10306",
+      "colors": ["white", "blue"]
     }
   ],
   "dorsett": [
@@ -3290,6 +3365,18 @@
       "url": "https://www.marriott.com/content/dam/marriott-digital/si/greater-china/hws/h/hkgsc/en_us/photo/unlimited/assets/hkgsc-functionroom-foyer-9819.jpg",
       "source": "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/weddings/",
       "colors": ["white", "peach"]
+    },
+    {
+      "url": "https://s7d1.scene7.com/is/image/marriotts7prod/si-hkgsc-terrace-wedding-36510-37648%3AClassic-Hor?fit=constrain&wid=1215",
+      "source": "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/weddings/gallery/",
+      "colors": ["white", "green"],
+      "caption": "Outdoor ceremony"
+    },
+    {
+      "url": "https://s7d1.scene7.com/is/image/marriotts7prod/si-hkgsc-grand-ballroom-15905%3AClassic-Hor?fit=constrain&wid=1215",
+      "source": "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/weddings/gallery/",
+      "colors": ["white", "champagne"],
+      "room": "Grand Ballroom"
     }
   ],
   "skycity": [
@@ -3317,7 +3404,8 @@
     {
       "url": "https://res.cloudinary.com/lastminute/image/upload/q_auto/v1472478998/Ballroom_-Grand_Ballroom_Wedding_RAH_qnwrhf.jpg",
       "source": "https://www.lastminute.com/hotels/hong-kong/chek-lap-kok/regal-airport-hotel_hid-51980",
-      "room": "Grand Ballroom"
+      "room": "Grand Ballroom",
+      "colors": ["lavender", "champagne", "red"]
     },
     {
       "url": "https://hotels.staticroot.com/image/upload/v1472478999/Ballroom_RAH_o0zcpz.jpg",
@@ -3480,6 +3568,13 @@
       "url": "https://www.heychoices.com/cdn/shop/products/2a174f994bb16b9b11e6ea5c00a671c5e1634493149cb03737b240a99982dcd48x9qfLLCG_800x.jpg?v=1739973957",
       "source": "https://www.heychoices.com/products/%E7%BF%A0%E5%9C%92-popcorn-jade-garden-%E5%A5%BD%E5%94%94%E5%A5%BD",
       "caption": "Reception area"
+    }
+  ],
+  "chiuchow-yoho": [
+    {
+      "url": "https://cms.yohomall.hk/uploads/1035_chiu_chow_garden_eb0036d418.jpg",
+      "source": "https://www.yohomall.hk/zh-hk/shopping/4316/%E6%BD%AE%E5%BA%AD%20ChiuChow%20Garden",
+      "caption": "Restaurant entrance"
     }
   ]
 }

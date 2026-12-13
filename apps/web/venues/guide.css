@@ -2365,10 +2365,15 @@ dialog:has(.large) {
   padding-left: 26px;
   border-left: 1px solid var(--line);
 }
-.advertised + h3 {
+.decor-sources {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+.documented + h3 {
   margin-top: 18px;
 }
-.advertised .colour-option {
+.documented .colour-option {
   background: var(--paper);
 }
 .social > div {

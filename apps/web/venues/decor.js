@@ -14,6 +14,13 @@ export const colours = {
   black: "Black & charcoal",
 };
 
+export const evidenceLabels = {
+  choices: "Published palette choices",
+  example: "Venue example",
+  interior: "Room interior",
+  report: "Independent source",
+};
+
 const platforms = {
   "hotel-icon.com": "Hotel ICON",
   "thevendry.com": "The Vendry",
@@ -54,12 +61,13 @@ export function photoColours(items) {
 }
 
 export function matchesPalette(venue, observed, selected, listedOnly) {
-  const offered = venue.decor?.colors ?? [];
-  if (listedOnly && !offered.length) return false;
+  const documented = venue.decor?.colors ?? [];
+  if (listedOnly && (!documented.length || venue.decor.kind === "report"))
+    return false;
   return (
     !selected.length ||
     selected.some(
-      (c) => offered.includes(c) || (!listedOnly && observed.includes(c)),
+      (c) => documented.includes(c) || (!listedOnly && observed.includes(c)),
     )
   );
 }
