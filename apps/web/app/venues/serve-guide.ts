@@ -138,6 +138,10 @@ export async function serveGuide(request: Request, eventId?: string) {
   );
   return new Response(
     page
+      .replace(
+        "</head>",
+        '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-icon.png"><meta name="apple-mobile-web-app-title" content="LivTales"><meta name="apple-mobile-web-app-capable" content="yes"></head>',
+      )
       .replace("<body>", `<body${workspace}>`)
       .replace("<script>", `<script nonce="${nonce}">`),
     {

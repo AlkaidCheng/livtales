@@ -1,3 +1,4 @@
+import { suggestInstall } from "../lib/install-suggestion";
 import social from "./data/social.json";
 import {
   colours,
@@ -2321,6 +2322,10 @@ document.addEventListener("change", (e) => {
   if (el.id === "language") {
     locale = el.value;
     writePreference("language", locale);
+    if (shared) {
+      stopInstallSuggestion?.();
+      stopInstallSuggestion = suggestInstall(locale);
+    }
     paint();
     return;
   }
@@ -2423,6 +2428,7 @@ document.addEventListener(
   },
   true,
 );
+let stopInstallSuggestion = shared ? suggestInstall(locale) : undefined;
 history.scrollRestoration = "manual";
 window.addEventListener("hashchange", navigate);
 window.addEventListener("focus", sync);

@@ -116,7 +116,9 @@ export function MoreMenuItems({
           }}
         >
           <DownloadIcon />
-          <span>{installText("title")}</span>
+          <span>
+            {installText(installMode === "web" ? "openOrInstall" : "title")}
+          </span>
         </button>
       )}
     </>

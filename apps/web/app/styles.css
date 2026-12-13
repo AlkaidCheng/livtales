@@ -7481,7 +7481,7 @@ html:has(.event-create-dialog[open]) {
   stroke: none;
 }
 
-/* Install app: the two steps Safari on iOS asks for. */
+/* Home Screen instructions in the manual install dialog. */
 .install-app-dialog {
   width: min(360px, calc(100vw - 24px));
 }

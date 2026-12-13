@@ -4,5 +4,12 @@
   "iosStep1": "Tap Share in Safari's toolbar.",
   "iosStep2": "Choose Add to Home Screen.",
   "note": "Runs from your home screen like an app; nothing else changes.",
-  "browserMenu": "Install from your browser's menu."
+  "browserMenu": "Install from your browser's menu.",
+  "intro": "Open it in one tap from your home screen.",
+  "later": "Not now",
+  "showSteps": "Show steps",
+  "done": "Done",
+  "iosStep3": "Turn on Open as Web App if shown, then tap Add.",
+  "useApp": "Use LivTales as an app",
+  "openOrInstall": "Open or install"
 }

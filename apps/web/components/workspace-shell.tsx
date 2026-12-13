@@ -24,6 +24,7 @@ import { BrandLogo } from "./brand-logo";
 import { WorkspaceCommandProvider } from "./context-commands";
 import { ErrorNotice, LoadingState } from "./feedback";
 import { MoreMenu } from "./more-menu";
+import { InstallSuggestion } from "./install-app";
 import { PhoneChrome } from "./phone-chrome";
 import { RailCollections } from "./rail-collections";
 import { SearchEntry } from "./search-entry";
@@ -159,6 +160,7 @@ export function WorkspaceShell({ children }: { readonly children: ReactNode }) {
           onSwitch={changeWorkspace}
         >
           <div className="workspace-shell">
+            <InstallSuggestion />
             <a className="skip-link" href="#workspace-content">
               {t("skipToContent")}
             </a>
