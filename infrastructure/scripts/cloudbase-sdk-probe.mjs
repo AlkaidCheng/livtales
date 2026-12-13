@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import process from "node:process";
 
 import {
@@ -24,7 +25,8 @@ try {
   );
   process.exit(2);
 }
-const { default: cloudbase } = await import("@cloudbase/js-sdk");
+// Use the same Node entry point as the database client.
+const cloudbase = createRequire(import.meta.url)("@cloudbase/js-sdk");
 const app = cloudbase.init({ env: envId, accessKey: apiKey });
 const probeTable = "chronelle_connectivity_probe_87bb3e66_nonexistent";
 let timeoutMs;

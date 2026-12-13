@@ -1,3 +1,5 @@
+import { createRequire } from "node:module";
+
 import { z } from "zod";
 
 const identifierSchema = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/);
@@ -508,7 +510,10 @@ async function awaitRows<T>(
 export async function connectCloudBaseRdb(
   options: CloudBaseRdbConnectionOptions,
 ): Promise<CloudBaseRdbClient> {
-  const { default: cloudbase } = await import("@cloudbase/js-sdk");
+  // The SDK's ESM bundle tries to modify the read-only node:fs namespace.
+  const cloudbase: typeof import("@cloudbase/js-sdk") = createRequire(
+    import.meta.url,
+  )("@cloudbase/js-sdk");
   const app = cloudbase.init({
     env: options.envId,
     accessKey: options.accessKey,
