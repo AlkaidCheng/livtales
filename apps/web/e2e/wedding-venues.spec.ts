@@ -1,24 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { expect, test } from "./fixtures";
+import { expect, type Page, test } from "./fixtures";
 import { addMember } from "./helpers/membership";
 import { openCollection } from "./helpers/quiet-chrome";
 
-test("opens the guide from an empty space and shares a shortlist without an event @webkit-desktop @webkit-mobile", async ({
-  page,
-  request,
-}) => {
-  const email = `wedding-${randomUUID()}@example.test`;
-  const createAccount = async (email: string) => {
-    const identity = await request.post("/api/auth/development/sign-in", {
-      data: { email, displayName: "Planner" },
-    });
-    expect(identity.status()).toBe(200);
-    return identity.json();
-  };
-  const owner = await createAccount(email);
-  const otherEmail = `partner-${randomUUID()}@example.test`;
-  const partner = await createAccount(otherEmail);
-  await addMember(request, owner, { ...partner, email: otherEmail }, "editor");
+async function openGuide(page: Page, email: string) {
   // The CI journey must never depend on gallery hosts.
   await page.route("https://**/*", (route) => {
     const url = new URL(route.request().url());
@@ -41,16 +26,13 @@ test("opens the guide from an empty space and shares a shortlist without an even
   await expect(
     page.getByRole("heading", { name: "Wedding venues" }),
   ).toBeVisible();
-  const space = new URL(page.url()).searchParams.get("space");
-  expect(space).toBe(owner.workspace.id);
-  expect(new URL(page.url()).pathname).toBe("/venues");
-  for (const label of ["Guests", "Budget", "Year"]) {
-    await expect(
-      page.getByRole("spinbutton", { name: new RegExp(label, "u") }),
-    ).toHaveValue("");
-  }
+}
+
+test("sorts published lunch prices before a headcount and restores the list after opening a venue @webkit-desktop @webkit-mobile", async ({
+  page,
+}) => {
+  await openGuide(page, `wedding-sort-${randomUUID()}@example.test`);
   const listing = page.locator(".venue-card");
-  await expect(listing).toHaveCount(24);
   const headings = listing.getByRole("heading");
   const sort = page.getByRole("button", { name: /^Sort by/u });
   await sort.click();
@@ -81,7 +63,35 @@ test("opens the guide from an empty space and shares a shortlist without an even
   await nextVenue.click();
   await page.getByRole("link", { name: "Back to results" }).click();
   await expect(nextVenue).toBeInViewport();
+});
 
+test("opens the guide from an empty space and shares a shortlist without an event @webkit-desktop @webkit-mobile", async ({
+  page,
+  request,
+}) => {
+  const email = `wedding-${randomUUID()}@example.test`;
+  const createAccount = async (email: string) => {
+    const identity = await request.post("/api/auth/development/sign-in", {
+      data: { email, displayName: "Planner" },
+    });
+    expect(identity.status()).toBe(200);
+    return identity.json();
+  };
+  const owner = await createAccount(email);
+  const otherEmail = `partner-${randomUUID()}@example.test`;
+  const partner = await createAccount(otherEmail);
+  await addMember(request, owner, { ...partner, email: otherEmail }, "editor");
+  await openGuide(page, email);
+  const space = new URL(page.url()).searchParams.get("space");
+  expect(space).toBe(owner.workspace.id);
+  expect(new URL(page.url()).pathname).toBe("/venues");
+  for (const label of ["Guests", "Budget", "Year"]) {
+    await expect(
+      page.getByRole("spinbutton", { name: new RegExp(label, "u") }),
+    ).toHaveValue("");
+  }
+  const listing = page.locator(".venue-card");
+  await expect(listing).toHaveCount(24);
   const palette = page.locator(".palette");
   await palette.locator("summary").click();
   await palette.getByRole("button", { name: "Blush pink" }).click();
