@@ -64,8 +64,22 @@ test("shares a wedding shortlist through the event and explores the offline map 
       page.getByRole("spinbutton", { name: new RegExp(label, "u") }),
     ).toHaveValue("");
   }
-  await page.getByRole("searchbox").fill("Dorsett Tsuen Wan");
   const listing = page.locator(".venue-card");
+  await expect(listing).toHaveCount(24);
+  const headings = listing.getByRole("heading");
+  const firstBatch = await headings.allTextContents();
+  await listing.last().scrollIntoViewIfNeeded();
+  const nextVenue = headings.nth(firstBatch.length).getByRole("link");
+  await expect(nextVenue).toBeVisible();
+  expect(
+    (await headings.allTextContents()).slice(0, firstBatch.length),
+  ).toEqual(firstBatch);
+  await nextVenue.click();
+  await page.getByRole("link", { name: "Back to results" }).click();
+  await expect(nextVenue).toBeInViewport();
+
+  await page.getByRole("searchbox").fill("Dorsett Tsuen Wan");
+  await expect(listing).toHaveCount(1);
   await expect(listing).toContainText("per table");
   const guests = page.getByRole("spinbutton", { name: "Guests" });
   await guests.fill("132");

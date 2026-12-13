@@ -642,10 +642,11 @@ main:focus-visible {
   background: var(--sky);
   color: #455675;
 }
-.more {
-  display: flex;
-  margin: 32px auto 12px;
-  min-width: 180px;
+.list-count {
+  display: block;
+  margin: 28px auto 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .compact-list {
   display: grid;

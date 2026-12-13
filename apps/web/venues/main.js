@@ -1,3 +1,4 @@
+import { mountListings } from "./listings.js";
 import { photosFor, mountGallery, photoPath } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
 import lexicon from "./data/words.json";
@@ -172,7 +173,8 @@ let saved = new Set(),
   chartPage = 0,
   disposeMap,
   overviewCamera;
-let limit = 24,
+let visibleCards = 0,
+  disposeListings,
   scrolled = 0,
   lastList = "browse",
   roomIndex = -1,
@@ -654,12 +656,23 @@ function card({ v, first }, compact) {
   );
 }
 function results() {
+  disposeListings?.();
+  disposeListings = undefined;
   const page = route()[0] || "browse",
     list = page === "list",
     isMap = page === "map";
+  disposeMap?.();
+  disposeMap = undefined;
+  const target = $("#results");
+  if (page === "saved" && bookmarkError) {
+    target.innerHTML =
+      '<p class="warning">' +
+      t("Bookmarks unavailable. Check access or try again.") +
+      "</p>";
+    return;
+  }
   const matches = getMatches(page === "saved");
   const total = matches.length;
-  const target = $("#results");
   const toggle = (view, label, symbol) =>
     '<a href="#' +
     view +
@@ -695,8 +708,6 @@ function results() {
         toggle("map", "Map", "map") +
         "</div>") +
     "</div></div>";
-  disposeMap?.();
-  disposeMap = undefined;
   if (!total) {
     target.insertAdjacentHTML(
       "beforeend",
@@ -731,16 +742,22 @@ function results() {
       ) +
       '</small><div class="' +
       (list ? "compact-list" : "card-grid") +
-      '">' +
-      matches
-        .slice(0, limit)
-        .map((row) => card(row, list))
-        .join("") +
-      "</div>" +
-      (total > limit
-        ? action("more", "Show more", "plus", "outline more")
-        : ""),
+      '"></div><small class="list-count" role="status"></small>',
   );
+  const status = target.querySelector(".list-count");
+  disposeListings = mountListings(status.previousElementSibling, matches, {
+    restored: visibleCards,
+    onCoverError: retryCover,
+    render: (row) => card(row, list),
+    cover: ({ v }) => {
+      const photo = galleryItems.get(v.id)[0];
+      return photo && photoPath(photo.url);
+    },
+    onCount: (count) => {
+      visibleCards = count;
+      status.textContent = count + " / " + total + " " + translate("venues");
+    },
+  });
 }
 function listings(page) {
   const first = page === "browse" || page === "list";
@@ -1522,6 +1539,8 @@ function setLocale() {
   document.title = `席間 · ${translate("Hong Kong wedding venues")}`;
 }
 function paint() {
+  disposeListings?.();
+  disposeListings = undefined;
   const [page, id] = route();
   disposeMap?.();
   disposeMap = undefined;
@@ -1532,15 +1551,10 @@ function paint() {
   else {
     lastList = ["list", "map", "saved"].includes(page) ? page : "browse";
     listings(lastList);
-    if (lastList === "saved" && bookmarkError)
-      $("#results").innerHTML =
-        '<p class="warning">' +
-        t("Bookmarks unavailable. Check access or try again.") +
-        "</p>";
   }
 }
 function updateFilters() {
-  limit = 24;
+  visibleCards = 0;
   chartPage = 0;
   overviewCamera = undefined;
   paint();
@@ -1554,7 +1568,8 @@ function reset() {
 function navigate() {
   if (sheet.open) sheet.close();
   const [page, id] = route();
-  if (page === "venue") scrolled = window.scrollY;
+  const leavingResults = !!$("#results");
+  if (leavingResults) scrolled = window.scrollY;
   if (page === "compare" && id) {
     try {
       const input = JSON.parse(decodeURIComponent(id));
@@ -1567,10 +1582,11 @@ function navigate() {
     }
   }
   const back = page === lastList || (!page && lastList === "browse");
+  if (!back && page !== "venue" && page !== "compare") visibleCards = 0;
   paint();
   root.focus({ preventScroll: true });
   window.scrollTo(0, back ? scrolled : 0);
-  if (page !== "venue") scrolled = 0;
+  if (page !== "venue" && page !== "compare") scrolled = 0;
 }
 function updateBookmarks() {
   header();
@@ -1669,10 +1685,6 @@ document.addEventListener("click", (event) => {
     case "save":
       toggleSave(id);
       break;
-    case "more":
-      limit += 24;
-      results();
-      break;
     case "compare":
       toggleCompare(JSON.parse(button.dataset.pick));
       break;
@@ -1728,7 +1740,7 @@ document.addEventListener("input", (e) => {
   if (e.target.id !== "search") return;
   settings.query = e.target.value;
   overviewCamera = undefined;
-  limit = 24;
+  visibleCards = 0;
   chartPage = 0;
   results();
 });
@@ -1785,42 +1797,38 @@ document.addEventListener("change", (e) => {
     }
   }
   if ($("#results")) {
-    limit = 24;
+    visibleCards = 0;
     overviewCamera = undefined;
     chartPage = 0;
     results();
   } else paint();
 });
-document.addEventListener(
-  "error",
-  (e) => {
-    const image = e.target;
-    if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
-    // A publisher can block a cover while other sources still work.
-    const urls = galleryItems.get(image.dataset.venue);
-    const src = image.getAttribute("src");
-    const index = urls.findIndex(
-      (item) => item.url === src || photoPath(item.url) === src,
-    );
-    if (index < 0) {
-      image.remove();
-      return;
-    }
-    if (src !== urls[index].url && navigator.onLine) {
-      image.src = urls[index].url;
-      return;
-    }
-    const next = urls[index + 1];
-    if (
-      next &&
-      index < 2 &&
-      (navigator.onLine || photoPath(next.url) !== next.url)
-    )
-      image.src = photoPath(next.url);
-    else image.remove();
-  },
-  true,
-);
+function retryCover(image) {
+  if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
+  // A publisher can block a cover while other sources still work.
+  const urls = galleryItems.get(image.dataset.venue);
+  const src = image.getAttribute("src");
+  const index = urls.findIndex(
+    (item) => item.url === src || photoPath(item.url) === src,
+  );
+  if (index < 0) {
+    image.remove();
+    return;
+  }
+  if (src !== urls[index].url && navigator.onLine) {
+    image.src = urls[index].url;
+    return;
+  }
+  const next = urls[index + 1];
+  if (
+    next &&
+    index < 2 &&
+    (navigator.onLine || photoPath(next.url) !== next.url)
+  )
+    image.src = photoPath(next.url);
+  else image.remove();
+}
+document.addEventListener("error", (e) => retryCover(e.target), true);
 document.addEventListener(
   "load",
   (e) => {
