@@ -1,3 +1,4 @@
+import { photosFor, mountGallery } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
 import lexicon from "./data/words.json";
 import {
@@ -29,6 +30,7 @@ const html = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 const tokens = {
+  photos: "M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5M15 9h1",
   heart: "M6 3h12v18l-6-4-6 4z",
   map: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
@@ -102,6 +104,7 @@ const order = {
   size: "Smallest rooms first",
   name: "Name",
 };
+const galleryItems = new Map(catalogue.map((v) => [v.id, photosFor(v)]));
 const places = new Map(catalogue.map((v) => [v.id, v]));
 const districts = [...new Set(catalogue.map((v) => v.district))].sort();
 const dataStrings = (v) =>
@@ -322,7 +325,7 @@ function getMatches(bookmarks = false) {
       (s.type && s.type !== v.type) ||
       (s.district && s.district !== v.district) ||
       (s.walk && (v.walk == null || v.walk > Number(s.walk))) ||
-      (s.image && !v.photo) ||
+      (s.image && !galleryItems.get(v.id).length) ||
       (s.promotion && !v.offers?.length)
     )
       continue;
@@ -363,10 +366,12 @@ function getMatches(bookmarks = false) {
     const rank =
       (first?.current ? 6 : 0) +
       (!s.year && first?.rate.until ? 2 : 0) +
-      (rooms.length ? 3 : 0) +
+      (rooms.length || (!s.guests && v.rooms.some((room) => room.tables))
+        ? 3
+        : 0) +
       (first?.cost ? 2 : first ? 1 : 0) +
-      (v.photo ? 1 : 0) +
-      (v.walk != null && v.walk <= 7 ? 1 : 0) -
+      Math.min(2, galleryItems.get(v.id).length) +
+      (v.walk != null && v.walk <= 10 ? 1 : 0) -
       (first?.fit === false ? 6 : 0) -
       (s.budget && first?.cost?.low > s.budget ? 4 : 0);
     rows.push({ v, first, rank, size });
@@ -482,8 +487,10 @@ function pickRoom(v, first) {
       .sort((a, b) => a.max - b.max)[0] ?? v.rooms[0]
   );
 }
-function photo(v, room) {
-  const url = room?.photo || v.photo;
+function photo(v, room, illustrated = false) {
+  const url = illustrated
+    ? null
+    : room?.photo || galleryItems.get(v.id)[0]?.url;
   return (
     '<div class="picture art-' +
     (v.id.length % 3) +
@@ -493,7 +500,9 @@ function photo(v, room) {
     t("Illustration") +
     "</span>" +
     (url
-      ? '<img alt="' +
+      ? '<img data-venue="' +
+        v.id +
+        '" alt="' +
         t("Venue photo") +
         " · " +
         html(name(v)) +
@@ -502,6 +511,42 @@ function photo(v, room) {
         '">'
       : "") +
     "</div>"
+  );
+}
+function renderGallery(host, v, room, at) {
+  const items = photosFor(v, room);
+  const full = host === sheet;
+  const gallery = mountGallery(host, items, {
+    full,
+    t: translate,
+    title: name(v),
+    icon,
+    start: Math.max(
+      0,
+      items.findIndex((item) => item.url === at),
+    ),
+    source: v.photoSource ?? v.sources[0],
+    fallback: photo(v, undefined, true),
+    open: (url) => openPhotos(v, room, url),
+  });
+  if (full) {
+    gallery.tabIndex = -1;
+    gallery.focus({ preventScroll: true });
+  }
+}
+function openPhotos(v, room, url) {
+  modal("Gallery", "");
+  renderGallery(sheet, v, room, url);
+}
+function galleryBadge(v) {
+  const count = galleryItems.get(v.id).length;
+  if (count < 2) return "";
+  return action(
+    "photo:" + v.id,
+    String(count),
+    "photos",
+    "gallery-badge",
+    'aria-label="' + t("Gallery") + " · " + count + " · " + html(name(v)) + '"',
   );
 }
 function costBlock(first) {
@@ -580,6 +625,7 @@ function card({ v, first }, compact) {
     t(types[v.type]) +
     "</span>" +
     bookmark(v) +
+    galleryBadge(v) +
     "</div>" +
     '<div class="identity"><div class="eyeline">' +
     icon("pin") +
@@ -1167,20 +1213,7 @@ function details(v) {
     "</a>" +
     bookmark(v) +
     "</div>" +
-    '<section class="overview"><div class="showcase">' +
-    (room?.photo || v.photo
-      ? '<button data-click="photo" aria-label="' +
-        t("View full photo") +
-        '">' +
-        photo(v, room) +
-        "</button>"
-      : photo(v)) +
-    '<div class="caption">' +
-    link(
-      photoLink,
-      t(v.photoSource ? "Photo source" : "Room photos & information"),
-    ) +
-    "</div></div>" +
+    '<section class="overview"><div class="showcase"></div>' +
     '<div class="intro"><span class="tag">' +
     t(types[v.type]) +
     "</span><h1>" +
@@ -1260,7 +1293,13 @@ function details(v) {
     " " +
     t("Floor plans and photos may show optional decorations.") +
     "</p>" +
-    [...new Set([...v.sources, photoLink])]
+    [
+      ...new Set([
+        ...v.sources,
+        photoLink,
+        ...photosFor(v).map((item) => item.source),
+      ]),
+    ]
       .map((url, i) => {
         const labels = [
           ...new Set(
@@ -1284,6 +1323,7 @@ function details(v) {
       .join("") +
     "</section>" +
     foot();
+  renderGallery($(".showcase"), v, room);
   startMap([v]);
 }
 
@@ -1670,18 +1710,9 @@ document.addEventListener("click", (event) => {
     case "jump":
       document.getElementById(id).scrollIntoView();
       break;
-    case "photo": {
-      const v = currentVenue();
-      modal(
-        "Venue photo",
-        photo(v, v.rooms[roomIndex]) +
-          link(
-            v.rooms[roomIndex]?.photoSource || v.photoSource || v.sources[0],
-            t("Room photos & information"),
-          ),
-      );
+    case "photo":
+      openPhotos(places.get(id));
       break;
-    }
   }
 });
 sheet.addEventListener("submit", (e) => {
@@ -1763,7 +1794,16 @@ document.addEventListener("change", (e) => {
 document.addEventListener(
   "error",
   (e) => {
-    if (e.target instanceof HTMLImageElement) e.target.remove();
+    const image = e.target;
+    if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
+    // A publisher can block a cover while other sources still work.
+    const urls = galleryItems.get(image.dataset.venue);
+    const index = urls.findIndex(
+      (item) => item.url === image.getAttribute("src"),
+    );
+    if (navigator.onLine && index >= 0 && index < 2 && urls[index + 1])
+      image.src = urls[index + 1].url;
+    else image.remove();
   },
   true,
 );

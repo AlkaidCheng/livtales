@@ -25,7 +25,18 @@ test("shares a wedding shortlist through the event and explores the offline map 
   expect(created.status()).toBe(201);
   const event = await created.json();
   // The CI journey must never depend on gallery hosts.
-  await page.route("https://**/*", (route) => route.abort());
+  await page.route("https://**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (
+      url.hostname !== "www.dorsetthotels.com" ||
+      url.pathname.includes("ballroom-2")
+    )
+      return route.abort();
+    return route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#eee8fa"/></svg>',
+    });
+  });
   await page.goto("/sign-in/development");
   await page.getByLabel("Name", { exact: true }).fill("Planner");
   await page.getByLabel("Email").fill(email);
@@ -84,6 +95,16 @@ test("shares a wedding shortlist through the event and explores the offline map 
     .getByRole("link")
     .click();
   await expect(page.locator(".pin")).toHaveCount(1);
+  const album = page.locator(".showcase");
+  await album.getByRole("button", { name: "Next photo" }).click();
+  await expect(album.locator(".counter")).toHaveText(/^2 \/ /u);
+  await album.locator(".slide").nth(1).click();
+  const viewer = page.getByRole("dialog", { name: "Gallery" });
+  await expect(viewer.locator(".counter")).toHaveText(/^2 \/ /u);
+  await viewer.getByRole("button", { name: "Previous photo" }).click();
+  await expect(viewer.locator(".counter")).toHaveText(/^1 \/ /u);
+  await viewer.getByRole("button", { name: "Close" }).click();
+  await expect(viewer).toBeHidden();
   await page
     .locator(".rate")
     .first()
