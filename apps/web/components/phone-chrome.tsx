@@ -182,9 +182,12 @@ export function PhoneChrome({
           aria-label={nav("menu")}
           aria-haspopup="dialog"
           aria-expanded={drawerOpen}
-          onClick={() =>
-            setSheet((open) => (open === "drawer" ? null : "drawer"))
-          }
+          onClick={(event) => {
+            // WebKit may leave a tapped button unfocused. Give the dialog
+            // a return target before opening the drawer.
+            event.currentTarget.focus({ preventScroll: true });
+            setSheet((open) => (open === "drawer" ? null : "drawer"));
+          }}
         >
           <MenuIcon />
           {/* The account's dot, while its block is out of sight in the drawer. */}
@@ -366,7 +369,10 @@ export function PhoneChrome({
             aria-label={nav("more")}
             aria-haspopup="dialog"
             aria-expanded={sheet === "more"}
-            onClick={() => setSheet("more")}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setSheet("more");
+            }}
           >
             <MoreGridIcon />
           </button>
