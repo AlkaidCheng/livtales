@@ -1,5 +1,28 @@
 import galleries from "./data/galleries.json";
 
+const files = globalThis.venueFiles ?? {};
+
+export function photoPath(url, filesByUrl = files, location = window.location) {
+  const file = filesByUrl[url];
+  if (!file) return url;
+  if (!/^\/venues\/[a-f0-9-]+\/?$/iu.test(location.pathname))
+    return "photos/" + file;
+  const query = new URLSearchParams(location.search);
+  query.set("photo", file);
+  return "?" + query.toString();
+}
+
+function setPhoto(img, url, onFailure) {
+  img.referrerPolicy = "no-referrer";
+  const src = photoPath(url);
+  img.onerror = () => {
+    if (src !== url && img.getAttribute("src") === src && navigator.onLine)
+      img.src = url;
+    else onFailure();
+  };
+  img.src = src;
+}
+
 // A selected room takes the first position. A venue-wide photo never inherits a room label.
 export function photosFor(venue, room) {
   const photos = new Map();
@@ -18,7 +41,9 @@ export function photosFor(venue, room) {
     );
   for (const entry of galleries[venue.id] ?? [])
     add(entry.url, entry.source, entry.room);
-  const items = [...photos.values()];
+  const items = [...photos.values()].sort(
+    (a, b) => Number(!!files[b.url]) - Number(!!files[a.url]),
+  );
   if (room)
     items.sort(
       (a, b) => Number(b.room === room.name) - Number(a.room === room.name),
@@ -144,16 +169,13 @@ export function mountGallery(
       );
       const miniature = make("img", "", frame.thumb);
       miniature.alt = "";
-      miniature.referrerPolicy = "no-referrer";
-      miniature.src = item.url;
+      setPhoto(miniature, item.url, () => miniature.remove());
     }
     img.alt = label;
-    img.referrerPolicy = "no-referrer";
     img.decoding = "async";
     img.loading = i < 2 || i === start ? "eager" : "lazy";
     img.draggable = false;
-    img.onerror = () => remove(frame);
-    img.src = item.url;
+    setPhoto(img, item.url, () => remove(frame));
   });
   show(0);
   if (start) go(start, true);

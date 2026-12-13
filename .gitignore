@@ -47,3 +47,6 @@ GEMINI*.md
 .gemini/
 .roo/
 .windsurf/
+
+# Locally cached venue photos stay with the private deployment.
+/apps/web/venues/photos/

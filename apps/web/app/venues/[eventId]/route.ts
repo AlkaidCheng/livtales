@@ -22,6 +22,9 @@ export async function GET(
   const { eventId } = await context.params;
   const url = new URL(request.url);
   const space = url.searchParams.get("space");
+  const photo = url.searchParams.get("photo");
+  if (photo !== null && !/^[a-f0-9]{64}\.webp$/u.test(photo))
+    return failure(404);
   const valid = (id: string) => objectIdParamsSchema.safeParse({ id }).success;
   if (!valid(eventId) || (space !== null && !valid(space))) return failure(404);
   const session = readSessionToken(null, request.headers.get("cookie"));
@@ -58,6 +61,26 @@ export async function GET(
     });
   if (response.status !== 200)
     return failure([403, 404].includes(response.status) ? 404 : 503);
+  // The filename is a digest from the catalogue. This route never fetches a
+  // publisher URL or accepts an arbitrary path from the browser.
+  if (photo) {
+    let bytes: Buffer;
+    try {
+      bytes = await readFile(join(process.cwd(), "venues/dist/photos", photo));
+    } catch (error) {
+      return failure(
+        (error as NodeJS.ErrnoException).code === "ENOENT" ? 404 : 503,
+      );
+    }
+    return new Response(new Uint8Array(bytes), {
+      headers: {
+        ...privateHeaders,
+        "content-type": "image/webp",
+        "cache-control": "private, max-age=86400",
+        "x-content-type-options": "nosniff",
+      },
+    });
+  }
   const page = await readFile(
     join(process.cwd(), "venues/dist/index.html"),
     "utf8",

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "../app/venues/[eventId]/route";
 import { sessionCookieName } from "../lib/session-cookie";
 
-const readGuide = vi.hoisted(() => vi.fn<() => Promise<string>>());
+const readGuide = vi.hoisted(() => vi.fn<() => Promise<string | Buffer>>());
 vi.mock("node:fs/promises", () => ({ readFile: readGuide }));
 
 const api = vi.fn<typeof fetch>();
@@ -16,8 +16,10 @@ function requestGuide({
   workspace = "",
   session = true,
   scriptNonce = nonce,
+  photo = "",
 } = {}) {
   const url = new URL(`/venues/${id}`, "https://web.example.test");
+  if (photo) url.searchParams.set("photo", photo);
   if (workspace) url.searchParams.set("space", workspace);
   const headers = new Headers();
   if (session)
@@ -86,6 +88,35 @@ describe("event venue guide", () => {
       expect(readGuide).not.toHaveBeenCalled();
     },
   );
+
+  it("serves only cached, digest-named photos after checking event access", async () => {
+    const photo = "a".repeat(64) + ".webp";
+    for (const name of [
+      "../" + photo,
+      "https://example.test/image.webp",
+      photo + ".html",
+    ]) {
+      expectPrivate(await requestGuide({ photo: name }), 404);
+    }
+    expect(api).not.toHaveBeenCalled();
+    api.mockResolvedValueOnce(new Response(null, { status: 404 }));
+    expectPrivate(await requestGuide({ photo }), 404);
+    expect(readGuide).not.toHaveBeenCalled();
+    api.mockResolvedValue(Response.json({ id: eventId }));
+    readGuide.mockRejectedValueOnce(
+      Object.assign(new Error(), { code: "ENOENT" }),
+    );
+    expectPrivate(await requestGuide({ photo }), 404);
+    readGuide.mockResolvedValueOnce(Buffer.from("sample"));
+    const image = await requestGuide({ photo, workspace: space });
+    expect(image.status).toBe(200);
+    expect(image.headers.get("content-type")).toBe("image/webp");
+    expect(image.headers.get("cache-control")).toContain("private");
+    expect(await image.text()).toBe("sample");
+    expect(readGuide).toHaveBeenLastCalledWith(
+      expect.stringContaining(`venues/dist/photos/${photo}`),
+    );
+  });
 
   it("withholds the guide when the access check fails", async () => {
     api.mockRejectedValue(new Error("connection failed"));

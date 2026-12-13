@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "venues:photos": "node scripts/cache-venue-photos.mjs",
     "venues": "node scripts/build-venues.mjs",
     "build": "pnpm venues && pnpm messages && pnpm --filter @livtales/api-client build && next build",
     "dev": "pnpm venues && pnpm messages && pnpm --filter @livtales/api-client build && next dev",

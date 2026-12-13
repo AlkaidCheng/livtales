@@ -1,9 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { photosFor } from "../venues/gallery.js";
+import { photoPath, photosFor } from "../venues/gallery.js";
 import catalogue from "../venues/data/catalogue.json" with { type: "json" };
 import galleries from "../venues/data/galleries.json" with { type: "json" };
 
 describe("photo selection", () => {
+  it("links to local copies beside a file or through the selected event", () => {
+    const link = "https://example.test/hall.jpeg";
+    const files = { [link]: "test.webp" };
+    const hosted = new URL("https://example.test/venues/ab12?space=cd34#map");
+    expect(photoPath(link, files, new URL("file:///guide/index.html"))).toBe(
+      "photos/test.webp",
+    );
+    expect(photoPath(link, files, hosted)).toBe("?space=cd34&photo=test.webp");
+    expect(photoPath(link, {}, hosted)).toBe(link);
+    expect(hosted.search).toBe("?space=cd34");
+  });
+
   it("keeps the cover once and promotes identified photos of the selected hall", () => {
     const entry = {
       id: "test-venue",

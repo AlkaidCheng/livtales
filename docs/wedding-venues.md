@@ -21,7 +21,17 @@ Estimates round the required table count up, enforce published billing minimums,
 
 ## Build and maintain
 
-Run `pnpm --filter @livtales/web venues` to generate `apps/web/venues/dist/index.html`. This single file also works in a local browser with device-only bookmarks. External photos and reference links require a connection. An illustration labelled as such appears when a remote picture is missing or blocked. Photos remain with their publishers. The guide contains no downloaded image collection.
+Run `pnpm --filter @livtales/web venues` to generate `apps/web/venues/dist/index.html`. The file works in a local browser with device-only bookmarks. The catalogue, map and estimates work offline.
+
+### Local photos
+
+For a private build, place permitted WebP copies in `apps/web/venues/photos/`. The filename is the lowercase SHA-256 digest of the original photo URL followed by `.webp`. These copies are excluded from Git. The optional `pnpm --filter @livtales/web venues:photos` command uses Playwright Chromium to populate missing files from publicly displayable photos. Run it only for material you may store. It skips denied requests, responses marked no-store and unsupported files. The normal build makes no publisher requests.
+
+Run the guide build after populating the cache. Keep `dist/index.html` and its sibling `dist/photos/` directory together when copying the guide. The viewer prefers local files, keeps source links and uses an explicitly labelled illustration if no image is available. The online catalogue can still load uncached photos from publishers.
+
+For a private LivTales deployment, include `apps/web/venues/photos/` in the build context before building the web container. A clean source checkout has only links. The hosted version serves each available copy through the event access check and permits browser-private caching for one day. To share copies beyond private use, confirm permissions with the publishers.
+
+### Web integration
 
 The web build includes the file in the Next.js standalone output. The authenticated route at `/venues/<eventId>?space=<workspaceId>` checks event access using the existing API and sends a private, non-cacheable response. There are no new service credentials, API routes, tables or CloudBase collections. The Mini Program is unchanged.
 

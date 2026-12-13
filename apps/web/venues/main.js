@@ -1,4 +1,4 @@
-import { photosFor, mountGallery } from "./gallery.js";
+import { photosFor, mountGallery, photoPath } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
 import lexicon from "./data/words.json";
 import {
@@ -507,7 +507,7 @@ function photo(v, room, illustrated = false) {
         " · " +
         html(name(v)) +
         '" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' +
-        html(url) +
+        html(photoPath(url)) +
         '">'
       : "") +
     "</div>"
@@ -1798,11 +1798,25 @@ document.addEventListener(
     if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
     // A publisher can block a cover while other sources still work.
     const urls = galleryItems.get(image.dataset.venue);
+    const src = image.getAttribute("src");
     const index = urls.findIndex(
-      (item) => item.url === image.getAttribute("src"),
+      (item) => item.url === src || photoPath(item.url) === src,
     );
-    if (navigator.onLine && index >= 0 && index < 2 && urls[index + 1])
-      image.src = urls[index + 1].url;
+    if (index < 0) {
+      image.remove();
+      return;
+    }
+    if (src !== urls[index].url && navigator.onLine) {
+      image.src = urls[index].url;
+      return;
+    }
+    const next = urls[index + 1];
+    if (
+      next &&
+      index < 2 &&
+      (navigator.onLine || photoPath(next.url) !== next.url)
+    )
+      image.src = photoPath(next.url);
     else image.remove();
   },
   true,
