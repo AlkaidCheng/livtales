@@ -12,6 +12,7 @@ import { EditorDraftProvider } from "../lib/editor-draft-context";
 import { EventCollectionProvider } from "../lib/event-collection-state";
 import { EventScopeProvider } from "../lib/event-scope";
 import { LiveProvider } from "../lib/live/live-provider";
+import { queryKeys } from "../lib/queries";
 import { watchTips } from "../lib/tooltips";
 
 export function Providers({ children }: { readonly children: ReactNode }) {
@@ -29,18 +30,21 @@ function SessionBoundary({ children }: { readonly children: ReactNode }) {
 }
 
 function SessionProviders({ children }: { readonly children: ReactNode }) {
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            refetchOnWindowFocus: false,
-            retry: 1,
-            staleTime: 15_000,
-          },
+  const { discoveredSession } = useAuthSession();
+  const [queryClient] = useState(() => {
+    const client = new QueryClient({
+      defaultOptions: {
+        queries: {
+          refetchOnWindowFocus: false,
+          retry: 1,
+          staleTime: 15_000,
         },
-      }),
-  );
+      },
+    });
+    if (discoveredSession)
+      client.setQueryData(queryKeys.session, discoveredSession);
+    return client;
+  });
 
   useEffect(() => () => queryClient.clear(), [queryClient]);
 

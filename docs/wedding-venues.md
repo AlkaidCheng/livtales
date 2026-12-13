@@ -22,6 +22,8 @@ The guide opens with published unit prices. Enter a guest count to see estimated
 
 Each entry links to its venue pages, brochures or directory listings. Room layouts, photos, access details, offers and prices are a dated research snapshot. Confirm the event date, room, private-use terms, minimum spend and final price directly. An advertised offer can have both a booking deadline and a separate event window.
 
+Menus marked **Expired · reference only** remain in the detail page for historical context. The guide omits them from listing prices, budget calculations and year matches. Set `referenceOnly` when a price has expired or a file name advertises a newer year than the menu inside.
+
 Estimates round the required table count up, enforce published billing minimums, include selected drinks and apply known service charges. The comparison shows unpriced items and restrictions separately. If seats per table are unknown, the listing retains the unit price. An estimate with unknown service, an open-ended price or insufficient seating evidence cannot meet the strict year and budget filter. The guide makes no automatic adjustment for inflation and applies no promotional discounts. Ceremony packages are separate from meals.
 
 ## Build and maintain
@@ -32,9 +34,9 @@ Run `pnpm --filter @livtales/web venues` to generate `apps/web/venues/dist/index
 
 For a private build, place permitted WebP copies in `apps/web/venues/photos/`. The filename is the lowercase SHA-256 digest of the original photo URL followed by `.webp`. These copies are excluded from Git. The optional `pnpm --filter @livtales/web venues:photos` command uses Playwright Chromium to populate missing files from publicly displayable photos. Run it only for material you may store. It skips denied requests, responses marked no-store and unsupported files. The normal build makes no publisher requests.
 
-Run the guide build after populating the cache. Keep `dist/index.html` and its sibling `dist/photos/` directory together when copying the guide. The viewer prefers local files, keeps source links and uses an explicitly labelled illustration if no image is available. The online catalogue can still load uncached photos from publishers.
+Run the guide build after populating the cache. The build creates 320 and 640 pixel wide previews alongside each original without enlarging smaller photos. Cards use the smaller file on standard-density displays and the larger one on high-density displays. Compact lists, comparison tables, filmstrips and browsers reporting data saver use the smaller preview. The full viewer uses the original. Keep `dist/index.html` and its sibling `dist/photos/` directory together when copying the guide. The viewer prefers local files, keeps source links and uses an explicitly labelled illustration if no image is available. The online catalogue can still load uncached photos from publishers.
 
-For a private LivTales deployment, include `apps/web/venues/photos/` in the build context before building the web container. A clean source checkout has only links. The hosted version serves each available copy through the same access check as the page and permits browser-private caching for one day. To share copies beyond private use, confirm permissions with the publishers.
+For a private LivTales deployment, include `apps/web/venues/photos/` in the build context before building the web container. A clean source checkout has only links. The hosted version checks access to previews and originals and permits browser-private caching for one day. Simultaneous photo reads for the same session, space and event share one pending permission check. Once it finishes, the next request to the server checks access again. To share copies beyond private use, confirm permissions with the publishers.
 
 ### Web integration
 

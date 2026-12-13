@@ -16,6 +16,8 @@ function requestGuide({
   id = eventId,
   workspace = "",
   session = true,
+  token = "session-token",
+  signal = new AbortController().signal,
   scriptNonce = nonce,
   photo = "",
 } = {}) {
@@ -24,9 +26,9 @@ function requestGuide({
   if (workspace) url.searchParams.set("space", workspace);
   const headers = new Headers();
   if (session)
-    headers.set("cookie", `theme=dark; ${sessionCookieName}=session-token`);
+    headers.set("cookie", `theme=dark; ${sessionCookieName}=${token}`);
   if (scriptNonce) headers.set("x-nonce", scriptNonce);
-  return GET(new Request(url, { headers }), {
+  return GET(new Request(url, { headers, signal }), {
     params: Promise.resolve({ eventId: id }),
   });
 }
@@ -146,6 +148,8 @@ describe("event venue guide", () => {
       "../" + photo,
       "https://example.test/image.webp",
       photo + ".html",
+      `${"a".repeat(64)}-321.webp`,
+      `${"a".repeat(64)}-320-640.webp`,
     ]) {
       expectPrivate(await requestGuide({ photo: name }), 404);
     }
@@ -167,6 +171,72 @@ describe("event venue guide", () => {
     expect(readGuide).toHaveBeenLastCalledWith(
       expect.stringContaining(`venues/dist/photos/${photo}`),
     );
+  });
+
+  it("shares a pending access check across sizes but checks again after revocation", async () => {
+    const gate = Promise.withResolvers<Response>();
+    api
+      .mockReturnValueOnce(gate.promise)
+      .mockResolvedValueOnce(new Response(null, { status: 403 }));
+    const first = `${"a".repeat(64)}-320.webp`;
+    const second = `${"b".repeat(64)}-640.webp`;
+    const pair = Promise.all([
+      requestGuide({ photo: first }),
+      requestGuide({ photo: second }),
+    ]);
+    await vi.waitFor(() => expect(api).toHaveBeenCalledOnce());
+    expect(readGuide).not.toHaveBeenCalled();
+    gate.resolve(Response.json({ id: eventId }));
+    const images = await pair;
+    expect(images.map((r) => r.status)).toEqual([200, 200]);
+    expect(api).toHaveBeenCalledOnce();
+    for (const file of [first, second])
+      expect(readGuide).toHaveBeenCalledWith(
+        expect.stringContaining(`/photos/${file}`),
+      );
+    expectPrivate(await requestGuide({ photo: first }), 404);
+    expect(api).toHaveBeenCalledTimes(2);
+    expect(readGuide).toHaveBeenCalledTimes(2);
+  });
+
+  it("isolates overlapping permissions by session, space and event", async () => {
+    const photo = `${"f".repeat(64)}.webp`;
+    const gate = Promise.withResolvers<Response>();
+    api
+      .mockReturnValueOnce(gate.promise)
+      .mockImplementation(async () => new Response(null, { status: 403 }));
+    const allowed = requestGuide({ photo, workspace: space });
+    await vi.waitFor(() => expect(api).toHaveBeenCalledOnce());
+    const denied = await Promise.all([
+      requestGuide({ photo, workspace: space, token: "other" }),
+      requestGuide({ photo, workspace: eventId }),
+      requestGuide({ photo, workspace: space, id: space }),
+    ]);
+    for (const response of denied) expectPrivate(response, 404);
+    expect(readGuide).not.toHaveBeenCalled();
+    gate.resolve(Response.json({ id: eventId }));
+    expect((await allowed).status).toBe(200);
+  });
+
+  it("keeps a sibling image alive on cancellation and retries failed checks", async () => {
+    const photo = `${"f".repeat(64)}.webp`;
+    const gate = Promise.withResolvers<Response>();
+    const controller = new AbortController();
+    api
+      .mockReturnValueOnce(gate.promise)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(Response.json({ id: eventId }));
+    const cancelled = requestGuide({ photo, signal: controller.signal });
+    const sibling = requestGuide({ photo });
+    await vi.waitFor(() => expect(api).toHaveBeenCalledOnce());
+    controller.abort();
+    expect(api.mock.calls[0]?.[1]?.signal?.aborted).toBe(false);
+    gate.resolve(Response.json({ id: eventId }));
+    expectPrivate(await cancelled, 503);
+    expect((await sibling).status).toBe(200);
+    expectPrivate(await requestGuide({ photo }), 503);
+    expect((await requestGuide({ photo })).status).toBe(200);
+    expect(api).toHaveBeenCalledTimes(3);
   });
 
   it("withholds the guide when the access check fails", async () => {

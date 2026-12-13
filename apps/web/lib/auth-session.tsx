@@ -1,6 +1,7 @@
 "use client";
 
 import type { ApiCredential } from "@livtales/api-client";
+import { sessionResponseSchema, type SessionResponse } from "@livtales/schemas";
 
 import { sessionPresent } from "./session-cookie";
 import {
@@ -51,6 +52,8 @@ export interface ShownCarriedNotice {
 
 interface AuthSessionContextValue {
   readonly credential: AuthCredential | null;
+  /** Only the generation that discovered an existing cookie can seed its cache. */
+  readonly discoveredSession: SessionResponse | null;
   readonly isHydrated: boolean;
   readonly generation: number;
   readonly signal: AbortSignal;
@@ -100,27 +103,14 @@ function readCredential(): AuthCredential | null {
  */
 async function discoverCookieSession(
   signal: AbortSignal,
-): Promise<AuthCredential | null> {
+): Promise<SessionResponse | null> {
   try {
     const response = await fetch("/api/auth/session", {
       cache: "no-store",
       signal,
     });
     if (!response.ok) return null;
-    const body: unknown = await response.json();
-    const workspaceId =
-      typeof body === "object" &&
-      body !== null &&
-      "workspace" in body &&
-      typeof body.workspace === "object" &&
-      body.workspace !== null &&
-      "id" in body.workspace &&
-      typeof body.workspace.id === "string"
-        ? body.workspace.id
-        : null;
-    return workspaceId === null
-      ? null
-      : { homeWorkspaceId: workspaceId, workspaceId };
+    return sessionResponseSchema.parse(await response.json());
   } catch {
     return null;
   }
@@ -160,6 +150,7 @@ export function AuthSessionProvider({
 }) {
   const [session, setSession] = useState(() => ({
     credential: null as AuthCredential | null,
+    discoveredSession: null as SessionResponse | null,
     controller: new AbortController(),
     generation: 0,
     isHydrated: false,
@@ -167,17 +158,24 @@ export function AuthSessionProvider({
   const sessionRef = useRef(session);
   const carried = useRef<CarriedNotice[]>([]);
 
-  const replaceSession = useCallback((credential: AuthCredential | null) => {
-    sessionRef.current.controller.abort();
-    const next = {
-      credential,
-      controller: new AbortController(),
-      generation: sessionRef.current.generation + 1,
-      isHydrated: true,
-    };
-    sessionRef.current = next;
-    setSession(next);
-  }, []);
+  const replaceSession = useCallback(
+    (
+      credential: AuthCredential | null,
+      discoveredSession: SessionResponse | null = null,
+    ) => {
+      sessionRef.current.controller.abort();
+      const next = {
+        credential,
+        discoveredSession,
+        controller: new AbortController(),
+        generation: sessionRef.current.generation + 1,
+        isHydrated: true,
+      };
+      sessionRef.current = next;
+      setSession(next);
+    },
+    [],
+  );
 
   useEffect(() => {
     const stored = readCredential();
@@ -190,8 +188,14 @@ export function AuthSessionProvider({
     const discovery = new AbortController();
     void discoverCookieSession(discovery.signal).then((discovered) => {
       if (discovery.signal.aborted) return;
-      if (discovered !== null) persistCredential(discovered);
-      replaceSession(discovered);
+      if (!discovered) {
+        replaceSession(null);
+        return;
+      }
+      const workspaceId = discovered.workspace.id;
+      const credential = { homeWorkspaceId: workspaceId, workspaceId };
+      persistCredential(credential);
+      replaceSession(credential, discovered);
     });
     return () => {
       discovery.abort();
@@ -214,6 +218,7 @@ export function AuthSessionProvider({
     };
     return {
       credential: session.credential,
+      discoveredSession: session.discoveredSession,
       isHydrated: session.isHydrated,
       generation: session.generation,
       signal: session.controller.signal,

@@ -16,7 +16,7 @@ import {
   sortLabel,
 } from "./sort-controls.js";
 import { mountListings } from "./listings.js";
-import { photosFor, mountGallery, photoPath } from "./gallery.js";
+import { photosFor, mountGallery, photoPath, previewSet } from "./gallery.js";
 import catalogue from "./data/catalogue.json";
 import lexicon from "./data/words.json";
 import { coversYear, price, roomFit, sessionRates } from "./pricing.js";
@@ -371,6 +371,7 @@ function getMatches(bookmarks = false, s = settings) {
       !rooms.length &&
       !(v.rates ?? []).some(
         (r) =>
+          !r.referenceOnly &&
           r.seats &&
           v.rooms.some(
             (h) =>
@@ -710,6 +711,7 @@ function presentRate(rate, cost, selection = {}) {
 }
 function ratePeriod(rate) {
   if (!rate) return t("Quote needed");
+  if (rate.referenceOnly) return t("Expired · reference only");
   return rate.until
     ? !settings.year || coversYear(rate, settings.year)
       ? `${t("Rates through")} ${html(rate.until)}`
@@ -746,9 +748,10 @@ function pickRoom(v, first) {
       .sort((a, b) => a.max - b.max)[0] ?? v.rooms[0]
   );
 }
-function photo(v, room, illustrated = false) {
+function photo(v, room, { illustrated = false, small = false } = {}) {
   const item = illustrated ? null : coverSet(v, room)[0];
   const url = item?.url;
+  const previews = url && previewSet(url, small ? "small" : "card");
   return (
     '<div class="picture art-' +
     (v.id.length % 3) +
@@ -764,7 +767,9 @@ function photo(v, room, illustrated = false) {
         t("Venue photo") +
         " · " +
         html(name(v)) +
-        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+        (previews ? `srcset="${html(previews)}" ` : "") +
+        'src="' +
         html(photoPath(url)) +
         '"><span class="image-label">' +
         html(creditText(item)) +
@@ -786,7 +791,7 @@ function renderGallery(host, v, room, at) {
       items.findIndex((item) => item.url === at),
     ),
     source: v.photoSource ?? v.sources[0],
-    fallback: photo(v, undefined, true),
+    fallback: photo(v, undefined, { illustrated: true }),
     open: (url) => openPhotos(v, room, url),
   });
   if (full) {
@@ -933,7 +938,7 @@ function card({ v, first, metric }, compact) {
     " · " +
     html(name(v)) +
     '">' +
-    photo(v) +
+    photo(v, undefined, { small: compact }) +
     '</a><span class="chip">' +
     t(types[v.type]) +
     "</span>" +
@@ -1069,7 +1074,12 @@ function results() {
     render: (row) => card(row, list),
     cover: ({ v }) => {
       const photo = coverSet(v)[0];
-      return photo && photoPath(photo.url);
+      return (
+        photo && {
+          src: photoPath(photo.url),
+          srcset: previewSet(photo.url, list ? "small" : "card"),
+        }
+      );
     },
     onCount: (count) => {
       visibleCards = count;
@@ -1349,6 +1359,7 @@ const tiers = (r, tier) =>
   " " +
   basis(r);
 function budgetLine(rate, cost, room) {
+  if (rate.referenceOnly) return t("Expired · reference only");
   if (!settings.guests) return "";
   if (!cost) return t("Table size unknown");
   const fit = roomFit(room, settings.guests, rate, cost);
@@ -1465,7 +1476,10 @@ function packages(v) {
   const matches = (v.rates ?? []).filter(
     (r) =>
       (!room || !r.room || room.name === r.room) &&
-      (detailMeal === "all" || sessionRates(v, detailMeal).includes(r)),
+      (detailMeal === "all" ||
+        sessionRates(v, detailMeal, room?.name, {
+          includeReferences: true,
+        }).includes(r)),
   );
   const content = matches.length
     ? matches.map((r) => rateCard(v, r)).join("")
@@ -1736,7 +1750,7 @@ function compareView() {
         '<th scope="col"><a href="#venue/' +
         v.id +
         '">' +
-        photo(v, room) +
+        photo(v, room, { small: true }) +
         names(v) +
         "</a>" +
         action(`remove:${i}`, "Remove", "cross", "plain") +
@@ -2192,6 +2206,10 @@ document.addEventListener("change", (e) => {
 });
 function retryCover(image) {
   if (!(image instanceof HTMLImageElement) || !image.dataset.venue) return;
+  if (image.hasAttribute("srcset")) {
+    image.removeAttribute("srcset");
+    return;
+  }
   // A publisher can block a cover while other sources still work.
   const urls = coverSet(places.get(image.dataset.venue));
   const src = image.getAttribute("src");

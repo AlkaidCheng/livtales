@@ -7,7 +7,25 @@ import {
   readdir,
   copyFile,
 } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const sharp = createRequire(require.resolve("next/package.json"))("sharp");
+
+async function buildPhoto(source, output, name) {
+  const input = new URL(name, source);
+  await copyFile(input, new URL(name, output));
+  const photo = sharp(fileURLToPath(input));
+  for (const width of [320, 640]) {
+    const preview = name.replace(".webp", `-${width}.webp`);
+    await photo
+      .clone()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 74 })
+      .toFile(fileURLToPath(new URL(preview, output)));
+  }
+}
 
 const dir = new URL("../venues/", import.meta.url);
 const read = (name) => readFile(new URL(name, dir), "utf8");
@@ -37,10 +55,15 @@ async function localPhotos() {
       if (!url || entries[url]) continue;
       const name = createHash("sha256").update(url).digest("hex") + ".webp";
       if (!available.has(name)) continue;
-      await copyFile(new URL(name, source), new URL(name, output));
       entries[url] = name;
     }
   }
+  // Bound the number of images decoded at once in the build container.
+  const photos = Object.values(entries).values();
+  async function worker() {
+    for (const name of photos) await buildPhoto(source, output, name);
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
   return entries;
 }
 const [document, styles, chart, landscape, app] = await Promise.all([

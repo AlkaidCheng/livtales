@@ -2,7 +2,7 @@ const positiveInteger = (value) => Number.isSafeInteger(value) && value > 0;
 
 // Every total is a menu estimate. Date coverage and missing terms are independent.
 export function price(rate, guests, options = {}) {
-  if (!positiveInteger(guests)) return null;
+  if (rate.referenceOnly || !positiveInteger(guests)) return null;
   const {
     unit,
     prices,
@@ -53,9 +53,15 @@ export function price(rate, guests, options = {}) {
   };
 }
 
-export function sessionRates(venue, meal, room) {
+export function sessionRates(
+  venue,
+  meal,
+  room,
+  { includeReferences = false } = {},
+) {
   return (venue.rates ?? []).filter(
     (r) =>
+      (includeReferences || !r.referenceOnly) &&
       (meal === "any"
         ? r.meal !== "ceremony"
         : r.meal === meal || (meal !== "ceremony" && r.meal === "both")) &&
@@ -65,6 +71,7 @@ export function sessionRates(venue, meal, room) {
 
 export function coversYear(rate, year) {
   return (
+    !rate.referenceOnly &&
     positiveInteger(year) &&
     !!rate.until &&
     Number(rate.until.slice(0, 4)) >= year &&
