@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   colours,
+  evidenceLabels,
   matchesPalette,
   orderPhotos,
   photoColours,
@@ -26,6 +27,24 @@ describe("wedding décor", () => {
     expect(matchesPalette({}, seen, [], true)).toBe(false);
     expect(matchesPalette({}, [], [], false)).toBe(true);
     expect(matchesPalette({}, [], ["pink"], false)).toBe(false);
+  });
+
+  it("distinguishes an independent report from a venue's own display", () => {
+    const source = { colors: ["lavender"], kind: "report" };
+    expect(matchesPalette({ decor: source }, [], ["lavender"], false)).toBe(
+      true,
+    );
+    expect(matchesPalette({ decor: source }, [], ["lavender"], true)).toBe(
+      false,
+    );
+    expect(
+      matchesPalette(
+        { decor: { ...source, kind: "example" } },
+        [],
+        ["lavender"],
+        true,
+      ),
+    ).toBe(true);
   });
 
   it("promotes matching colours within the chosen hall without changing other galleries", () => {
@@ -64,6 +83,11 @@ describe("wedding décor", () => {
       }
       if (venue.decor) {
         expect(new URL(venue.decor.source).protocol).toBe("https:");
+        if (venue.decor.related)
+          expect(new URL(venue.decor.related).protocol).toBe("https:");
+        expect(words[evidenceLabels[venue.decor.kind]], venue.id).toHaveLength(
+          2,
+        );
         expect(words[venue.decor.text]).toHaveLength(2);
       }
       for (const key of [

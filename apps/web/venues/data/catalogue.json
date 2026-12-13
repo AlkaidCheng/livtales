@@ -144,7 +144,7 @@
     "notes": "Fortress Hill Exit A. Dinner terms end in 2027, while the offers index says 2028. Check blackout dates and minimum spend.",
     "photo": "https://www.harbourgrand.com/hongkong/files/index_shortcut/209/ba81c453-a546-4194-b433-da26e2609848.jpg",
     "photoSource": "https://www.harbourgrand.com/hongkong/sc/",
-    "photoColors": ["white", "red"],
+    "photoColors": ["white", "red", "lavender"],
     "photoRoom": "Grand Ballroom"
   },
   {
@@ -248,7 +248,13 @@
     "photo": "https://www.niccolohotels.com/getmedia/3fb2e6da-aa34-472b-a623-bcfdaeb07ad2/THE-MURRAY-Niccolo-Room-Banquet-HiRes-1000x560",
     "photoRoom": "Niccolo Room",
     "photoColors": ["white", "brown"],
-    "photoSource": "https://www.niccolohotels.com/en/the-murray-hong-kong/events/venue-the-murray-hong-kong/niccolo-room"
+    "photoSource": "https://www.niccolohotels.com/en/the-murray-hong-kong/events/venue-the-murray-hong-kong/niccolo-room",
+    "decor": {
+      "kind": "example",
+      "colors": ["red"],
+      "text": "The dinner package shows red table linens and red chairs.",
+      "source": "https://www.niccolohotels.com/getmedia/40c274e7-7c43-4469-8e76-72e5f608011f/WEDDING-DINNER-PACKAGE.pdf#page=1"
+    }
   },
   {
     "id": "alexandra",
@@ -416,7 +422,7 @@
     "notes": "Private lift from the entrance and car park. Ask about a Chinese dinner or Western lunch in the smaller hall.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgxr-ballroom-banquet-setup-9445%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Astor Ballroom",
-    "photoColors": ["red", "white"],
+    "photoColors": ["red", "white", "pink"],
     "photoSource": "https://www.marriott.com/en-us/hotels/hkgxr-the-st-regis-hong-kong/events/"
   },
   {
@@ -544,7 +550,7 @@
     "notes": "Banquet capacities come from the event chart. Ask which partitions allow a private wedding and stage.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgop-ballroom-9416%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Grand Ballroom 1+2+3+5",
-    "photoColors": ["white", "blue"],
+    "photoColors": ["white", "blue", "lavender"],
     "photoSource": "https://www.marriott.com/en-us/hotels/hkgop-hong-kong-ocean-park-marriott-hotel/events/"
   },
   {
@@ -644,7 +650,13 @@
     "notes": "Weekend and public holiday lunch, 11 am–2.30 pm. Confirm minimum spend and which ballroom sections qualify.",
     "photo": "https://www.fourseasons.com/alt/img-opt/~70.1530.0%2C0000-130%2C3750-2500%2C0000-1406%2C2500/publish/content/dam/fourseasons/images/web/HKG/HKG_6738_original.jpg",
     "photoRoom": "Harbour View Ballroom",
-    "photoSource": "https://www.fourseasons.com/hongkong/weddings/venues/"
+    "photoSource": "https://www.fourseasons.com/hongkong/weddings/venues/",
+    "decor": {
+      "kind": "example",
+      "colors": ["white"],
+      "text": "The harbour-facing ballroom example pairs white chairs and linens with crystal candelabras.",
+      "source": "https://www.fourseasons.com/hongkong/weddings/venues/"
+    }
   },
   {
     "id": "conrad",
@@ -709,8 +721,14 @@
     "notes": "Confirm wedding access to the smaller banquet rooms before comparing with the main ballroom.",
     "photo": "https://assets.hiltonstatic.com/hilton-asset-cache/image/upload/c_fill%2Cw_695%2Ch_695%2Cq_80%2Cf_auto%2Cg_auto/Imagery/Property%20Photography/Conrad/H/HKGHCCI/Ballroom%20Wedding.jpg",
     "photoRoom": "Grand Ballroom",
-    "photoColors": ["champagne"],
-    "photoSource": "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/weddings/"
+    "photoColors": ["champagne", "lavender"],
+    "photoSource": "https://www.hilton.com/en-gb/hotels/hkghcci-conrad-hong-kong/events/weddings/",
+    "decor": {
+      "kind": "report",
+      "colors": ["red", "lavender", "pink"],
+      "text": "A 2018 Grand Ballroom tour documented red, purple, pink and yellow table settings. Ask for the current swatches.",
+      "source": "https://wedding.esdlife.com/articles/wedding-banquet/【小編親自睇場】金鐘港麗酒店-瑰麗堂皇婚禮之選"
+    }
   },
   {
     "id": "jw-marriott",
@@ -791,7 +809,14 @@
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/jw-hkgdt-jw-marriott-ballroom-39220%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "JW Marriott Ballroom",
     "photoColors": ["white"],
-    "photoSource": "https://www.marriott.com/en-us/hotels/hkgdt-jw-marriott-hotel-hong-kong/events/"
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgdt-jw-marriott-hotel-hong-kong/events/",
+    "decor": {
+      "kind": "report",
+      "colors": ["pink", "white"],
+      "text": "The 2027 dinner brochure shows blush table settings and roses. A Western dinner example pairs pale pink flowers with white linen.",
+      "source": "https://plantoo.com.hk/wp-content/uploads/2026/12/JW_Wedding-Menu-2027_Chinese-Dinner.pdf#page=1",
+      "related": "https://plantoo.com.hk/wp-content/uploads/2026/12/JW_Wedding-Menu-2027_Western-Dinner.pdf#page=1"
+    }
   },
   {
     "id": "mandarin-oriental",
@@ -868,7 +893,13 @@
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/md-hkgmd-wedding-34602%3AWide-Hor?fit=constrain&wid=1920",
     "photoRoom": "Le Méridien Ballroom",
     "photoColors": ["white"],
-    "photoSource": "https://www.marriott.com/en-us/hotels/hkgmd-le-meridien-hong-kong-cyberport/events/"
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgmd-le-meridien-hong-kong-cyberport/events/",
+    "decor": {
+      "kind": "report",
+      "colors": ["pink", "white", "green"],
+      "text": "The 2025 Le Méridien Ballroom brochure shows a circular arch with pink and white flowers and matching greenery.",
+      "source": "https://event.runhotel.hk/wp-content/uploads/2024/10/Wedding-Package-2025.pdf#page=5"
+    }
   },
   {
     "id": "fullerton",
@@ -933,7 +964,14 @@
     "photo": "https://image-tc.galaxy.tf/wijpeg-37m6ji0hmfsqxi758gmy64usf/the-pavilion-1_wide.jpg?crop=0%2C105%2C2000%2C1125&width=1200",
     "photoRoom": "The Pavilion",
     "photoColors": ["white", "champagne"],
-    "photoSource": "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/weddings"
+    "photoSource": "https://www.fullertonhotels.com/fullerton-ocean-park-hotel-hongkong/weddings",
+    "decor": {
+      "kind": "example",
+      "colors": ["pink", "red", "white", "peach", "green"],
+      "text": "The Fullerton Ballroom shows white linens and pink and red flowers. The Giardino lawn uses a peach floral arch. The Pavilion shows white and green tables.",
+      "source": "https://document-tc.galaxy.tf/wdpdf-2agg5nv4vo6lpam2131q3loiq/file.pdf#page=1",
+      "related": "https://document-tc.galaxy.tf/wdpdf-2agg5nv4vo6lpam2131q3loiq/file.pdf#page=2"
+    }
   },
   {
     "id": "east-hong-kong",
@@ -1404,7 +1442,13 @@
       }
     ],
     "notes": "Exhibition Centre Exit B3 or Wan Chai Exit A5. Beer +$880 per table or beer and wine +$1,280 before service.",
-    "photo": "https://theharbourview.com.hk/wp-content/uploads/2026/07/Wedding-Packages.jpg"
+    "photo": "https://theharbourview.com.hk/wp-content/uploads/2026/07/Wedding-Packages.jpg",
+    "decor": {
+      "kind": "interior",
+      "colors": ["brown"],
+      "text": "The Function Room combines natural timber panelling with earth-toned furnishings.",
+      "source": "https://theharbourview.com.hk/celebrations/"
+    }
   },
   {
     "id": "hopewell",
@@ -1541,7 +1585,13 @@
     "notes": "Ten tables plus a room-specific food and beverage minimum. Ask whether a smaller party can pay for the minimum.",
     "photo": "https://www.venuehub.hk/media/venue_files/cache/12-c298f-1600x750%2Cq%3D85%2Ce%3Djpeg.jpg",
     "photoSource": "https://www.venuehub.hk/venues/glass-pavilion",
-    "photoColors": ["white"]
+    "photoColors": ["white"],
+    "decor": {
+      "kind": "example",
+      "colors": ["blue", "champagne"],
+      "text": "The 2025 venue guide illustrates the two level 21 pavilions with pale blue linens and gold chairs.",
+      "source": "https://www.hopewellhotel.com/wp-content/uploads/sites/56/2025/08/20250815_Hopewell_Mice_Factsheet_EN_Clear.pdf#page=5"
+    }
   },
   {
     "id": "arca",
@@ -1750,7 +1800,13 @@
     "notes": "Chinese menus seat 10–12 per table. Beverage packages and minimum charges depend on the booking.",
     "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/10/13/0126/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.jpg/HKGGH-P1561-Poolhouse-Banquet-Chinese-Pool.16x9.jpg?imwidth=2560",
     "photoRoom": "Poolhouse",
-    "photoSource": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/weddings"
+    "photoSource": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/weddings",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "pink", "red", "white"],
+      "text": "The 2026–27 wedding fair brochure shows an aisle lined with purple, pink, red and white flowers. Confirm the room and floral quote.",
+      "source": "https://www.hongkong.grand.hyattrestaurants.com/wp-content/uploads/2025/11/Wedding-Lunch-Dinner-Privileges-from-1-Sep-2026-CN.pdf#page=2"
+    }
   },
   {
     "id": "hyatt-centric",
@@ -1815,7 +1871,13 @@
     "notes": "Older Cruise brochures disagree on menu rates. Confirm current prices, service and how drinks count toward the minimum.",
     "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2026/04/24/0143/HKGCT-P0432-Wedding-With-Models-Dining-Room.jpg/HKGCT-P0432-Wedding-With-Models-Dining-Room.16x9.jpg?imwidth=2560",
     "photoRoom": "Sichuan Verandah",
-    "photoSource": "https://www.hyatt.com/hyatt-centric/en-US/hkgct-hyatt-centric-victoria-harbour-hong-kong/weddings"
+    "photoSource": "https://www.hyatt.com/hyatt-centric/en-US/hkgct-hyatt-centric-victoria-harbour-hong-kong/weddings",
+    "decor": {
+      "kind": "report",
+      "colors": ["red", "blue", "brown"],
+      "text": "Sichuan Verandah pairs wine red and blue with woven rattan. This describes the restaurant interior.",
+      "source": "https://www.runhotel.hk/sichuan-verandah/"
+    }
   },
   {
     "id": "gloucester-luk-kwok",
@@ -1933,7 +1995,14 @@
       "https://www.bespoke-wedding.com/blog/28224"
     ],
     "photo": "https://www.eatonworkshop.com/media/5oumag41/led-wall-wedding.jpg?width=750&height=560&v=1dcfed6422e76b0",
-    "photoColors": ["white", "red"]
+    "photoColors": ["white", "red"],
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "pink", "peach", "white", "green"],
+      "text": "Maggie features lilac and pink flowers against a curved white backdrop. Michelle shows peach blooms and foliage on page 5 of the November 2026 gallery.",
+      "source": "https://www.eatonworkshop.com/media/hfhgf4ie/final_wedding-photo-deck_updated-nov-2026_website.pdf#page=10",
+      "related": "https://www.eatonworkshop.com/media/hfhgf4ie/final_wedding-photo-deck_updated-nov-2026_website.pdf#page=5"
+    }
   },
   {
     "id": "city",
@@ -2153,7 +2222,14 @@
       "https://www.royalplaza.com.hk/wp-content/uploads/2026ChineseWeddingLunchCoverMenu.pdf",
       "https://www.royalplaza.com.hk/wp-content/uploads/2026ChineseWeddingDinnerCoverMenu.pdf#page=1"
     ],
-    "photo": "https://www.royalplaza.com.hk/wp-content/uploads/wedding-grand-ballroom-800x450-1.webp"
+    "photo": "https://www.royalplaza.com.hk/wp-content/uploads/wedding-grand-ballroom-800x450-1.webp",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "white"],
+      "text": "A banquet photo shows patterned purple linens with white chairs and flowers. The room is unspecified.",
+      "source": "https://www.royalplaza.com.hk/wp-content/uploads/rph-hotel-factsheet-en-2.pdf#page=1",
+      "related": "https://www.allaboutwedding.com/post/royalplazahotel02102024"
+    }
   },
   {
     "id": "hotel-icon",
@@ -2256,12 +2332,23 @@
       "https://www.hotel-icon.com/zh-tw/public/event/files/2026-Wedding-Lunch-Menu-for-Above-and-Beyond.pdf#page=1",
       "https://www.hotel-icon.com/zh-tw/public/event/files/2025-2027-Chinese-Wedding-Dinner-Menu.pdf#page=1",
       "https://www.hotel-icon.com/zh-tw/public/event/files/2025-2027-Chinese-Wedding-Dinner-Menu.pdf#page=2",
-      "https://www.hotel-icon.com/public/images/private_dining_floorplan.pdf#page=1"
+      "https://www.hotel-icon.com/public/images/private_dining_floorplan.pdf#page=1",
+      "https://www.hotel-icon.com/wedding-gallery",
+      "https://www.weddinghk.hk/shops/hotel-icon/",
+      "https://www.hotel-icon.com/public/202403-Wedding-Brochure-combined.pdf#page=4"
     ],
     "photo": "https://cdn.hotel-icon.com/public/offer/images/392/PDR1994-wedding.jpg",
     "photoRoom": "Private Dining Room 1994",
     "photoColors": ["white"],
-    "photoSource": "https://www.hotel-icon.com/offers/intimate-wedding-package"
+    "photoSource": "https://www.hotel-icon.com/offers/intimate-wedding-package",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "pink", "white"],
+      "text": "The Silverbox Ballroom’s crystal ceiling glows violet above lavender seating. See the banquet setups on pages 4, 6 and 7. Ask which lighting, linen and floral choices are included.",
+      "source": "https://www.hotel-icon.com/public/202403-Wedding-Brochure-combined.pdf#page=6",
+      "related": "https://www.hotel-icon.com/icon-edit/personalising-the-big-business-of-weddings"
+    },
+    "morePhotos": "https://www.facebook.com/hoteliconhk/posts/1400605222187680"
   },
   {
     "id": "harbour-grand-kowloon",
@@ -2424,7 +2511,14 @@
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/Regal-Kowloon-Hotel.html"
     ],
     "photo": "https://www.regalhotel.com/sites/regal/files/styles/wide/public/2026-07/Banquet.jpg.webp?itok=OPZRvo6q",
-    "photoColors": ["white", "champagne"]
+    "photoColors": ["white", "champagne"],
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "red", "white"],
+      "text": "The ballroom guide shows burgundy table settings, white seats and a violet wash of light. See the adjacent page for a lavender tablecloth.",
+      "source": "https://www.regalhotel.com/sites/regal/files/2026-07/RKH_Wedding_brochure_18Sep24_web%20use.pdf#page=6",
+      "related": "https://www.regalhotel.com/sites/regal/files/2026-07/RKH_Wedding_brochure_18Sep24_web%20use.pdf#page=5"
+    }
   },
   {
     "id": "mira",
@@ -2531,7 +2625,8 @@
         "pink"
       ],
       "text": "The 2025–26 wedding lunch brochure lists 13 themes, including ruby, sapphire, emerald and rose gold. Confirm which themes still apply.",
-      "source": "https://img.themirahotel.com/wp-content/uploads/2025/06/2025-2026-Wedding-Lunch-Booking-Privileges.pdf#page=1"
+      "source": "https://img.themirahotel.com/wp-content/uploads/2025/06/2025-2026-Wedding-Lunch-Booking-Privileges.pdf#page=1",
+      "kind": "choices"
     },
     "photoRoom": "The Ballroom",
     "photoColors": ["white", "champagne"],
@@ -2602,7 +2697,9 @@
     "decor": {
       "colors": ["pink"],
       "text": "The hotel shows a pink wedding setup in The Langham Chalet.",
-      "source": "https://www.langhamhotels.com/en/the-langham/hong-kong/events/weddings/wedding-venues-listing/chalet/"
+      "source": "https://www.langhamhotels.com/en/the-langham/hong-kong/events/weddings/wedding-venues-listing/chalet/",
+      "kind": "example",
+      "related": "https://www.langhamhotels.com/content/dam/langhamhotels/tlhkg-pdfs/251020_Catering_Ballroom%20Package%202026.pdf#page=1"
     },
     "photoRoom": "The Ballroom",
     "photoColors": ["white", "champagne"],
@@ -2655,7 +2752,13 @@
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsi-ching-room--31477-25909:Feature-Hor?wid=1920&fit=constrain",
     "photoRoom": "Ching",
     "photoColors": ["peach", "white"],
-    "photoSource": "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/weddings/"
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgsi-sheraton-hong-kong-hotel-and-towers/weddings/",
+    "decor": {
+      "kind": "report",
+      "colors": ["champagne", "brown"],
+      "text": "The September 2026 showcase describes the renovated Grand Ballroom in earth tones and champagne gold.",
+      "source": "https://expo.allaboutwedding.com/202609-sheraton"
+    }
   },
   {
     "id": "peninsula",
@@ -2700,7 +2803,14 @@
       "https://www.peninsula.com/en/newsroom/hong-kong/news/20260213-wedding-showcase-2026",
       "https://www.peninsula.com/-/media/01-hong-kong-property/meetings-and-events-en-12072024.pdf#page=8"
     ],
-    "photo": "https://www.peninsula.com/-/media/01-hong-kong-property/wedding-1074-2.jpg"
+    "photo": "https://www.peninsula.com/-/media/01-hong-kong-property/wedding-1074-2.jpg",
+    "decor": {
+      "kind": "report",
+      "colors": ["pink", "white"],
+      "text": "A 2019 Garden Suite ceremony paired pink flowers with the white terrace. The hotel describes bespoke themes separately.",
+      "source": "https://www.hk01.com/知性女生/373556/半島酒店花園套房行禮係人上人-氣派十足富豪級擺酒配套有幾豪",
+      "related": "https://www.peninsula.com/en/newsroom/hong-kong/news/20260213-wedding-showcase-2026"
+    }
   },
   {
     "id": "rosewood",
@@ -2829,7 +2939,13 @@
     "photo": "https://www.marcopolohotels.com/getmedia/8e68b1e0-518d-49bf-9e1e-c57af55b1f1f/hkh-events-weddings-venue-3-jade_1000x560.jpg?width=1000&height=560&ext=.jpg",
     "photoRoom": "Jade",
     "photoColors": ["red", "pink"],
-    "photoSource": "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/weddings"
+    "photoSource": "https://www.marcopolohotels.com/en/marco-polo-hongkong-hotel/events/weddings",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "white"],
+      "text": "The December 2024 Eternal Love flyer shows a purple and white banquet with candles. The room is unspecified.",
+      "source": "https://www.marcopolohotels.com/getmedia/fcb7267f-e85b-4022-bbcc-555378306ad5/HKHDec2024_EternalLove.pdf#page=1"
+    }
   },
   {
     "id": "kowloon-hotel",
@@ -3566,7 +3682,13 @@
     "photo": "https://www.harbour-plaza.com/8degrees/files/wedding_venue_files/304/15ae2781-405f-4fef-b99e-81e5e6a2a911.jpg",
     "photoRoom": "Garden Room",
     "photoColors": ["pink", "white", "brown"],
-    "photoSource": "https://www.harbour-plaza.com/8degrees/en/weddings/wedding-venue-304.html"
+    "photoSource": "https://www.harbour-plaza.com/8degrees/en/weddings/wedding-venue-304.html",
+    "decor": {
+      "kind": "example",
+      "colors": ["peach", "white"],
+      "text": "The Garden Terrace ceremony uses an orange and peach floral arch with pale seating.",
+      "source": "https://www.harbour-plaza.com/8degrees/files/brochure_files/217/tc/HP8D%20-%20Wedding%20Brochure%202026.pdf#page=1"
+    }
   },
   {
     "id": "stage",
@@ -3629,7 +3751,15 @@
     ],
     "photo": "https://www.hotelstage.com/wp-content/uploads/2024/12/Kitchen-Savvy-Reception-low.webp",
     "photoRoom": "Kitchen Savvy",
-    "photoSource": "https://www.hotelstage.com/offers/wedding-package/"
+    "photoSource": "https://www.hotelstage.com/offers/wedding-package/",
+    "decor": {
+      "kind": "interior",
+      "colors": ["brown", "black"],
+      "text": "Kitchen Savvy has wooden dining chairs and cabinetry with a dark buffet counter.",
+      "source": "https://www.hotelstage.com/wp-content/uploads/2024/04/HS_EVENT-PACKAGE-2024_2-1.pdf#page=1",
+      "related": "https://www.hotelstage.com/offers/wedding-package/"
+    },
+    "photoColors": ["brown", "black"]
   },
   {
     "id": "luxe-manor",
@@ -3773,7 +3903,14 @@
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/The-Royal-Garden-Tsim-Sha-Tsui.html"
     ],
     "photo": "https://www.rghk.com.hk/uploads/images/wedding-banner-01-170302094953.jpg",
-    "photoColors": ["white", "green"]
+    "photoColors": ["white", "green"],
+    "decor": {
+      "kind": "example",
+      "colors": ["white", "green", "champagne"],
+      "text": "Sky Garden shows white rows of chairs, a leafy canopy and a gold circular arch.",
+      "source": "https://www.rghk.com.hk/uploads/documents/2026%20Sky%20Garden%20Wedding%20Ceremony%20Packaege_compress-250411103544.pdf#page=1",
+      "related": "https://www.rghk.com.hk/uploads/documents/2026%20Wedding%20Ceremony%20_%20Cocktail%20Package-250411103417.pdf#page=1"
+    }
   },
   {
     "id": "salisbury",
@@ -3962,8 +4099,14 @@
     ],
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/hkgwh-wedding-setup-5262:Wide-Hor?wid=1920&fit=constrain",
     "photoRoom": "Great Room",
-    "photoColors": ["black"],
-    "photoSource": "https://www.marriott.com/en-us/hotels/hkgwh-w-hong-kong/events/"
+    "photoColors": ["black", "lavender"],
+    "photoSource": "https://www.marriott.com/en-us/hotels/hkgwh-w-hong-kong/events/",
+    "decor": {
+      "kind": "report",
+      "colors": ["lavender", "blue"],
+      "text": "The Great Room example uses violet and blue lighting. Confirm linen colours separately.",
+      "source": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/products/exh-98904814-aa79-4579-9dbf-3775c30543d5/product-documents/pro-23147bf9-e0d5-4f41-aa63-9fe0f384fb4a/b0f53144-2afc-47ab-a885-fe93d5beb26d.pdf#page=3"
+    }
   },
   {
     "id": "ritz-carlton",
@@ -4083,7 +4226,13 @@
       "https://hongkong.regenthotels.com/meetings-events/capacities"
     ],
     "photo": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2026/11/website_wedding-Scene3_278.jpg",
-    "photoColors": ["white", "pink"]
+    "photoColors": ["white", "pink"],
+    "decor": {
+      "kind": "example",
+      "colors": ["pink", "white", "green"],
+      "text": "The 2026 fact sheet shows a canopy of pink and white blooms with greenery above a long table.",
+      "source": "https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2026/02/Regent-Hong-Kong-Fact-Sheet-EN-2026.pdf#page=8"
+    }
   },
   {
     "id": "royal-pacific",
@@ -4324,7 +4473,7 @@
       "https://www.mehongkong.com/eng/home/planning/venue-and-hotel-search/detail/hotel/B-P-International.html"
     ],
     "photo": "https://cdn.prod.website-files.com/6447606f3150f0201556dc7a/66c4656d1db725d438989449_gwh%201906x667_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png",
-    "photoColors": ["white"]
+    "photoColors": ["white", "lavender"]
   },
   {
     "id": "prudential",
@@ -4385,7 +4534,13 @@
     "photo": "https://www.ninahotelgroup.com/media/swmevxk4/ke_220-function-room_2.jpg",
     "photoRoom": "220",
     "photoColors": ["white"],
-    "photoSource": "https://www.ninahotelgroup.com/meetings-and-events/"
+    "photoSource": "https://www.ninahotelgroup.com/meetings-and-events/",
+    "decor": {
+      "kind": "example",
+      "colors": ["white"],
+      "text": "The hotel’s round-table setup features white floral centrepieces and contemporary marble finishes.",
+      "source": "https://www.ninahotelgroup.com/en/nina-hotel-kowloon-east/meetings-and-events/"
+    }
   },
   {
     "id": "kimberley",
@@ -4433,7 +4588,13 @@
     ],
     "photo": "https://wevow.esdlife.com/f/photo/63d37ad90673f036d66e310f2b5cc7687e6ab40cd9324e65874fad69729af803",
     "photoSource": "https://wevow.esdlife.com/m/%E5%90%9B%E6%80%A1%E9%85%92%E5%BA%97-The-Kimberley-Hotel-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
-    "photoColors": ["champagne"]
+    "photoColors": ["champagne", "lavender"],
+    "decor": {
+      "kind": "report",
+      "colors": ["lavender", "champagne", "white"],
+      "text": "WeVow describes a purple and gold palette with purple tablecloths and cream seating. Confirm which room can reproduce it.",
+      "source": "https://wevow.esdlife.com/m/%E5%90%9B%E6%80%A1%E9%85%92%E5%BA%97-The-Kimberley-Hotel-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    }
   },
   {
     "id": "metropark-kowloon",
@@ -4471,7 +4632,7 @@
     ],
     "photo": "https://pix10.agoda.net/property/76989419/0/b1679ca69a7c12e7c8053a3d7f6fdb45.jpeg?ce=2&s=1024x768",
     "photoSource": "https://www.agoda.com/zh-hk/metropark-hotel-kowloon/hotel/hong-kong-hk.html",
-    "photoColors": ["white", "champagne", "red"]
+    "photoColors": ["white", "champagne", "red", "pink"]
   },
   {
     "id": "pond",
@@ -4535,7 +4696,13 @@
       }
     ],
     "photoSource": "https://pondsidehk.com/wedding-event/",
-    "photoColors": ["white"]
+    "photoColors": ["white"],
+    "decor": {
+      "kind": "report",
+      "colors": ["peach", "white", "green"],
+      "text": "The Pondside brochure shows a curved peach and white floral arch with foliage at the signing table.",
+      "source": "https://plantoo.com.hk/wp-content/uploads/2025/11/202412-Pondside-Wedding-Brochure_ENG.pdf#page=1"
+    }
   },
   {
     "id": "my-garden",
@@ -4600,8 +4767,10 @@
     "photoSource": "https://www.myseasons.com.hk/grand-hall",
     "decor": {
       "colors": ["green", "white"],
-      "text": "The Grand Hall pairs green velvet curtains and overhead foliage with white décor.",
-      "source": "https://www.myseasons.com.hk/grand-hall"
+      "text": "Grand Hall uses green velvet and foliage with white décor. Chapel Hall has a white interior with soft florals.",
+      "source": "https://www.myseasons.com.hk/grand-hall",
+      "kind": "interior",
+      "related": "https://www.myseasons.com.hk/chapel-hall"
     },
     "photoRoom": "Grand Hall",
     "photoColors": ["green", "white"]
@@ -4635,7 +4804,8 @@
     "decor": {
       "colors": ["blue", "white", "pink"],
       "text": "My Day pairs a pale blue and white hall with a pink and white floral arch on the terrace.",
-      "source": "https://www.myseasons.com.hk/my-day"
+      "source": "https://www.myseasons.com.hk/my-day",
+      "kind": "interior"
     },
     "photoRoom": "My Day",
     "photoColors": ["white", "pink"]
@@ -4709,7 +4879,13 @@
     "notes": "109 Repulse Bay Road. Ask if wings can be reserved separately. Seaview Terrace and Marquee package lists flowers, microphones and a 56-seat Admiralty coach. Minimum spend applies.",
     "offers": [
       "Expired 15 June 2026. September–December 2026 minimum spend was HK$170,000 up for The Marquee and HK$240,000 up for The Verandah, plus 10%."
-    ]
+    ],
+    "decor": {
+      "kind": "example",
+      "colors": ["white", "green"],
+      "text": "The Verandah gallery shows white linen and foliage down the table. The wing is unspecified.",
+      "source": "https://www.therepulsebay.com/en/weddings-events-venues-hong-kong/weddings-outdoor/events-detail/the-verandah"
+    }
   },
   {
     "id": "louise",
@@ -4749,7 +4925,13 @@
     "notes": "PMQ, 35 Aberdeen Street. French dining in a heritage house. Whole venue holds 150 for cocktails. Check wedding arrangements and seated capacity across floors.",
     "photoSource": "https://www.louise.hk/events/",
     "photoRoom": "Main Dining Room",
-    "photoColors": ["brown", "green"]
+    "photoColors": ["brown", "green"],
+    "decor": {
+      "kind": "interior",
+      "colors": ["white"],
+      "text": "The upstairs Main Dining Room has an ivory interior.",
+      "source": "https://www.louise.hk/events/"
+    }
   },
   {
     "id": "ammo",
@@ -4826,7 +5008,13 @@
     "photo": "https://hutong.com.hk/wp-content/uploads/2022/11/Hutong-Main-Dining-Room-6.jpg",
     "notes": "18/F, H Zentre, 15 Middle Road. Red lanterns, harbour views and the Moon Gate terrace. Whole venue advertises 300 guests without a seated breakdown.",
     "photoSource": "https://hutong.com.hk/private-events/",
-    "photoRoom": "Main dining room"
+    "photoRoom": "Main dining room",
+    "decor": {
+      "kind": "interior",
+      "colors": ["red"],
+      "text": "Red silk lanterns frame the main dining area.",
+      "source": "https://hutong.com.hk/private-events/"
+    }
   },
   {
     "id": "rhkyc-kellett",
@@ -4961,7 +5149,13 @@
     ],
     "offers": [
       "The previous 100-guest tier added cake, sparkling wine and a bridal room subject to availability."
-    ]
+    ],
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "blue", "pink", "white"],
+      "text": "The wedding package cover shows blue, pink, purple and white flowers framing the backdrop.",
+      "source": "https://www.hkfc.com/media/u0cdw225/catering-wedding-package.pdf#page=1"
+    }
   },
   {
     "id": "club",
@@ -5012,7 +5206,14 @@
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/fac7fead96dafceaf80c1daffeae82a44abad934f2eadd470be47743886fc2cf?h=300",
     "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E5%BE%B7%E8%97%9D%E6%9C%83-ClubONE-Telford-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
     "photoRoom": "四季軒",
-    "photoColors": ["blue", "white", "lavender"]
+    "photoColors": ["blue", "white", "lavender"],
+    "decor": {
+      "kind": "interior",
+      "colors": ["blue", "white"],
+      "text": "The 四季軒 room at Telford pairs a baby-blue interior with a white piano.",
+      "source": "https://m.clubone.com.hk/weddingsite_show_intro.php?site_Id=3&tut=22",
+      "related": "https://www.runhotel.hk/clubone-wedding-venues-cove88-sky88-cruise88-2026/?related_post_from=208335"
+    }
   },
   {
     "id": "club-natura",
@@ -5191,7 +5392,13 @@
     ],
     "notes": "1/F, Empire Centre, 68 Mody Road. Peninsula Ballroom minimum from about HK$48,000, depending on date.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/3b2570d084283629e1d02cc8a37bceb7c0d85810887f4715b849f9074654fc2f?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E7%B6%AD%E6%B8%AF%E7%9A%87%E5%AE%B4-ClubONE-The-Victoria-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E7%B6%AD%E6%B8%AF%E7%9A%87%E5%AE%B4-ClubONE-The-Victoria-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "decor": {
+      "kind": "example",
+      "colors": ["champagne", "white"],
+      "text": "The Peninsula Ballroom setup pairs gold table linen with white chair covers.",
+      "source": "https://www.clubone.com.hk/clubone_event/venue/tv/index.php"
+    }
   },
   {
     "id": "club-sky",
@@ -5238,7 +5445,13 @@
     "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-K11%E7%A9%BA%E4%B8%AD%E8%8A%B1%E5%9C%92-ClubONE-Sky-Garden-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
     "offers": [
       "RunHotel advertises a free-flow red wine upgrade with a drinks purchase for new bookings through its enquiry form. Existing deposits are excluded. Confirm dates and terms."
-    ]
+    ],
+    "decor": {
+      "kind": "interior",
+      "colors": ["green", "pink"],
+      "text": "Sky88 has a leafy banquet hall and a separate pink outdoor area for ceremonies and pre-dinner drinks.",
+      "source": "https://www.clubone.com.hk/article/%E5%A9%9A%E5%AE%B4-Sky88/%E5%A0%B4%E5%9C%B0%E4%BB%8B%E7%B4%B9.html"
+    }
   },
   {
     "id": "club-bay",
@@ -5292,7 +5505,13 @@
         "from": true
       }
     ],
-    "notes": "16 Beach Road. White, sea-facing rooms with garden ceremony options. Ask which garden pairs with the room. Minimum around HK$30,000 up, date dependent."
+    "notes": "16 Beach Road. White, sea-facing rooms with garden ceremony options. Ask which garden pairs with the room. Minimum around HK$30,000 up, date dependent.",
+    "decor": {
+      "kind": "interior",
+      "colors": ["blue"],
+      "text": "The blue entrance and interior belong to Bay One, Hall D. Ask about the other halls separately.",
+      "source": "https://www.clubone.com.hk/clubone_event/venue/rb/index.php"
+    }
   },
   {
     "id": "club-parc",
@@ -5335,7 +5554,13 @@
     ],
     "notes": "10 Science Park West Avenue, shop S040A. Daylit venue with an optional lakeside ceremony garden. Minimum around HK$40,000 up, depending on date.",
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/4838f567d132429effc494fcda4ad56d15498fff7e5142c09e6f19c55c121718?h=300",
-    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E2%80%A7-Parc88-ClubONE-Parc88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0"
+    "photoSource": "https://wevow.esdlife.com/m/%E6%9C%83%E6%89%801%E5%8F%B7-%E2%80%A7-Parc88-ClubONE-Parc88-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
+    "decor": {
+      "kind": "example",
+      "colors": ["green", "champagne", "white"],
+      "text": "The Parc88 setup shows hanging foliage, white flowers and gold lattice chairs.",
+      "source": "https://www.clubone.com.hk/articles/%E5%A9%9A%E5%AE%B4-Parc88.html"
+    }
   },
   {
     "id": "club-grand",
@@ -6029,7 +6254,13 @@
         "source": 1,
         "room": "Billow"
       }
-    ]
+    ],
+    "decor": {
+      "kind": "example",
+      "colors": ["red"],
+      "text": "The Le Vow gallery shows a red tablecloth. Billow is a separate dining space.",
+      "source": "https://www.lake-house.co/levow"
+    }
   },
   {
     "id": "white-barn",
@@ -6061,7 +6292,14 @@
         "minGuests": 80,
         "includes": "Minimum 80 guests. A seated meal needs a separate quote."
       }
-    ]
+    ],
+    "decor": {
+      "kind": "report",
+      "colors": ["white", "red"],
+      "text": "A lawn ceremony shows rows of white chairs with red flowers along the aisle.",
+      "source": "https://plantoo.com.hk/wp-content/uploads/2025/04/WB-Package-introduction-20250303-view.pdf#page=2",
+      "related": "https://www.weddinghk.hk/awards/2024-the-white-barn/"
+    }
   },
   {
     "id": "palace-kwun-tong",
@@ -7391,7 +7629,7 @@
     "photo": "https://wevow.esdlife.com/f/extrathumbnail/05ba8519160a3b59ce6c9c6d4026fba533ab9b24e5154a569d8d730af190b6ab?h=300",
     "photoSource": "https://wevow.esdlife.com/m/%E6%98%A0%E6%9C%88%E6%A8%93-Serenade-Chinese-Restaurant-%E5%A9%9A%E5%AE%B4%E5%A0%B4%E5%9C%B0",
     "photoRoom": "Banquet dining",
-    "photoColors": ["white"]
+    "photoColors": ["white", "lavender"]
   },
   {
     "id": "maxims-tuen-mun",
@@ -7597,7 +7835,13 @@
       "https://www.maximschinese.com.hk/banquet"
     ],
     "notes": "1/F, shop 1035. Confirm minimum spend for a private Chiu Chow banquet.",
-    "morePhotos": "https://www.openrice.com/en/hongkong/r-chiuchow-garden-yuen-long-chiu-chow-congee-r896951/photos/all"
+    "morePhotos": "https://www.openrice.com/en/hongkong/r-chiuchow-garden-yuen-long-chiu-chow-congee-r896951/photos/all",
+    "decor": {
+      "kind": "report",
+      "colors": ["brown"],
+      "text": "An October 2026 visit describes the wood finishes at the YOHO Mall I branch. The entrance photo shows the same finish.",
+      "source": "https://blog.ulifestyle.com.hk/article/katkat/4460374/%E6%BD%AE%E5%BA%AD%E8%BD%89%E5%9E%8B%E6%96%B0%E8%8F%9C%E5%96%AE-%E8%B7%A8%E4%B8%96%E4%BB%A3%E8%81%9A%E9%A4%90%E5%A5%BD%E5%8E%BB%E8%99%95"
+    }
   },
   {
     "id": "chiuchow-taikoo",
@@ -7618,7 +7862,13 @@
       "https://www.maximschinese.com.hk/brand/8",
       "https://www.maximschinese.com.hk/banquet"
     ],
-    "notes": "1/F, shop 100, 12 Taikoo Wan Road. Ask for the banquet floor plan and minimum spend."
+    "notes": "1/F, shop 100, 12 Taikoo Wan Road. Ask for the banquet floor plan and minimum spend.",
+    "decor": {
+      "kind": "report",
+      "colors": ["white", "blue"],
+      "text": "The Taikoo branch photo shows white and blue table linens. Ask for the banquet layout.",
+      "source": "https://restaurant.eatsmart.gov.hk/eng/res.aspx?rst_id=10306"
+    }
   },
   {
     "id": "dorsett",
@@ -7741,7 +7991,13 @@
     "offers": [
       "Booking 10–22 Dec 2026 for Sep–Dec 2027 with a garden ceremony offered HK$20,000 off."
     ],
-    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2014/09/21/1401/SHAHR-P051-Ballroom-Wedding.jpg/SHAHR-P051-Ballroom-Wedding.16x9.jpg?imwidth=2560"
+    "photo": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2014/09/21/1401/SHAHR-P051-Ballroom-Wedding.jpg/SHAHR-P051-Ballroom-Wedding.16x9.jpg?imwidth=2560",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "white"],
+      "text": "The 2026 Chinese lunch brochure shows purple centrepieces and white seating. It offers a choice of linens without specifying the colours.",
+      "source": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/shahr/documents/en_us/special-events/weddings/Wedding-Chinese-Lunch-Package.pdf#page=1"
+    }
   },
   {
     "id": "royal-park",
@@ -7880,7 +8136,13 @@
     "notes": "Ask which room takes the quoted 10–12 person menu.",
     "photo": "https://livedoor.blogimg.jp/FX6000009/imgs/f/f/ff6d7a34.jpg",
     "photoSource": "https://amet.livedoor.biz/archives/55854515.html",
-    "photoColors": ["white", "champagne"]
+    "photoColors": ["white", "champagne"],
+    "decor": {
+      "kind": "example",
+      "colors": ["pink", "white"],
+      "text": "The outdoor example pairs pink flowers with pale chairs and a circular arch. The indoor banquet has white seating.",
+      "source": "https://www.alva.com.hk/wp-content/uploads/Catering-Dinner-A4-size-pamphlet-2026.pdf#page=2"
+    }
   },
   {
     "id": "regal-riverside",
@@ -8162,7 +8424,13 @@
     ],
     "photo": "https://www.harbour-plaza.com/resortcity/files/offer_files/822/e19f25ed-8842-4d30-9fd3-83ee06b683ec.png",
     "photoSource": "https://www.harbour-plaza.com/resortcity/en/weddings/",
-    "photoColors": ["brown", "white"]
+    "photoColors": ["brown", "white"],
+    "decor": {
+      "kind": "example",
+      "colors": ["white"],
+      "text": "The poolside example shows a cream gazebo, white seating and pale flowers.",
+      "source": "https://www.harbour-plaza.com/resortcity/files/offer/822/Cover.pdf?_v=1762704304#page=2"
+    }
   },
   {
     "id": "gold-coast",
@@ -8246,7 +8514,13 @@
     "notes": "Confirm wedding service for the smaller meeting rooms.",
     "photo": "https://marriott.scene7.com/is/image/marriotts7prod/si-hkgsc-ballroom-foyer-entra31196-36121",
     "photoColors": ["white", "green"],
-    "photoCaption": "Foyer"
+    "photoCaption": "Foyer",
+    "decor": {
+      "kind": "example",
+      "colors": ["lavender", "blue", "white", "red", "champagne"],
+      "text": "The hotel describes Starry Night with purple, blue and white lights, and Taste of Hong Kong with red drapes and gold details. Check availability for your date.",
+      "source": "https://www.marriott.com/en-us/hotels/hkgsc-sheraton-hong-kong-tung-chung-hotel/events/weddings/gallery/"
+    }
   },
   {
     "id": "skycity",
@@ -8322,7 +8596,13 @@
       "https://sccd-cn.regalhotel.com/en/regal-airport-hotel/Weddings-and-Celebrations"
     ],
     "rates": [],
-    "notes": "Chinese lunch and dinner packages available by enquiry."
+    "notes": "Chinese lunch and dinner packages available by enquiry.",
+    "decor": {
+      "kind": "report",
+      "colors": ["lavender", "champagne", "red"],
+      "text": "The Grand Ballroom wedding photo shows purple linens, gold bows and a red aisle.",
+      "source": "https://www.lastminute.com/hotels/hong-kong/chek-lap-kok/regal-airport-hotel_hid-51980"
+    }
   },
   {
     "id": "regala",
@@ -8415,7 +8695,13 @@
     "notes": "Panoramic windows with pool access. Room and date minimums apply.",
     "offers": ["Extra benefits required a deposit by 30 June 2026."],
     "photo": "https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/33/2026/11/19025546/1793327947489-1-724x357.jpeg",
-    "photoColors": ["red", "brown"]
+    "photoColors": ["red", "brown"],
+    "decor": {
+      "kind": "example",
+      "colors": ["black", "red", "white"],
+      "text": "The Chinese wedding brochure shows dark chair covers facing a white stage framed in red.",
+      "source": "https://www.novotelcitygate.com/wp-content/uploads/sites/33/2026/01/NCG-Chinese-Wedding-Package-2026-%E4%B8%AD%E5%BC%8F%E5%A9%9A%E5%AE%B4%E5%A5%97%E9%A4%90.pdf#page=1"
+    }
   },
   {
     "id": "silveri",
@@ -8508,7 +8794,8 @@
     "decor": {
       "colors": ["blue", "green", "lavender", "pink"],
       "text": "The optional Crown of Enchantment upgrade offers blue, sea green, lilac or rose. The ballroom configuration and availability matter.",
-      "source": "https://www.hongkongdisneyland.com/zh-hk/events/weddings/banquet-packages/"
+      "source": "https://www.hongkongdisneyland.com/zh-hk/events/weddings/banquet-packages/",
+      "kind": "choices"
     },
     "photoColors": ["red", "champagne", "white"]
   }

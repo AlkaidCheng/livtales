@@ -1,6 +1,7 @@
 import social from "./data/social.json";
 import {
   colours,
+  evidenceLabels,
   photoColours,
   matchesPalette,
   orderPhotos,
@@ -498,10 +499,14 @@ function paletteControl() {
       .join("") +
     '</div><div class="palette-note"><small>' +
     t("Showing any selected colour") +
+    " · " +
+    t(
+      "Colours can reflect lighting, furnishings or past setups. Confirm choices and fees with the venue.",
+    ) +
     '</small><label class="check"><input type="checkbox" id="listed" ' +
     (settings.listedOnly ? "checked" : "") +
     ">" +
-    t("Venue-listed themes only") +
+    t("Venue sources only") +
     "</label></div></details>"
   );
 }
@@ -529,7 +534,7 @@ function colourRow(v) {
   const evidence = !listed.length
     ? "Seen in photos"
     : listed.length === samples.length
-      ? "Venue-listed décor"
+      ? evidenceLabels[v.decor.kind]
       : "Colour themes";
   return (
     '<div class="card-palette" title="' +
@@ -591,6 +596,10 @@ function profileLinks(v) {
     "</div>"
   );
 }
+function decorSource(url, label) {
+  const page = new URL(url).hash.match(/^#page=(\d+)$/u)?.[1];
+  return link(url, t(label) + (page ? ` · ${t("Page")} ${page}` : ""));
+}
 function inspiration(v) {
   const listed = v.decor;
   const seen = observed.get(v.id);
@@ -605,9 +614,9 @@ function inspiration(v) {
     )
     .join("");
   const posts = (social[v.id] ?? []).filter((item) => item.post);
-  const advertised = listed
-    ? '<div class="advertised"><h3>' +
-      t("Venue-listed décor") +
+  const documented = listed
+    ? '<div class="documented"><h3>' +
+      t(evidenceLabels[listed.kind]) +
       '</h3><div class="colour-options">' +
       listed.colors
         .map((c) => `<span class="colour-option">${colourLabel(c)}</span>`)
@@ -615,8 +624,10 @@ function inspiration(v) {
       "</div><p>" +
       t(listed.text) +
       "</p>" +
-      link(listed.source, t("Theme details")) +
-      "</div>"
+      '<div class="decor-sources">' +
+      decorSource(listed.source, "Theme details") +
+      (listed.related ? decorSource(listed.related, "Related source") : "") +
+      "</div></div>"
     : "";
   const socialLinks = posts
     .map(
@@ -632,9 +643,9 @@ function inspiration(v) {
     encodeURIComponent(translate(v.zh, "zh-Hans") + " 婚宴布置");
   return (
     '<section class="block inspiration">' +
-    (advertised || chips
+    (documented || chips
       ? '<div class="hues">' +
-        advertised +
+        documented +
         (chips
           ? "<h3>" +
             t("Seen in photos") +
@@ -647,13 +658,25 @@ function inspiration(v) {
             "</small>"
           : "") +
         "</div>"
-      : "") +
+      : '<div class="hues"><h3>' +
+        t("Colour themes") +
+        "</h3><p>" +
+        t("No wedding colours verified for this space.") +
+        "</p></div>") +
     '<div class="social"><h3>' +
     t("More photos") +
     "</h3>" +
     socialLinks +
     "<div>" +
-    (v.morePhotos ? link(v.morePhotos, t(publisher(v.morePhotos))) : "") +
+    (v.morePhotos
+      ? link(
+          v.morePhotos,
+          t(publisher(v.morePhotos)) +
+            (v.morePhotos.includes("/posts/")
+              ? " · " + t("Additional post")
+              : ""),
+        )
+      : "") +
     link(redSearch, t("Search REDnote")) +
     "</div><small>" +
     t("Social platforms may require sign-in.") +
@@ -1725,9 +1748,10 @@ function compareView() {
           "</small>",
         true,
       ) +
-      row(
-        "Venue-listed décor",
-        ({ v }) => v.decor?.colors.map((c) => t(colours[c])).join(" · ") || "—",
+      row("Documented décor", ({ v }) =>
+        v.decor
+          ? `<strong>${t(evidenceLabels[v.decor.kind])}</strong><small>${v.decor.colors.map((c) => t(colours[c])).join(" · ")}</small>`
+          : "—",
       ) +
       row(
         "Seen in photos",
