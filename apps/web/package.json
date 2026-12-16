@@ -22,7 +22,7 @@
     "@tanstack/react-query": "5.108.7",
     "@tanstack/react-table": "8.21.3",
     "next": "16.5.1",
-    "next-intl": "4.17.1",
+    "next-intl": "4.17.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "uqr": "0.1.3"
