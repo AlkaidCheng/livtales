@@ -19,10 +19,10 @@
   "dependencies": {
     "@livtales/api-client": "workspace:*",
     "@livtales/schemas": "workspace:*",
-    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-query": "5.108.9",
     "@tanstack/react-table": "8.21.3",
-    "next": "16.5.1",
-    "next-intl": "4.17.1",
+    "next": "16.5.3",
+    "next-intl": "4.17.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "uqr": "0.1.3"
